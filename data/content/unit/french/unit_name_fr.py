@@ -22,7 +22,7 @@ UNIT_NAME_FR = {
     praepositionen_artikel: "Prépositions – Cas",
     verben_artikel: "Verbes – Cas",
 
-    konnektoren: "Conjonctions",
+    konnektoren: "Connecteurs",
     fragen: "Questions",
     adverbien: "Adverbes",
     wortstellung: "Ordre des mots",

@@ -44,10 +44,6 @@ QUESTION_UNIT_FR = {
         "{german} \u25CF {person} \u25CF _____"
         "<br><br><i>{french}</i>",
 
-    konjunktiv_II:
-        "{german} \u25CF {person} _____"
-        "<br><br><i>{french}</i>",
-
     konjunktiv_I:
         "{german} \u25CF {person} _____"
         "<br><br><i>{french}</i>",
@@ -254,6 +250,15 @@ QUESTION_SUBCATEGORY_FR = {
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
+
+    konjunktiv_II: {
+        isolation:
+            "{german_wiktionary} \u25CF {person} _____"
+            "<br><br><i>{french}</i>",
+        prompt:
+            "{german_wiktionary}"
+            "<br><br><i>{french}</i>",
+    }
 }
 
 QUESTION_CATEGORY_FR = {
@@ -261,6 +266,12 @@ QUESTION_CATEGORY_FR = {
 }
 
 QUESTION_EXERCISE_FR = {
+    konnektoren: {
+        8: "{french}",
+        32: "{french}",
+        60: "{french}",
+    },
+
     artikel: {
         1: "{german} \u25CF {gender_french} \u25CF {case_french}",
         2: "{question} \u25CF {gender_french} \u25CF {case_french}"

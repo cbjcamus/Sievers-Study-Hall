@@ -11,13 +11,13 @@ def pre_processing(data, unit, exercise):
     elif unit == praeteritum:
         return pre_processing_praeteritum(data, exercise)
 
-    elif unit == imperativ:
+    elif unit == imperativ and is_exercise_input(unit, exercise):
         return pre_processing_imperativ(data)
 
-    elif unit == konjunktiv_II:
+    elif unit == konjunktiv_II and is_exercise_input(unit, exercise):
         return pre_processing_konjunktiv_ii(data)
 
-    elif unit == konjunktiv_I:
+    elif unit == konjunktiv_I and is_exercise_input(unit, exercise):
         return pre_processing_konjunktiv_i(data)
 
     else:

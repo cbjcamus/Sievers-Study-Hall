@@ -21,7 +21,7 @@ HOME_DESCRIPTION_FR = {
     praepositionen_artikel: "Cas grammaticaux régis par les prépositions",
     verben_artikel: "Cas grammaticaux régis par les verbes",
 
-    konnektoren: "Conjonctions et adverbes causaux",
+    konnektoren: "Conjonctions, adverbes de liaison et constructions",
     fragen: "Mots interrogatifs",
     adverbien: "Adverbes temporels, locaux et modaux à tous les niveaux",
     wortstellung: "Ordre des mots dans les phrases allemandes",

@@ -33,9 +33,6 @@ INSTRUCTION_UNIT_FR = {
     imperativ:
         "Conjuguez le verbe suivant à l'impératif :",
 
-    konjunktiv_II:
-        "Conjuguez au Konjunktiv II le verbe suivant :",
-
     konjunktiv_I:
         "Conjuguez au Konjunktiv I le verbe suivant :",
 
@@ -126,7 +123,12 @@ INSTRUCTION_SUBCATEGORY_FR = {
     praeteritum: {
         isolation: "Conjuguez le verbe suivant au prétérit (Präteritum) :",
         prompt: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au prétérit (<i>Präteritum</i>) :"
-    }
+    },
+
+    konjunktiv_II: {
+        isolation: "Conjuguez au Konjunktiv II le verbe suivant :",
+        prompt: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II :",
+    },
 }
 
 INSTRUCTION_CATEGORY_FR = {
@@ -151,6 +153,12 @@ INSTRUCTION_EXERCISE_FR = {
 
         8: "Complétez la phrase suivante avec l'adverbe pronominal en <i>Wo</i> qui convient :",
         9: "Complétez la phrase suivante avec l'adverbe pronominal en <i>Wo</i> qui convient :",
+    },
+
+    konnektoren: {
+        8: "Écrivez une ou deux phrases en allemand en utilisant la structure ou la conjonction suivante dans la fonction décrite :",
+        32: "Écrivez une ou deux phrases en allemand en utilisant la structure ou la conjonction suivante dans la fonction décrite :",
+        60: "Écrivez une ou deux phrases en allemand en utilisant la structure ou la conjonction suivante dans la fonction décrite :",
     },
 
     artikel: {
@@ -417,6 +425,12 @@ INSTRUCTION_EXERCISE_FR = {
         38: "Trouvez le nom commun manquant dans la phrase suivante :",
         39: "Trouvez le verbe manquant dans la phrase suivante :",
         40: "Rédigez une ou deux phrases en allemand en utilisant la combinaison nom-verbe suivante :",
+    },
+
+    konjunktiv_II: {
+        7: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II passé :",
+        8: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II passé :",
+        9: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II passé :",
     },
 
     adjektive_verben_wortstaemme: {

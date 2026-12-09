@@ -56,11 +56,9 @@ INTRODUCTION_FR = {
     ,
 
     konnektoren:
-        "Les conjonctions (ou éléments de liaison) incluent les conjonctions de coordination,"
-        " les conjonctions de subordination, les conjonctions corrélatives et les adverbes qui relient des phrases entre elles."
-        "<br><br>Les conjonctions utilisées avec des adjectifs sont pratiquées dans le module "
-        "<a href=\"/adjektive_konjunktionen\" target=\"_blank\">Adjektive – Konjunktionen</a>, "
-        "tandis que les pronoms relatifs sont pratiqués dans "
+        "Les connecteurs incluent les conjonctions de coordination, les conjonctions de subordination,"
+        " les conjonctions corrélatives et les adverbes qui relient des phrases entre elles."
+        "<br><br>Les pronoms relatifs sont pratiqués dans "
         "<a href=\"/pronomen\" target=\"_blank\">Pronomen</a>."
         "<br><br>⚠️ Les définitions suivantes sont utilisées :"
         "<br> &nbsp; &bull; Conjonction de coordination :"
@@ -72,7 +70,7 @@ INTRODUCTION_FR = {
         "<br> &nbsp; &bull; Conjonctions corrélatives :"
         "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Ensemble de deux termes ou plus comme <i>entweder ... oder</i> ou <i>sowohl ... als auch</i>"
         "<br> &nbsp; &bull; Construction infinitive :"
-        "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Ensemble de deux prépositions comme <i>um ... zu</i> ou <i>anstatt ... zu</i>"
+        "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Constructions infinitives introduites par des expressions telles que <i>um ... zu</i> ou <i>anstatt ... zu</i>"
     ,
     fragen:
         "Mots interrogatifs tels que <i>Wer</i>, <i>Wann</i>, <i>Wo</i>, <i>Wie</i>, <i>Warum</i>, <i>Was</i>."

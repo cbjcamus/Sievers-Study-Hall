@@ -63,9 +63,7 @@ INTRODUCTION_EN = {
 
     konnektoren:
         "Connectors include coordinating conjunctions, subordinating conjunctions, correlative conjunctions and adverbs that connect two sentences."
-        "<br><br>Conjunctions used with adjectives are covered in "
-        "<a href=\"/adjektive_konjunktionen\" target=\"_blank\">Adjektive – Konjunktionen</a>, "
-        "while relative pronouns are done in <a href=\"/pronomen\" target=\"_blank\">Pronomen</a>."
+        "<br><br>Relative pronouns are covered in <a href=\"/pronomen\" target=\"_blank\">Pronomen</a>."
         "<br><br>⚠️ The following definitions are used:"
         "<br> &nbsp; &bull; Coordinating conjunction:"
         "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Coordinating conjunction - Subject - Verb - Object"
@@ -76,7 +74,7 @@ INTRODUCTION_EN = {
         "<br> &nbsp; &bull; Correlative conjunction:"
         "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Two or more terms such as <i>entweder ... oder</i> or <i>sowohl ... als auch</i>"
         "<br> &nbsp; &bull; Infinitive construction:"
-        "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Set of two prepositions such as <i>um ... zu</i> or <i>anstatt ... zu</i>"
+        "<br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Infinitive constructions introduced by expressions such as <i>um ... zu</i> or <i>anstatt ... zu</i>"
     ,
     fragen:
         "Question words such as <i>Wer</i>, <i>Wann</i>, <i>Wo</i>, <i>Wie</i>, <i>Warum</i>, <i>Was</i>."

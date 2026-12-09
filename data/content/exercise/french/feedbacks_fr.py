@@ -65,11 +65,6 @@ FEEDBACK_UNIT_FR = {
         "<br><br>{german_wiktionary} = {french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    konjunktiv_II:
-        "{german_wiktionary} → {person} {first_correct_answer}"
-        "<br><br>{german_wiktionary} = {french}"
-        "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-
     konjunktiv_I:
         "{german_wiktionary} → {person} {first_correct_answer}"
         "<br><br>{german_wiktionary} = {french}"
@@ -359,6 +354,19 @@ FEEDBACK_SUBCATEGORY_FR = {
         isolation:
             "{german_wiktionary} → {person} {first_correct_answer}"
             "<br><br>{explanation_french}"
+            "<br><br>{german_wiktionary} = {french}"
+            "<br><br>Réponse(s) correcte(s) : {correct_answers}",
+        prompt:
+            "{user_answer}"
+            "<br><br><i>{translation}</i>"
+            "<br><br>{explanation_french}"
+            "<br><br>{cefr_level}"
+            "{commentary}",
+    },
+
+    konjunktiv_II: {
+        isolation:
+            "{german_wiktionary} → {person} {first_correct_answer}"
             "<br><br>{german_wiktionary} = {french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
         prompt:

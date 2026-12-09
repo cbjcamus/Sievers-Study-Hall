@@ -33,9 +33,6 @@ INSTRUCTION_UNIT_EN = {
     imperativ:
         "Conjugate the following verb in the imperative:",
 
-    konjunktiv_II:
-        "Conjugate the following verb in the Konjunktiv II:",
-
     konjunktiv_I:
         "Conjugate the following verb in the Konjunktiv I:",
 
@@ -61,7 +58,7 @@ INSTRUCTION_SUBCATEGORY_EN = {
         isolation: "Translate the following preposition:",
         synonym: "Find a synonym for the following preposition:",
         antonym: "Write an antonym for the following preposition:",
-        prompt: "Write a German sentence using the following preposition in the function described:"
+        prompt: "Write one or two German sentences using the following preposition in the function described:"
     },
 
     praepositionen_verben: {
@@ -126,7 +123,12 @@ INSTRUCTION_SUBCATEGORY_EN = {
     praeteritum: {
         isolation: "Conjugate the following verb in the Präteritum:",
         prompt: "Write one or two German sentences using the following verb in the simple past (<i>Präteritum</i>) tense:",
-    }
+    },
+
+    konjunktiv_II: {
+        isolation: "Conjugate the following verb in the Konjunktiv II:",
+        prompt: "Write one or two German sentences using the following verb in the Konjunktiv II:"
+    },
 }
 
 INSTRUCTION_CATEGORY_EN = {
@@ -151,6 +153,12 @@ INSTRUCTION_EXERCISE_EN = {
 
         8: "Complete the following sentence with the pronominal adverb in <i>Wo</i> that fits:",
         9: "Complete the following sentence with the pronominal adverb in <i>Wo</i> that fits:",
+    },
+
+    konnektoren: {
+        8: "Write one or two German sentences using the following construction or conjunction in the function described:",
+        32: "Write one or two German sentences using the following construction or conjunction in the function described:",
+        60: "Write one or two German sentences using the following construction or conjunction in the function described:",
     },
 
     artikel: {
@@ -417,6 +425,12 @@ INSTRUCTION_EXERCISE_EN = {
         38: "Find the missing noun in the following sentence:",
         39: "Find the missing verb in the following sentence:",
         40: "Write one or two German sentences using the following question noun-verb combination:",
+    },
+
+    konjunktiv_II: {
+        7: "Write one or two German sentences using the following verb in the past Konjunktiv II:",
+        8: "Write one or two German sentences using the following verb in the past Konjunktiv II:",
+        9: "Write one or two German sentences using the following verb in the past Konjunktiv II:",
     },
 
     adjektive_verben_wortstaemme: {

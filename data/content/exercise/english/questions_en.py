@@ -37,7 +37,7 @@ QUESTION_UNIT_EN = {
         "<br><br><i>{english}</i>",
 
     partizip_II:
-        "{german}"
+        "{german_wiktionary}"
         "<br><br><i>{english}</i>",
 
     perfekt:
@@ -45,15 +45,11 @@ QUESTION_UNIT_EN = {
         "<br><br><i>{english}</i>",
 
     imperativ:
-        "{german} \u25CF {person} \u25CF _____"
-        "<br><br><i>{english}</i>",
-
-    konjunktiv_II:
-        "{german} \u25CF {person} _____"
+        "{german_wiktionary} \u25CF {person} \u25CF _____"
         "<br><br><i>{english}</i>",
 
     konjunktiv_I:
-        "{german} \u25CF {person} _____"
+        "{german_wiktionary} \u25CF {person} _____"
         "<br><br><i>{english}</i>",
 
     partizip_I:
@@ -258,6 +254,15 @@ QUESTION_SUBCATEGORY_EN = {
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
+
+    konjunktiv_II: {
+        isolation:
+            "{german_wiktionary} \u25CF {person} _____"
+            "<br><br><i>{english}</i>",
+        prompt:
+            "{german_wiktionary}"
+            "<br><br><i>{english}</i>",
+    },
 }
 
 QUESTION_CATEGORY_EN = {
@@ -265,6 +270,12 @@ QUESTION_CATEGORY_EN = {
 }
 
 QUESTION_EXERCISE_EN = {
+    konnektoren: {
+        8: "{english}",
+        32: "{english}",
+        60: "{english}",
+    },
+
     artikel: {
         1: "{german} \u25CF {gender_english} \u25CF {case_english}",
         2: "{question} \u25CF {gender_english} \u25CF {case_english}"

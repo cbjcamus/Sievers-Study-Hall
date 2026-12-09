@@ -211,23 +211,6 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} freuen sich"
     ,
 
-    konjunktiv_II:
-        "Pour chaque question, un verbe allemand et un pronom personnel seront présentés."
-        "<br>Conjuguez le verbe au Konjunktiv II pour ce pronom."
-
-        f"<br><br> {ICON_WARN} N’écrivez pas le pronom personnel, sinon votre réponse sera considérée comme incorrecte."
-
-        "<h2>Exemples</h2>"
-        "sein \u25CF Du"
-        f"<br><br> &nbsp; {ICON_CHECK} wärest"
-        f"<br><br> &nbsp; {ICON_CROSS} Du wärest"
-
-        "<br><br>geben \u25CF du"
-        f"<br><br> &nbsp; {ICON_CHECK} gäbest"
-        f"<br><br> &nbsp; {ICON_CHECK} gäbst"
-        f"<br><br> &nbsp; {ICON_CROSS} würdest geben"
-    ,
-
     konjunktiv_I:
         "Pour chaque question, un verbe allemand et un pronom personnel seront présentés."
         "<br>Conjuguez le verbe au Konjunktiv I pour ce pronom."
@@ -694,7 +677,7 @@ guidance_pronomen_relative_prompt = (
 guidance_konnektoren_isolation = (
     "Pour chaque question, la traduction française d'un connecteur allemand et sa catégorie grammaticale "
     " (conjonction de coordination, conjonction de subordination, adverbe, conjonction corrélative) seront présentées."
-    "<br><br>Trouvez celui correspondant à cette traduction et à cette catégorie grammaticale."
+    "<br><br>Trouvez le connecteur correspondant à cette traduction et à cette catégorie grammaticale."
 
     f"<br><br> {ICON_WARN} Des synonymes sont disponibles pour cet exercice. Il peut y avoir plusieurs réponses possibles."
     f"<br><br> {ICON_WARN} Tenez compte de la catégorie grammaticale du connecteur."
@@ -703,9 +686,10 @@ guidance_konnektoren_isolation = (
     f"<br><br> {ICON_WARN} Ne donnez pas plusieurs réponses, sinon votre réponse sera considérée comme fausse."
     f"<br><br> {ICON_WARN} Avec une conjonction de coordination, l'ordre des mots est le même que dans la proposition principale. "
     f"<br><br> {ICON_WARN} Avec une conjonction de subordination, le verbe se place à la fin de la proposition."
-    f"<br><br> {ICON_WARN} Avec un adverbe, le verbe vient en deuxième position."
+    f"<br><br> {ICON_WARN} Lorsqu'un adverbe de liaison occupe la première position d'une proposition principale,"
+    f" le verbe conjugué vient en deuxième position."
     f"<br><br> {ICON_WARN} Une conjonction corrélative comporte deux parties qui ne sont pas directement contiguës."
-    f"<br><br> {ICON_WARN} Une construction infinitive es composé de deux prépositions."
+    f"<br><br> {ICON_WARN} Une construction infinitive peut être introduite par des expressions telles que um … zu."
 
     "<h2>Exemple</h2>"
     "parce que, car \u25CF Conjonction de coordination"
@@ -781,6 +765,28 @@ guidance_konnektoren_prompt = (
     f"<br><br> &nbsp; {ICON_CHECK} Ich habe Durst, deshalb trinke ich eine Glas Wasser. (Erreur acceptable)"
     f"<br><br> &nbsp; {ICON_CROSS} Ich trinke ein Glas Wasser, deshalb habe ich Durst. (Phrase incohérente)"
 )
+
+guidance_konnektoren_construction_prompt = (
+    "Pour chaque question, une construction ou conjonction allemande et son explication en français seront présentés."
+    "<br><br>Écrivez une phrase en allemand utilisant cette construction ou conjonction."
+
+    f"<br><br> {ICON_WARN} La phrase allemande doit être cohérente."
+    f"<br><br> {ICON_WARN} Les erreurs secondaires, telles que les erreurs de cas ou d'orthographe,"
+    f" sont acceptées tant que la phrase reste compréhensible et cohérente."
+    f"<br><br> {ICON_WARN} L'évaluation, les corrections et les retours sont générés par un grand modèle de langage (LLM)."
+    f" Les LLM peuvent faire des erreurs, inventer des informations ou fournir des conseils non vérifiés."
+    f" Veuillez vérifier les informations importantes."
+    f"<br><br> {ICON_WARN} Ne fournissez aucune information personnelle telle que votre nom de famille,"
+    f" votre date de naissance, votre adresse précise ou votre numéro d'identité."
+
+    "<h2>Exemple</h2>"
+    f"pour exprimer une comparaison d'égalité – \"<i>aussi ... que</i>\" → so ... wie"
+    f"<br><br> &nbsp; {ICON_CHECK} Mein Bruder ist so groß wie ich."
+    f"<br><br> &nbsp; {ICON_CROSS} Mein Bruder ist so groß als ich. (Conjonction incorrecte)"
+    f"<br><br> &nbsp; {ICON_CHECK} Mein Bruder ist so groß wie mich. (Erreur acceptable)"
+    f"<br><br> &nbsp; {ICON_CROSS} Mein Bruder ist so größer wie ich. (Adjectif incorrect)"
+)
+
 
 guidance_fragen_isolation = (
     "Pour chaque question, la traduction française d'un mot interrogatif allemand sera présentée."
@@ -1441,6 +1447,116 @@ guidance_praeteritum_prompt = (
     f"<br><br> &nbsp; {ICON_CROSS} Gestern sah ich nicht die Musik. (Phrase incohérente)"
 )
 
+guidance_konjunktiv_II_isolation = (
+    "Pour chaque question, un verbe allemand et un pronom personnel seront présentés."
+    "<br>Conjuguez le verbe au Konjunktiv II pour ce pronom."
+    
+    f"<br><br> {ICON_WARN} N’écrivez pas le pronom personnel, sinon votre réponse sera considérée comme incorrecte."
+    
+    "<h2>Exemples</h2>"
+    "sein \u25CF Du"
+    f"<br><br> &nbsp; {ICON_CHECK} wärest"
+    f"<br><br> &nbsp; {ICON_CROSS} Du wärest"
+    
+    "<br><br>geben \u25CF du"
+    f"<br><br> &nbsp; {ICON_CHECK} gäbest"
+    f"<br><br> &nbsp; {ICON_CHECK} gäbst"
+    f"<br><br> &nbsp; {ICON_CHECK} würdest geben"
+    f"<br><br> &nbsp; {ICON_CROSS} gäbest, würdest geben"
+)
+
+guidance_konjunktiv_II_isolation_no_werden = (
+    "Pour chaque question, un verbe allemand et un pronom personnel seront présentés."
+    "<br>Conjuguez le verbe au Konjunktiv II pour ce pronom."
+
+    f"<br><br> {ICON_WARN} N’écrivez pas le pronom personnel, sinon votre réponse sera considérée comme incorrecte."
+    f"<br><br> {ICON_WARN} Écrivez la forme du Konjunktiv II sans utiliser le verbe auxiliaire <i>werden</i>."
+
+    "<h2>Exemples</h2>"
+    "sein \u25CF Du"
+    f"<br><br> &nbsp; {ICON_CHECK} wärest"
+    f"<br><br> &nbsp; {ICON_CROSS} Du wärest"
+
+    "<br><br>geben \u25CF du"
+    f"<br><br> &nbsp; {ICON_CHECK} gäbest"
+    f"<br><br> &nbsp; {ICON_CHECK} gäbst"
+    f"<br><br> &nbsp; {ICON_CROSS} würdest geben"
+)
+
+guidance_konjunktiv_II_prompt = (
+    "Pour chaque question, un verbe allemand et sa traduction française seront présentés."
+    "<br><br>Écrivez une ou deux phrases en allemand utilisant ce verbe au Konjunktiv II."
+
+    f"<br><br> {ICON_WARN} La phrase allemande doit respecter l'ordre correct des mots."
+    f"<br><br> {ICON_WARN} La phrase allemande doit être cohérente."
+    f"<br><br> {ICON_WARN} La conjugaison au Konjunktiv II doit être correcte."
+    f"<br><br> {ICON_WARN} Les erreurs secondaires, telles que les erreurs de cas ou de genre des noms communs,"
+    f" sont acceptées tant que la phrase reste compréhensible et cohérente."
+    f"<br><br> {ICON_WARN} L'évaluation, les corrections et les retours sont générés par un grand modèle de langage (LLM)."
+    f" Les LLM peuvent faire des erreurs, inventer des informations ou fournir des conseils non vérifiés."
+    f" Veuillez vérifier les informations importantes."
+    f"<br><br> {ICON_WARN} Ne fournissez aucune information personnelle telle que votre nom de famille,"
+    f" votre date de naissance, votre adresse précise ou votre numéro d'identité."
+
+    "<h2>Exemple</h2>"
+    f"geben"
+    f"<br><br><i>donner</i>"
+    f"<br><br> &nbsp; {ICON_CHECK} Ich gäbe dir Geld, wenn ich welches übrig hätte."
+    f"<br><br> &nbsp; {ICON_CHECK} Ich würde dir Geld geben, wenn ich welches übrig hätte."
+    f"<br><br> &nbsp; {ICON_CHECK} Ich gäbe dir Geld, wenn ich welche übrig hätte. (Erreur de genre acceptable)"
+    f"<br><br> &nbsp; {ICON_CROSS} Ich gübe dir Geld, wenn ich welches übrig hätte. (Konjunktiv II incorrect)"
+)
+
+guidance_konjunktiv_II_perfekt_prompt = (
+    "Pour chaque question, un verbe allemand et sa traduction française seront présentés."
+    "<br><br>Écrivez une ou deux phrases en allemand utilisant ce verbe au Konjunktiv II passé."
+
+    f"<br><br> {ICON_WARN} La phrase allemande doit respecter l'ordre correct des mots."
+    f"<br><br> {ICON_WARN} La phrase allemande doit être cohérente."
+    f"<br><br> {ICON_WARN} La conjugaison au Konjunktiv II doit être correcte."
+    f"<br><br> {ICON_WARN} Le verbe auxiliaire et le participe passé doivent être corrects."
+    f"<br><br> {ICON_WARN} Les erreurs secondaires, telles que les erreurs de cas ou de genre des noms communs,"
+    f" sont acceptées tant que la phrase reste compréhensible et cohérente."
+    f"<br><br> {ICON_WARN} L'évaluation, les corrections et les retours sont générés par un grand modèle de langage (LLM)."
+    f" Les LLM peuvent faire des erreurs, inventer des informations ou fournir des conseils non vérifiés."
+    f" Veuillez vérifier les informations importantes."
+    f"<br><br> {ICON_WARN} Ne fournissez aucune information personnelle telle que votre nom de famille,"
+    f" votre date de naissance, votre adresse précise ou votre numéro d'identité."
+
+    "<h2>Exemple</h2>"
+    f"geben"
+    f"<br><br><i>donner</i>"
+    f"<br><br> &nbsp; {ICON_CHECK} Ich hätte dir Geld gegeben, wenn ich welches übrig gehabt hätte."
+    f"<br><br> &nbsp; {ICON_CHECK} Ich hätte dir Geld gegeben, wenn ich welche übrig gehabt hätte. (Erreur de genre acceptable)"
+    f"<br><br> &nbsp; {ICON_CROSS} Ich würde dir Geld geben, wenn ich welches übrig gehabt hätte. (Temps incorrect)"
+    f"<br><br> &nbsp; {ICON_CROSS} Ich wäre dir Geld gegeben, wenn ich welches übrig gehabt hätte. (Verbe auxiliaire incorrect)"
+)
+
+guidance_konjunktiv_II_prompt_without_werden = (
+    "Pour chaque question, un verbe allemand et sa traduction française seront présentés."
+    "<br><br>Écrivez une ou deux phrases en allemand utilisant ce verbe au Konjunktiv II."
+
+    f"<br><br> {ICON_WARN} La phrase allemande doit respecter l'ordre correct des mots."
+    f"<br><br> {ICON_WARN} La phrase allemande doit être cohérente."
+    f"<br><br> {ICON_WARN} La conjugaison au Konjunktiv II doit être correcte."
+    f"<br><br> {ICON_WARN} Écrivez la forme du Konjunktiv II sans utiliser le verbe auxiliaire <i>werden</i>."
+    f"<br><br> {ICON_WARN} Les erreurs secondaires, telles que les erreurs de cas ou de genre des noms communs,"
+    f" sont acceptées tant que la phrase reste compréhensible et cohérente."
+    f"<br><br> {ICON_WARN} L'évaluation, les corrections et les retours sont générés par un grand modèle de langage (LLM)."
+    f" Les LLM peuvent faire des erreurs, inventer des informations ou fournir des conseils non vérifiés."
+    f" Veuillez vérifier les informations importantes."
+    f"<br><br> {ICON_WARN} Ne fournissez aucune information personnelle telle que votre nom de famille,"
+    f" votre date de naissance, votre adresse précise ou votre numéro d'identité."
+
+    "<h2>Exemple</h2>"
+    f"geben"
+    f"<br><br><i>donner</i>"
+    f"<br><br> &nbsp; {ICON_CHECK} Ich gäbe dir Geld, wenn ich welches übrig hätte."
+    f"<br><br> &nbsp; {ICON_CROSS} Ich würde dir Geld geben, wenn ich welches übrig hätte. (Forme avec <i>werden</i>)"
+    f"<br><br> &nbsp; {ICON_CHECK} Ich gäbe dir Geld, wenn ich welche übrig hätte. (Erreur de cas acceptable)"
+    f"<br><br> &nbsp; {ICON_CROSS} Ich gübe dir Geld, wenn ich welches übrig hätte. (Konjunktiv II incorrect)"
+)
+
 guidance_zahlen_number = (
     "Pour chaque question, un nombre sera présenté."
     "<br><br>Écrivez ce nombre en toutes lettres en allemand."
@@ -1689,6 +1805,12 @@ GUIDANCE_EXERCISE_FR = {
 
         8: guidance_pronominaladverbien_wowort_context,
         9: guidance_pronominaladverbien_wowort_context,
+    },
+
+    konnektoren: {
+        8: guidance_konnektoren_construction_prompt,
+        32: guidance_konnektoren_construction_prompt,
+        60: guidance_konnektoren_construction_prompt,
     },
 
     artikel: {
@@ -1946,6 +2068,24 @@ GUIDANCE_EXERCISE_FR = {
         38: guidance_nomen_verben_verbindungen_nomen_sentences,
         39: guidance_nomen_verben_verbindungen_verben_sentences,
         40: guidance_nomen_verben_verbindungen_prompt,
+    },
+
+    konjunktiv_II: {
+        1: guidance_konjunktiv_II_isolation,
+        2: guidance_konjunktiv_II_prompt,
+
+        3: guidance_konjunktiv_II_isolation,
+        4: guidance_konjunktiv_II_isolation,
+        5: guidance_konjunktiv_II_prompt,
+        6: guidance_konjunktiv_II_prompt,
+
+        7: guidance_konjunktiv_II_perfekt_prompt,
+        8: guidance_konjunktiv_II_perfekt_prompt,
+        9: guidance_konjunktiv_II_perfekt_prompt,
+        10: guidance_konjunktiv_II_isolation_no_werden,
+        11: guidance_konjunktiv_II_isolation_no_werden,
+        12: guidance_konjunktiv_II_prompt_without_werden,
+        13: guidance_konjunktiv_II_prompt_without_werden,
     },
 
     nomen_verben_wortstaemme: {

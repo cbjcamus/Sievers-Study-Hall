@@ -70,11 +70,6 @@ FEEDBACK_UNIT_EN = {
         "<br><br>{german_wiktionary} = {english}"
         "<br><br>Correct answer(s): {correct_answers}",
 
-    konjunktiv_II:
-        "{german_wiktionary} → {person} {first_correct_answer}"
-        "<br><br>{german_wiktionary} = {english}"
-        "<br><br>Correct answer(s): {correct_answers}",
-
     konjunktiv_I:
         "{german_wiktionary} → {person} {first_correct_answer}"
         "<br><br>{german_wiktionary} = {english}"
@@ -368,6 +363,19 @@ FEEDBACK_SUBCATEGORY_EN = {
             "<br><br>{explanation_english}"
             "<br><br>{german_wiktionary} = {english}"
             "<br><br>Correct answer: {correct_answers}",
+        prompt:
+            "{user_answer}"
+            "<br><br><i>{translation}</i>"
+            "<br><br>{explanation_english}"
+            "<br><br>{cefr_level}"
+            "{commentary}",
+    },
+
+    konjunktiv_II: {
+        isolation:
+            "{german_wiktionary} → {person} {first_correct_answer}"
+            "<br><br>{german_wiktionary} = {english}"
+            "<br><br>Correct answer(s): {correct_answers}",
         prompt:
             "{user_answer}"
             "<br><br><i>{translation}</i>"

@@ -335,19 +335,28 @@ DESCRIPTION_EXERCISE_EN = {
     },
 
     konnektoren: {
-        18: "Connectors (correlative conjunctions) in isolation",
-        19: "Connectors (correlative conjunctions) in sentences",
+        7: "Constructions with <i>als</i>, <i>so</i> and <i>wie</i> in sentences",
+        8: "Writing sentences using constructions with <i>als</i>, <i>so</i> and <i>wie</i>",
 
-        31: "Connectors (conjunctions) in isolation",
-        32: "Connectors (conjunctions) in sentences",
-        33: "Connectors (adverbs) in isolation",
-        34: "Connectors (adverbs) in sentences",
-        35: "Connectors (adverbial phrases) in isolation",
-        36: "Connectors (adverbial phrases) in sentences",
-        37: "Connectors (derivatives of <i>wenn</i> and <i>dass</i>) in isolation",
-        38: "Connectors (derivatives of <i>wenn</i> and <i>dass</i>) in sentences",
-        39: "Connectors (conjunctions) in isolation",
-        40: "Connectors (conjunctions) in sentences",
+        20: "Connectors (correlative conjunctions) in isolation",
+        21: "Connectors (correlative conjunctions) in sentences",
+
+        31: "Constructions with <i>als</i>, <i>wie</i> etc. in sentences",
+        32: "Writing sentences using constructions with <i>als</i>, <i>wie</i> etc.",
+
+        35: "Connectors (conjunctions) in isolation",
+        36: "Connectors (conjunctions) in sentences",
+        37: "Connectors (adverbs) in isolation",
+        38: "Connectors (adverbs) in sentences",
+        39: "Connectors (adverbial phrases) in isolation",
+        40: "Connectors (adverbial phrases) in sentences",
+        41: "Connectors (derivatives of <i>wenn</i> and <i>dass</i>) in isolation",
+        42: "Connectors (derivatives of <i>wenn</i> and <i>dass</i>) in sentences",
+        43: "Connectors (conjunctions) in isolation",
+        44: "Connectors (conjunctions) in sentences",
+
+        59: "Constructions in sentences",
+        60: "Writing sentences using constructions",
     },
 
     fragen: {
@@ -1032,13 +1041,25 @@ DESCRIPTION_EXERCISE_EN = {
         62: "Perfect of C1 verbs",
         63: "Perfect of C1 verbs",
         64: "Perfect of C1 verbs",
+        65: "Perfect of C1 verbs",
     },
 
     konjunktiv_II: {
-        1: "Konjunktiv II of the most common verbs",
+        1: "Konjunktiv II of the most common verbs, in isolation",
+        2: "Writing sentences using the Konjunktiv II of the most common verbs",
 
-        2: "Konjunktiv II of common verbs",
-        3: "Konjunktiv II of common verbs",
+        3: "Konjunktiv II of common verbs, in isolation",
+        4: "Konjunktiv II of common verbs, in isolation",
+        5: "Writing sentences using the Konjunktiv II of common verbs",
+        6: "Writing sentences using the Konjunktiv II of common verbs",
+
+        7: "Writing sentences using the past Konjunktiv II of common verbs",
+        8: "Writing sentences using the past Konjunktiv II of common verbs",
+        9: "Writing sentences using the past Konjunktiv II of common verbs",
+        10: "Konjunktiv II of common verbs without <i>werden</i>, in isolation",
+        11: "Konjunktiv II of common verbs without <i>werden</i>, in isolation",
+        12: "Writing sentences using the Konjunktiv II of common verbs without werden",
+        13: "Writing sentences using the Konjunktiv II of common verbs without werden",
     },
 
     adjektive_verben_wortstaemme: {

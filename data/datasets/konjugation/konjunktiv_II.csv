@@ -1,22 +1,92 @@
-exercise,question,answer,german,english,french,ich,du,er/sie/es,wir,ihr,Sie
-1,,,sein,to be,être,wäre,wärest,wäre,wären,wäret,wären
-1,,,haben,"to have, to contain","avoir, contenir",hätte,hättest,hätte,hätten,hättet,hätten
-1,,,werden,"to become, will (future auxiliary), to be (passive auxiliary)","devenir, auxiliaire du futur et du passif",würde,würdest,würde,würden,würdet,würden
-1,,,können,"can, to be able to","pouvoir, être capable de",könnte,könntest,könnte,könnten,könntet,könnten
-1,,,müssen,"must, to have to, to be obliged (to do something)","devoir, être obligé (de faire quelque chose)",müsste,müsstest,müsste,müssten,müsstet,müssten
-1,,,mögen,to like,"aimer, apprécier",möchte,möchtest,möchte,möchten,möchtet,möchten
-1,,,dürfen,"to be allowed (to do something), may","être autorisé (à faire quelque chose), pouvoir",dürfte,dürftest,dürfte,dürften,dürftet,dürften
-2,,,kommen,"to come, to manage (to do something), to get to, to occur","venir, parvenir (à faire quelque chose), arriver à, se produire",käme,kämest/kämst,käme,kämen,kämet/kämt,kämen
-2,,,gehen,"to go, to leave, to work, to function (coll.), to be doing (Dat.)","aller, partir, fonctionner (familier), se porter (état de santé)",ginge,gingest/gingst,ginge,gingen,ginget/gingt,gingen
-2,,,wissen,"to know, to have knowledge",savoir,wüsste,wüsstest,wüsste,wüssten,wüsstet,wüssten
-2,,,finden,to find,trouver,fände,fändest,fände,fänden,fändet,fänden
-2,,,geben,to give,donner,gäbe,gäbest/gäbst,gäbe,gäben,gäbet/gäbt,gäben
-2,,,nehmen,"to take, to put oneself (in a certain state)","prendre, se mettre (dans un certain état)",nähme,nähmest/nähmst,nähme,nähmen,nähmet/nähmt,nähmen
-2,,,tun,"to do, to do something to someone","faire, faire quelque chose à quelqu'un",täte,tätest,täte,täten,tätet,täten
-3,,,stehen,"to stand, to be located, to be written","être debout, se trouver, être écrit",stünde/stände,stündest/ständest,stünde/stände,stünden/ständen,stündet/ständet,stünden/ständen
-3,,,liegen,"to lie, to be located","être allongé, se trouver, être situé",läge,lägest/lägst,läge,lägen,läget/lägt,lägen
-3,,,sitzen,"to be seated, to sit, to fit (of clothing)","être assis, être installé, aller (pour un vêtement)",säße,säßest/säßt,säße,säßen,säßet/säßt,säßen
-3,,,halten,"to hold, to stop, to support, to keep","tenir, arrêter, soutenir, garder",hielte,hieltest,hielte,hielten,hieltet,hielten
-3,,,lassen,"to let, to leave, to allow, to have something done","laisser, permettre, faire faire quelque chose",ließe,ließest/ließt,ließe,ließen,ließet/ließt,ließen
-3,,,bringen,"to bring, to take, to lead","apporter, emmener, amener, conduire",brächte,brächtest,brächte,brächten,brächtet,brächten
-3,,,denken,"to think, to consider","penser, considérer",dächte,dächtest,dächte,dächten,dächtet,dächten
+exercise,question,answer,german,english,french,ich,du,er/sie/es,wir,ihr,Sie,explanation_english,explanation_french
+1,,,sein,to be,être,wäre,wärest,wäre,wären,wäret,wären,Placeholder,Placeholder
+1,,,haben,"to have, to contain","avoir, contenir",hätte,hättest,hätte,hätten,hättet,hätten,Placeholder,Placeholder
+1,,,werden,"to become, will (future auxiliary), to be (passive auxiliary)","devenir, auxiliaire du futur et du passif",würde,würdest,würde,würden,würdet,würden,Placeholder,Placeholder
+1,,,können,"can, to be able to","pouvoir, être capable de",könnte,könntest,könnte,könnten,könntet,könnten,Placeholder,Placeholder
+1,,,müssen,"must, to have to, to be obliged (to do something)","devoir, être obligé (de faire quelque chose)",müsste,müsstest,müsste,müssten,müsstet,müssten,Placeholder,Placeholder
+1,,,mögen,to like,"aimer, apprécier",möchte,möchtest,möchte,möchten,möchtet,möchten,Placeholder,Placeholder
+1,,,dürfen,"to be allowed (to do something), may","être autorisé (à faire quelque chose), pouvoir",dürfte,dürftest,dürfte,dürften,dürftet,dürften,Placeholder,Placeholder
+2,,,sein,to be,être,,,,,,,sein → er/sie/es wäre<br><br>sein = to be,sein → er/sie/es wäre<br><br>sein = être
+2,,,haben,"to have, to contain","avoir, contenir",,,,,,,"haben → er/sie/es hätte<br><br>haben = to have, to contain","haben → er/sie/es hätte<br><br>haben = avoir, contenir"
+2,,,werden,"to become, will (future auxiliary), to be (passive auxiliary)","devenir, auxiliaire du futur et du passif",,,,,,,"werden → er/sie/es würde<br><br>werden = to become, will (future auxiliary), to be (passive auxiliary)","werden → er/sie/es würde<br><br>werden = devenir, auxiliaire du futur et du passif"
+2,,,können,"can, to be able to","pouvoir, être capable de",,,,,,,"können → er/sie/es könnte<br><br>können = can, to be able to","können → er/sie/es könnte<br><br>können = pouvoir, être capable de"
+2,,,müssen,"must, to have to, to be obliged (to do something)","devoir, être obligé (de faire quelque chose)",,,,,,,"müssen → er/sie/es müsste<br><br>müssen = must, to have to, to be obliged (to do something)","müssen → er/sie/es müsste<br><br>müssen = devoir, être obligé (de faire quelque chose)"
+2,,,mögen,to like,"aimer, apprécier",,,,,,,mögen → er/sie/es möchte<br><br>mögen = to like,"mögen → er/sie/es möchte<br><br>mögen = aimer, apprécier"
+2,,,dürfen,"to be allowed (to do something), may","être autorisé (à faire quelque chose), pouvoir",,,,,,,"dürfen → er/sie/es dürfte<br><br>dürfen = to be allowed (to do something), may","dürfen → er/sie/es dürfte<br><br>dürfen = être autorisé (à faire quelque chose), pouvoir"
+3,,,kommen,"to come, to manage (to do something), to get to, to occur","venir, parvenir (à faire quelque chose), arriver à, se produire",würde kommen/käme,würdest kommen/kämest/kämst,würde kommen/käme,würden kommen/kämen,würdet kommen/kämet/kämt,würden kommen/kämen,Placeholder,Placeholder
+3,,,gehen,"to go, to leave, to work, to function (coll.), to be doing (Dat.)","aller, partir, fonctionner (familier), se porter (état de santé)",würde gehen/ginge,würdest gehen/gingest/gingst,würde gehen/ginge,würden gehen/gingen,würdet gehen/ginget/gingt,würden gehen/gingen,Placeholder,Placeholder
+3,,,wissen,"to know, to have knowledge",savoir,würde wissen/wüsste,würdest wissen/wüsstest,würde wissen/wüsste,würden wissen/wüssten,würdet wissen/wüsstet,würden wissen/wüssten,Placeholder,Placeholder
+3,,,finden,to find,trouver,würde finden/fände,würdest finden/fändest,würde finden/fände,würden finden/fänden,würdet finden/fändet,würden finden/fänden,Placeholder,Placeholder
+3,,,geben,to give,donner,würde geben/gäbe,würdest geben/gäbest/gäbst,würde geben/gäbe,würden geben/gäben,würdet geben/gäbet/gäbt,würden geben/gäben,Placeholder,Placeholder
+3,,,nehmen,"to take, to put oneself (in a certain state)","prendre, se mettre (dans un certain état)",würde nehmen/nähme,würdest nehmen/nähmest/nähmst,würde nehmen/nähme,würden nehmen/nähmen,würdet nehmen/nähmet/nähmt,würden nehmen/nähmen,Placeholder,Placeholder
+3,,,tun,"to do, to do something to someone","faire, faire quelque chose à quelqu'un",würde tun/täte,würdest tun/tätest,würde tun/täte,würden tun/täten,würdet tun/tätet,würden tun/täten,Placeholder,Placeholder
+4,,,stehen,"to stand, to be located, to be written","être debout, se trouver, être écrit",würde stehen/stünde/stände,würdest stehen/stündest/ständest,würde stehen/stünde/stände,würden stehen/stünden/ständen,würdet stehen/stündet/ständet,würden stehen/stünden/ständen,Placeholder,Placeholder
+4,,,liegen,"to lie, to be located","être allongé, se trouver, être situé",würde liegen/läge,würdest liegen/lägest/lägst,würde liegen/läge,würden liegen/lägen,würdet liegen/läget/lägt,würden liegen/lägen,Placeholder,Placeholder
+4,,,sitzen,"to be seated, to sit, to fit (of clothing)","être assis, être installé, aller (pour un vêtement)",würde sitzen/säße,würdest sitzen/säßest/säßt,würde sitzen/säße,würden sitzen/säßen,würdet sitzen/säßet/säßt,würden sitzen/säßen,Placeholder,Placeholder
+4,,,halten,"to hold, to stop, to support, to keep","tenir, arrêter, soutenir, garder",würde halten/hielte,würdest halten/hieltest,würde halten/hielte,würden halten/hielten,würdet halten/hieltet,würden halten/hielten,Placeholder,Placeholder
+4,,,lassen,"to let, to leave, to allow, to have something done","laisser, permettre, faire faire quelque chose",würde lassen/ließe,würdest lassen/ließest/ließt,würde lassen/ließe,würden lassen/ließen,würdet lassen/ließet/ließt,würden lassen/ließen,Placeholder,Placeholder
+4,,,bringen,"to bring, to take, to lead","apporter, emmener, amener, conduire",würde bringen/brächte,würdest bringen/brächtest,würde bringen/brächte,würden bringen/brächten,würdet bringen/brächtet,würden bringen/brächten,Placeholder,Placeholder
+4,,,denken,"to think, to consider","penser, considérer",würde denken/dächte,würdest denken/dächtest,würde denken/dächte,würden denken/dächten,würdet denken/dächtet,würden denken/dächten,Placeholder,Placeholder
+5,,,kommen,"to come, to manage (to do something), to get to, to occur","venir, parvenir (à faire quelque chose), arriver à, se produire",,,,,,,"kommen → er/sie/es würde kommen<br><br>kommen = to come, to manage (to do something), to get to, to occur","kommen → er/sie/es würde kommen<br><br>kommen = venir, parvenir (à faire quelque chose), arriver à, se produire"
+5,,,gehen,"to go, to leave, to work, to function (coll.), to be doing (Dat.)","aller, partir, fonctionner (familier), se porter (état de santé)",,,,,,,"gehen → er/sie/es würde gehen<br><br>gehen = to go, to leave, to work, to function (coll.), to be doing (Dat.)","gehen → er/sie/es würde gehen<br><br>gehen = aller, partir, fonctionner (familier), se porter (état de santé)"
+5,,,wissen,"to know, to have knowledge",savoir,,,,,,,"wissen → er/sie/es würde wissen<br><br>wissen = to know, to have knowledge",wissen → er/sie/es würde wissen<br><br>wissen = savoir
+5,,,finden,to find,trouver,,,,,,,finden → er/sie/es würde finden<br><br>finden = to find,finden → er/sie/es würde finden<br><br>finden = trouver
+5,,,geben,to give,donner,,,,,,,geben → er/sie/es würde geben<br><br>geben = to give,geben → er/sie/es würde geben<br><br>geben = donner
+5,,,nehmen,"to take, to put oneself (in a certain state)","prendre, se mettre (dans un certain état)",,,,,,,"nehmen → er/sie/es würde nehmen<br><br>nehmen = to take, to put oneself (in a certain state)","nehmen → er/sie/es würde nehmen<br><br>nehmen = prendre, se mettre (dans un certain état)"
+5,,,tun,"to do, to do something to someone","faire, faire quelque chose à quelqu'un",,,,,,,"tun → er/sie/es würde tun<br><br>tun = to do, to do something to someone","tun → er/sie/es würde tun<br><br>tun = faire, faire quelque chose à quelqu'un"
+6,,,stehen,"to stand, to be located, to be written","être debout, se trouver, être écrit",,,,,,,"stehen → er/sie/es würde stehen<br><br>stehen = to stand, to be located, to be written","stehen → er/sie/es würde stehen<br><br>stehen = être debout, se trouver, être écrit"
+6,,,liegen,"to lie, to be located","être allongé, se trouver, être situé",,,,,,,"liegen → er/sie/es würde liegen<br><br>liegen = to lie, to be located","liegen → er/sie/es würde liegen<br><br>liegen = être allongé, se trouver, être situé"
+6,,,sitzen,"to be seated, to sit, to fit (of clothing)","être assis, être installé, aller (pour un vêtement)",,,,,,,"sitzen → er/sie/es würde sitzen<br><br>sitzen = to be seated, to sit, to fit (of clothing)","sitzen → er/sie/es würde sitzen<br><br>sitzen = être assis, être installé, aller (pour un vêtement)"
+6,,,halten,"to hold, to stop, to support, to keep","tenir, arrêter, soutenir, garder",,,,,,,"halten → er/sie/es würde halten<br><br>halten = to hold, to stop, to support, to keep","halten → er/sie/es würde halten<br><br>halten = tenir, arrêter, soutenir, garder"
+6,,,lassen,"to let, to leave, to allow, to have something done","laisser, permettre, faire faire quelque chose",,,,,,,"lassen → er/sie/es würde lassen<br><br>lassen = to let, to leave, to allow, to have something done","lassen → er/sie/es würde lassen<br><br>lassen = laisser, permettre, faire faire quelque chose"
+6,,,bringen,"to bring, to take, to lead","apporter, emmener, amener, conduire",,,,,,,"bringen → er/sie/es würde bringen<br><br>bringen = to bring, to take, to lead","bringen → er/sie/es würde bringen<br><br>bringen = apporter, emmener, amener, conduire"
+6,,,denken,"to think, to consider","penser, considérer",,,,,,,"denken → er/sie/es würde denken<br><br>denken = to think, to consider","denken → er/sie/es würde denken<br><br>denken = penser, considérer"
+7,,,kommen,"to come, to manage (to do something), to get to, to occur","venir, parvenir (à faire quelque chose), arriver à, se produire",,,,,,,kommen → er/sie/es wäre gekommen,kommen → er/sie/es wäre gekommen
+7,,,gehen,"to go, to leave, to work, to function (coll.), to be doing (Dat.)","aller, partir, fonctionner (familier), se porter (état de santé)",,,,,,,gehen → er/sie/es wäre gegangen,gehen → er/sie/es wäre gegangen
+7,,,wissen,"to know, to have knowledge",savoir,,,,,,,wissen → er/sie/es hätte gewusst,wissen → er/sie/es hätte gewusst
+7,,,finden,to find,trouver,,,,,,,finden → er/sie/es hätte gefunden,finden → er/sie/es hätte gefunden
+7,,,geben,to give,donner,,,,,,,geben → er/sie/es hätte gegeben,geben → er/sie/es hätte gegeben
+7,,,nehmen,"to take, to put oneself (in a certain state)","prendre, se mettre (dans un certain état)",,,,,,,nehmen → er/sie/es hätte genommen,nehmen → er/sie/es hätte genommen
+7,,,tun,"to do, to do something to someone","faire, faire quelque chose à quelqu'un",,,,,,,tun → er/sie/es hätte getan,tun → er/sie/es hätte getan
+8,,,stehen,"to stand, to be located, to be written","être debout, se trouver, être écrit",,,,,,,stehen → er/sie/es hätte gestanden,stehen → er/sie/es hätte gestanden
+8,,,liegen,"to lie, to be located","être allongé, se trouver, être situé",,,,,,,liegen → er/sie/es hätte gelegen,liegen → er/sie/es hätte gelegen
+8,,,sitzen,"to be seated, to sit, to fit (of clothing)","être assis, être installé, aller (pour un vêtement)",,,,,,,sitzen → er/sie/es hätte gesessen,sitzen → er/sie/es hätte gesessen
+8,,,halten,"to hold, to stop, to support, to keep","tenir, arrêter, soutenir, garder",,,,,,,halten → er/sie/es hätte gehalten,halten → er/sie/es hätte gehalten
+8,,,lassen,"to let, to leave, to allow, to have something done","laisser, permettre, faire faire quelque chose",,,,,,,lassen → er/sie/es hätte <infinitive> lassen,lassen → er/sie/es hätte <infinitive> lassen
+8,,,bringen,"to bring, to take, to lead","apporter, emmener, amener, conduire",,,,,,,bringen → er/sie/es hätte gebracht,bringen → er/sie/es hätte gebracht
+8,,,denken,"to think, to consider","penser, considérer",,,,,,,denken → er/sie/es hätte gedacht,denken → er/sie/es hätte gedacht
+9,,,sein,to be,être,,,,,,,sein → er/sie/es wäre gewesen,sein → er/sie/es wäre gewesen
+9,,,haben,"to have, to contain","avoir, contenir",,,,,,,haben → er/sie/es hätte gehabt,haben → er/sie/es hätte gehabt
+9,,,werden,"to become, will (future auxiliary), to be (passive auxiliary)","devenir, auxiliaire du futur et du passif",,,,,,,werden → er/sie/es wäre geworden,werden → er/sie/es wäre geworden
+9,,,können,"can, to be able to","pouvoir, être capable de",,,,,,,können → er/sie/es hätte <infinitive> können,können → er/sie/es hätte <infinitive> können
+9,,,müssen,"must, to have to, to be obliged (to do something)","devoir, être obligé (de faire quelque chose)",,,,,,,müssen → er/sie/es hätte <infinitive> müssen,müssen → er/sie/es hätte <infinitive> müssen
+9,,,mögen,to like,"aimer, apprécier",,,,,,,mögen → er/sie/es hätte <infinitive> mögen,mögen → er/sie/es hätte <infinitive> mögen
+9,,,dürfen,"to be allowed (to do something), may","être autorisé (à faire quelque chose), pouvoir",,,,,,,dürfen → er/sie/es hätte <infinitive> dürfen,dürfen → er/sie/es hätte <infinitive> dürfen
+10,,,kommen,"to come, to manage (to do something), to get to, to occur","venir, parvenir (à faire quelque chose), arriver à, se produire",käme,kämest/kämst,käme,kämen,kämet/kämt,kämen,Placeholder,Placeholder
+10,,,gehen,"to go, to leave, to work, to function (coll.), to be doing (Dat.)","aller, partir, fonctionner (familier), se porter (état de santé)",ginge,gingest/gingst,ginge,gingen,ginget/gingt,gingen,Placeholder,Placeholder
+10,,,wissen,"to know, to have knowledge",savoir,wüsste,wüsstest,wüsste,wüssten,wüsstet,wüssten,Placeholder,Placeholder
+10,,,finden,to find,trouver,fände,fändest,fände,fänden,fändet,fänden,Placeholder,Placeholder
+10,,,geben,to give,donner,gäbe,gäbest/gäbst,gäbe,gäben,gäbet/gäbt,gäben,Placeholder,Placeholder
+10,,,nehmen,"to take, to put oneself (in a certain state)","prendre, se mettre (dans un certain état)",nähme,nähmest/nähmst,nähme,nähmen,nähmet/nähmt,nähmen,Placeholder,Placeholder
+10,,,tun,"to do, to do something to someone","faire, faire quelque chose à quelqu'un",täte,tätest,täte,täten,tätet,täten,Placeholder,Placeholder
+11,,,stehen,"to stand, to be located, to be written","être debout, se trouver, être écrit",stünde/stände,stündest/ständest,stünde/stände,stünden/ständen,stündet/ständet,stünden/ständen,Placeholder,Placeholder
+11,,,liegen,"to lie, to be located","être allongé, se trouver, être situé",läge,lägest/lägst,läge,lägen,läget/lägt,lägen,Placeholder,Placeholder
+11,,,sitzen,"to be seated, to sit, to fit (of clothing)","être assis, être installé, aller (pour un vêtement)",säße,säßest/säßt,säße,säßen,säßet/säßt,säßen,Placeholder,Placeholder
+11,,,halten,"to hold, to stop, to support, to keep","tenir, arrêter, soutenir, garder",hielte,hieltest,hielte,hielten,hieltet,hielten,Placeholder,Placeholder
+11,,,lassen,"to let, to leave, to allow, to have something done","laisser, permettre, faire faire quelque chose",ließe,ließest/ließt,ließe,ließen,ließet/ließt,ließen,Placeholder,Placeholder
+11,,,bringen,"to bring, to take, to lead","apporter, emmener, amener, conduire",brächte,brächtest,brächte,brächten,brächtet,brächten,Placeholder,Placeholder
+11,,,denken,"to think, to consider","penser, considérer",dächte,dächtest,dächte,dächten,dächtet,dächten,Placeholder,Placeholder
+12,,,kommen,"to come, to manage (to do something), to get to, to occur","venir, parvenir (à faire quelque chose), arriver à, se produire",,,,,,,"kommen → er/sie/es käme<br><br>kommen = to come, to manage (to do something), to get to, to occur","kommen → er/sie/es käme<br><br>kommen = venir, parvenir (à faire quelque chose), arriver à, se produire"
+12,,,gehen,"to go, to leave, to work, to function (coll.), to be doing (Dat.)","aller, partir, fonctionner (familier), se porter (état de santé)",,,,,,,"gehen → er/sie/es ginge<br><br>gehen = to go, to leave, to work, to function (coll.), to be doing (Dat.)","gehen → er/sie/es ginge<br><br>gehen = aller, partir, fonctionner (familier), se porter (état de santé)"
+12,,,wissen,"to know, to have knowledge",savoir,,,,,,,"wissen → er/sie/es wüsste<br><br>wissen = to know, to have knowledge",wissen → er/sie/es wüsste<br><br>wissen = savoir
+12,,,finden,to find,trouver,,,,,,,finden → er/sie/es fände<br><br>finden = to find,finden → er/sie/es fände<br><br>finden = trouver
+12,,,geben,to give,donner,,,,,,,geben → er/sie/es gäbe<br><br>geben = to give,geben → er/sie/es gäbe<br><br>geben = donner
+12,,,nehmen,"to take, to put oneself (in a certain state)","prendre, se mettre (dans un certain état)",,,,,,,"nehmen → er/sie/es nähme<br><br>nehmen = to take, to put oneself (in a certain state)","nehmen → er/sie/es nähme<br><br>nehmen = prendre, se mettre (dans un certain état)"
+12,,,tun,"to do, to do something to someone","faire, faire quelque chose à quelqu'un",,,,,,,"tun → er/sie/es täte<br><br>tun = to do, to do something to someone","tun → er/sie/es täte<br><br>tun = faire, faire quelque chose à quelqu'un"
+13,,,stehen,"to stand, to be located, to be written","être debout, se trouver, être écrit",,,,,,,"stehen → er/sie/es stünde/stände<br><br>stehen = to stand, to be located, to be written","stehen → er/sie/es stünde/stände<br><br>stehen = être debout, se trouver, être écrit"
+13,,,liegen,"to lie, to be located","être allongé, se trouver, être situé",,,,,,,"liegen → er/sie/es läge<br><br>liegen = to lie, to be located","liegen → er/sie/es läge<br><br>liegen = être allongé, se trouver, être situé"
+13,,,sitzen,"to be seated, to sit, to fit (of clothing)","être assis, être installé, aller (pour un vêtement)",,,,,,,"sitzen → er/sie/es säße<br><br>sitzen = to be seated, to sit, to fit (of clothing)","sitzen → er/sie/es säße<br><br>sitzen = être assis, être installé, aller (pour un vêtement)"
+13,,,halten,"to hold, to stop, to support, to keep","tenir, arrêter, soutenir, garder",,,,,,,"halten → er/sie/es hielte<br><br>halten = to hold, to stop, to support, to keep","halten → er/sie/es hielte<br><br>halten = tenir, arrêter, soutenir, garder"
+13,,,lassen,"to let, to leave, to allow, to have something done","laisser, permettre, faire faire quelque chose",,,,,,,"lassen → er/sie/es ließe<br><br>lassen = to let, to leave, to allow, to have something done","lassen → er/sie/es ließe<br><br>lassen = laisser, permettre, faire faire quelque chose"
+13,,,bringen,"to bring, to take, to lead","apporter, emmener, amener, conduire",,,,,,,"bringen → er/sie/es brächte<br><br>bringen = to bring, to take, to lead","bringen → er/sie/es brächte<br><br>bringen = apporter, emmener, amener, conduire"
+13,,,denken,"to think, to consider","penser, considérer",,,,,,,"denken → er/sie/es dächte<br><br>denken = to think, to consider","denken → er/sie/es dächte<br><br>denken = penser, considérer"

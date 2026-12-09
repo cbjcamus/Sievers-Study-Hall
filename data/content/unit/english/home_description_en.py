@@ -21,7 +21,7 @@ HOME_DESCRIPTION_EN = {
     praepositionen_artikel: "Cases following prepositions",
     verben_artikel: "Cases following verbs",
 
-    konnektoren: "Conjunctions and causal adverbs",
+    konnektoren: "Conjunctions, connecting adverbs and constructions",
     fragen: "Question words" ,
     adverbien: "Adverbs, adverbs and some more adverbs",
     wortstellung: "Word order in German sentences",
