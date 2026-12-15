@@ -21,10 +21,6 @@ h2 {
     margin-top: 20px;
 }
 
-.hidden {
-    display: none;
-}
-
 /* ==========================================================================
    Shared Cards & Text Containers
    ========================================================================== */
@@ -564,6 +560,11 @@ body.day-mode .inline-bulb-icon.icon-day {
     display: flex;
     align-items: flex-end;
     gap: 8px;
+}
+
+.flag-form.hidden,
+.hidden {
+    display: none;
 }
 
 .flag-button {
