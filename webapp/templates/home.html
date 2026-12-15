@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ lang_code or 'en' }}">
 <head>
-    <title>Sievers Study Hall – Practice German for Free</title>
-    <meta name="description" content="{{ meta_description }}">
+    <title>{{ t("meta.home_title") }}</title>
+    <meta name="description" content="{{ t('meta.home_description') }}">
     {% from "macros/header.html" import header %}
     {{ header() }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/home.css', v='2026-09-20-1') }}">
+          href="{{ url_for('static', filename='css/home.css', v='2026-12-15-1') }}">
 </head>
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -19,7 +19,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ prepositions }}</h2>
+            <h2>{{ t("home.section_prepositions") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -36,7 +36,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ sentence_structure }}</h2>
+            <h2>{{ t("home.section_sentence_structure") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -52,7 +52,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ articles }}</h2>
+            <h2>{{ t("home.section_articles") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -68,7 +68,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ verbs }}</h2>
+            <h2>{{ t("home.section_verbs") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -83,7 +83,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ nouns }}</h2>
+            <h2>{{ t("home.section_nouns") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -98,7 +98,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ adjectives }}</h2>
+            <h2>{{ t("home.section_adjectives") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -113,7 +113,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ conjugation }}</h2>
+            <h2>{{ t("home.section_conjugation") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -133,7 +133,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ etymology }}</h2>
+            <h2>{{ t("home.section_etymology") }}</h2>
             {{ display_button() }}
         </div>
 
@@ -148,7 +148,7 @@
 
     <div class="section">
         <div class="section-header">
-            <h2>{{ other }}</h2>
+            <h2>{{ t("home.section_other") }}</h2>
             {{ display_button() }}
         </div>
 

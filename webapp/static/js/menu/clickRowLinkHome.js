@@ -1,8 +1,14 @@
-document.querySelectorAll(".unit-row").forEach(row => {
-    row.addEventListener("click", () => {
-        const link = row.querySelector(".unit-link");
+document.querySelectorAll(".unit-row").forEach((row) => {
+    row.addEventListener("click", (event) => {
+        if (event.target.closest("a, button, form")) return;
+        if (window.getSelection()?.toString()) return;
 
-        if (link) {
+        const link = row.querySelector(".unit-link");
+        if (!link) return;
+
+        if (event.ctrlKey || event.metaKey) {
+            window.open(link.href, "_blank");
+        } else {
             window.location.href = link.href;
         }
     });

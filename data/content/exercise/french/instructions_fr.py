@@ -1,133 +1,123 @@
-from data.data_processing.exercises import isolation, context, synonym, antonym, prompt
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 INSTRUCTION_UNIT_FR = {
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         "Complétez la phrase suivante avec la préposition indiquée et l'article ou le pronom qui convient :",
 
-    verben_artikel:
+    Unit.verben_artikel:
         "Complétez la phrase suivante avec l'article ou le pronom qui convient :",
 
-    wortstellung:
+    Unit.wortstellung:
         "Traduisez la phrase française suivante en tenant compte des indications éventuelles :",
 
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         "Complétez la phrase suivante avec le mot qui convient :",
 
-    partizip_II:
+    Unit.partizip_II:
         "Donnez le participe passé (Partizip II) du verbe suivant :",
 
-    perfekt:
+    Unit.perfekt:
         "Rédigez une ou deux phrases en allemand en utilisant le verbe suivant au passé composé (<i>Perfekt</i>) :",
 
-    imperativ:
+    Unit.imperativ:
         "Conjuguez le verbe suivant à l'impératif :",
 
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         "Conjuguez au Konjunktiv I le verbe suivant :",
 
-    partizip_I:
+    Unit.partizip_I:
         "Donnez le participe présent (Partizip I) du verbe suivant :",
 
-    genus_regeln:
+    Unit.genus_regeln:
         "Donnez l'article défini (der, die ou das) correspondant au nom indiqué :",
 
-    genus:
+    Unit.genus:
         "Donnez l'article défini (der, die ou das) correspondant au nom indiqué :",
 
-    plural:
+    Unit.plural:
         "Donnez le pluriel du nom suivant :",
 
-    alpha:
+    Unit.alpha:
         "Rédigez une phrase (ou deux) en utilisant la conjonction suivante :",
 }
 
 INSTRUCTION_SUBCATEGORY_FR = {
-    praepositionen: {
-        context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
-        isolation: "Traduisez la préposition ci-dessous :",
-        synonym: "Trouvez un synonyme pour la préposition suivante :",
-        antonym: "Trouvez un antonyme pour la préposition suivante :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant la préposition suivante dans le sens indiqué :"
+    Unit.praepositionen: {
+        Subcategory.context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
+        Subcategory.isolation: "Traduisez la préposition ci-dessous :",
+        Subcategory.synonym: "Trouvez un synonyme pour la préposition suivante :",
+        Subcategory.antonym: "Trouvez un antonyme pour la préposition suivante :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant la préposition suivante dans le sens indiqué :"
     },
 
-    praepositionen_verben: {
-        isolation: "Donnez la préposition associée au verbe suivant :",
-        context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant la paire verbe-préposition suivante :"
+    Unit.praepositionen_verben: {
+        Subcategory.isolation: "Donnez la préposition associée au verbe suivant :",
+        Subcategory.context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant la paire verbe-préposition suivante :"
     },
 
-    praepositionen_adjektive: {
-        isolation: "Donnez la préposition associée à l'adjectif suivant :",
-        context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation: "Donnez la préposition associée à l'adjectif suivant :",
+        Subcategory.context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
     },
 
-    praepositionen_nomen: {
-        isolation: "Donnez la préposition associée au nom suivant :",
-        context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation: "Donnez la préposition associée au nom suivant :",
+        Subcategory.context: "Complétez la phrase ci-dessous avec la préposition qui convient :",
     },
 
-    artikel: {
-        isolation: "Écrivez l'article qui correspond au cas et au genre indiqués :",
-        context: "Complétez la phrase suivante avec l'article qui convient :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant l'article suivant :"
+    Unit.artikel: {
+        Subcategory.isolation: "Écrivez l'article qui correspond au cas et au genre indiqués :",
+        Subcategory.context: "Complétez la phrase suivante avec l'article qui convient :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant l'article suivant :"
     },
 
-    konnektoren: {
-        isolation: "Traduisez le connecteur suivant :",
-        context: "Complétez la phrase suivante avec le connecteur qui convient :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant le connecteur suivant :",
-        synonym: "Trouvez un synonyme pour le connecteur suivant :",
+    Unit.konnektoren: {
+        Subcategory.isolation: "Traduisez le connecteur suivant :",
+        Subcategory.context: "Complétez la phrase suivante avec le connecteur qui convient :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant le connecteur suivant :",
+        Subcategory.synonym: "Trouvez un synonyme pour le connecteur suivant :",
     },
 
-    fragen: {
-        isolation: "Traduisez le mot interrogatif suivant :",
-        context: "Complétez la phrase suivante avec le mot interrogatif qui convient :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant le mot interrogatif suivant :",
+    Unit.fragen: {
+        Subcategory.isolation: "Traduisez le mot interrogatif suivant :",
+        Subcategory.context: "Complétez la phrase suivante avec le mot interrogatif qui convient :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant le mot interrogatif suivant :",
     },
 
-    adverbien: {
-        isolation: "Traduisez l'adverbe suivant :",
-        context: "Complétez la phrase suivante avec l'adverbe qui convient :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant l'adverbe suivant :",
-        synonym: "Trouvez un synonyme pour l'adverbe suivant :",
-        antonym: "Trouvez un antonyme pour l'adverbe suivant :",
+    Unit.adverbien: {
+        Subcategory.isolation: "Traduisez l'adverbe suivant :",
+        Subcategory.context: "Complétez la phrase suivante avec l'adverbe qui convient :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant l'adverbe suivant :",
+        Subcategory.synonym: "Trouvez un synonyme pour l'adverbe suivant :",
+        Subcategory.antonym: "Trouvez un antonyme pour l'adverbe suivant :",
     },
 
-    verben: {
-        isolation: "Traduisez le verbe suivant :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant le verbe suivant :"
+    Unit.verben: {
+        Subcategory.isolation: "Traduisez le verbe suivant :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant le verbe suivant :"
     },
 
-    adjektive: {
-        isolation: "Traduisez l'adjectif suivant :",
-        synonym: "Trouvez un synonyme pour l'adjectif suivant :",
-        prompt: "Rédigez une ou deux phrases en allemand en utilisant l'adjectif suivant :"
+    Unit.adjektive: {
+        Subcategory.isolation: "Traduisez l'adjectif suivant :",
+        Subcategory.synonym: "Trouvez un synonyme pour l'adjectif suivant :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en utilisant l'adjectif suivant :"
     },
 
-    praesens: {
-        isolation: "Conjuguez le verbe suivant au présent :",
-        prompt: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au présent de l'indicatif :"
+    Unit.praesens: {
+        Subcategory.isolation: "Conjuguez le verbe suivant au présent :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au présent de l'indicatif :"
     },
 
-    praeteritum: {
-        isolation: "Conjuguez le verbe suivant au prétérit (Präteritum) :",
-        prompt: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au prétérit (<i>Präteritum</i>) :"
+    Unit.praeteritum: {
+        Subcategory.isolation: "Conjuguez le verbe suivant au prétérit (Präteritum) :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au prétérit (<i>Präteritum</i>) :"
     },
 
-    konjunktiv_II: {
-        isolation: "Conjuguez au Konjunktiv II le verbe suivant :",
-        prompt: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II :",
+    Unit.konjunktiv_II: {
+        Subcategory.isolation: "Conjuguez au Konjunktiv II le verbe suivant :",
+        Subcategory.short_writing: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II :",
     },
 }
 
@@ -136,12 +126,12 @@ INSTRUCTION_CATEGORY_FR = {
 }
 
 INSTRUCTION_EXERCISE_FR = {
-    praepositionen: {
+    Unit.praepositionen: {
         45: "Traduisez le groupe prépositionnel ci-dessous :",
         46: "Complétez la phrase ci-dessous avec le groupe prépositionnel qui convient :",
     },
 
-    pronominaladverbien: {
+    Unit.pronominaladverbien: {
         1: "Complétez la phrase suivante avec l'adverbe pronominal en <i>Da</i> qui convient :",
         2: "Complétez la phrase suivante avec l'adverbe pronominal en <i>Da</i> qui convient :",
 
@@ -155,17 +145,17 @@ INSTRUCTION_EXERCISE_FR = {
         9: "Complétez la phrase suivante avec l'adverbe pronominal en <i>Wo</i> qui convient :",
     },
 
-    konnektoren: {
+    Unit.konnektoren: {
         8: "Écrivez une ou deux phrases en allemand en utilisant la structure ou la conjonction suivante dans la fonction décrite :",
         32: "Écrivez une ou deux phrases en allemand en utilisant la structure ou la conjonction suivante dans la fonction décrite :",
         60: "Écrivez une ou deux phrases en allemand en utilisant la structure ou la conjonction suivante dans la fonction décrite :",
     },
 
-    artikel: {
+    Unit.artikel: {
         38: "Traduisez l'article suivant :",
     },
 
-    pronomen: {
+    Unit.pronomen: {
         1: "Écrivez le pronom nominatif qui correspond à la personne donnée :",
         2: "Complétez la phrase suivante avec le pronom nominatif qui convient :",
         3: "Rédigez une ou deux phrases en allemand en utilisant le pronom suivant :",
@@ -218,7 +208,7 @@ INSTRUCTION_EXERCISE_FR = {
         46: "Complétez la phrase suivante avec le pronom en <i>die ...</i> qui convient :",
     },
 
-    komparativ_superlativ: {
+    Unit.komparativ_superlativ: {
         1: "Écrivez le comparatif de l'adjectif suivant :",
         2: "Écrivez le comparatif de l'adjectif suivant :",
         3: "Écrivez le comparatif de l'adjectif suivant :",
@@ -234,7 +224,7 @@ INSTRUCTION_EXERCISE_FR = {
         12: "Écrivez le superlatif de l'adjectif suivant :",
     },
 
-    adjektivdeklinationen: {
+    Unit.adjektivdeklinationen: {
         1: "Complétez le groupe nominal avec la forme correcte de l'adjectif indiqué :",
         2: "Complétez la phrase avec la forme correcte de l'adjectif indiqué :",
         3: "Complétez le groupe nominal avec la forme correcte de l'adjectif indiqué :",
@@ -272,7 +262,7 @@ INSTRUCTION_EXERCISE_FR = {
         32: "Complétez la phrase avec la forme correcte de l'adjectif indiqué :",
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: "Traduisez le verbe (in)séparable suivant à partir de la racine indiquée :",
         2: "Traduisez le verbe (in)séparable suivant à partir du préfixe indiqué :",
         3: "Traduisez le verbe (in)séparable suivant :",
@@ -382,7 +372,7 @@ INSTRUCTION_EXERCISE_FR = {
         103: "Traduisez le verbe (in)séparable suivant :",
     },
 
-    nomen_verben_verbindungen: {
+    Unit.nomen_verben_verbindungen: {
         1: "Trouvez le nom commun manquant dans la combinaison nom-verbe suivante :",
         2: "Trouvez le verbe manquant dans la combinaison nom-verbe suivante :",
         3: "Trouvez le nom commun manquant dans la phrase suivante :",
@@ -427,13 +417,13 @@ INSTRUCTION_EXERCISE_FR = {
         40: "Rédigez une ou deux phrases en allemand en utilisant la combinaison nom-verbe suivante :",
     },
 
-    konjunktiv_II: {
+    Unit.konjunktiv_II: {
         7: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II passé :",
         8: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II passé :",
         9: "Rédigez une ou deux phrases en allemand en conjuguant le verbe suivant au Konjunktiv II passé :",
     },
 
-    adjektive_verben_wortstaemme: {
+    Unit.adjektive_verben_wortstaemme: {
         1: "Trouvez l'adjectif manquant dans la paire adjectif-verbe suivante :",
         2: "Trouvez le verbe manquant dans la paire adjectif-verbe suivante :",
         3: "Trouvez l'adjectif manquant dans la paire adjectif-verbe suivante :",
@@ -458,7 +448,7 @@ INSTRUCTION_EXERCISE_FR = {
         20: "Trouvez le verbe manquant dans la paire adjectif-verbe suivante :",
     },
 
-    adjektive_nomen_wortstaemme: {
+    Unit.adjektive_nomen_wortstaemme: {
         1: "Trouvez l'adjectif manquant dans la paire adjectif-nom suivante :",
         2: "Trouvez le nom commun manquant dans la paire adjectif-nom suivante :",
         3: "Trouvez l'adjectif manquant dans la paire adjectif-nom suivante :",
@@ -481,7 +471,7 @@ INSTRUCTION_EXERCISE_FR = {
         18: "Trouvez le nom commun manquant dans la paire adjectif-nom suivante :",
     },
 
-    nomen_verben_wortstaemme: {
+    Unit.nomen_verben_wortstaemme: {
         1: "Trouvez le verbe manquant dans la paire nom-verbe suivante :",
         2: "Trouvez le nom commun manquant dans la paire nom-verbe suivante :",
 
@@ -580,7 +570,7 @@ INSTRUCTION_EXERCISE_FR = {
         92: "Trouvez le nom commun manquant dans la paire nom-verbe suivante :",
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: "Écrivez le nombre suivant en toutes lettres :",
         2: "Écrivez le nombre suivant en toutes lettres :",
         3: "Écrivez le nombre suivant en toutes lettres :",

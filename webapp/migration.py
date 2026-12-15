@@ -1,4 +1,4 @@
-from users.users.models import db, UserExerciseState
+from users.users.models import UserExerciseState, db
 
 
 def migrate_incorrect_state():

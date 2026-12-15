@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="{{ lang_code or 'en' }}">
+<head>
+    <title>{{ t("progress.page_title") }}</title>
+    <meta name="description" content="{{ t('progress.meta') }}">
+    {% from "macros/header.html" import header %}
+    {{ header(noindex=True) }}
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/menu.css', v='2026-12-15-1') }}">
+</head>
+<body class="{{ 'day-mode' if is_day_mode else '' }}">
+
+    <div id="page-loading-bar">
+        <div id="page-loading-progress"></div>
+    </div>
+
+{% from "macros/render_title.html" import render_title with context %}
+{% from "macros/button.html" import display_homepage_button %}
+
+{% macro render_progress_row(unit, exercise, unit_name, session, answered_questions, total_questions, score, is_exercise_started, get_level_from_exercise) %}
+    <tr>
+        <td>
+            <a href="/guidance/unit/{{ unit }}/exercise/{{ exercise }}" class="button">{{ unit_name[unit] }} {{ exercise }}</a>
+        </td>
+        <td>{{ get_level_from_exercise(unit, exercise) }}</td>
+        <td>
+            {{ answered_questions(session, unit, exercise=exercise) }}/{{ total_questions[unit][exercise] }}
+        </td>
+        <td>
+            {% if is_exercise_started(session, unit, exercise) %}
+                <form action="{{ url_for('routes.reset_exercise', unit=unit, exercise=exercise) }}" method="post" class="refresh-form">
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="refresh-button" title="{{ t('exercise.reset_progress') }}">&#8634;</button>
+                </form>
+            {% endif %}
+        </td>
+        <td>
+            <span title="{{ t('exercise.score_tooltip', exercise=exercise) }}">{{ score(session, unit, exercise=exercise) }}</span>
+        </td>
+    </tr>
+{% endmacro %}
+
+    {{ render_title(t("progress.heading")) }}
+
+    <div class="section">
+        <h2>{{ t("progress.heading") }}</h2>
+        <table class="progress-table">
+            {% for level in levels %}
+                <tr>
+                    <td>
+                        <a href="/guidance/unit/{{ random_unit_exercise[level][0] }}/exercise/{{ random_unit_exercise[level][1] }}" class="button">{{ t("progress.random_button", level=level) }}</a>
+                    </td>
+                    <td>{{ t("progress.completed_summary", percent=fractions[level], level=level) }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>{{ t("progress.unfinished_heading") }}</h2>
+        <table class="progress-table">
+            {% for (unit, exercise) in unfinished_exercises %}
+                {{ render_progress_row(unit, exercise, unit_name, session, answered_questions, total_questions, score, is_exercise_started, get_level_from_exercise) }}
+            {% endfor %}
+        </table>
+    </div>
+
+    {% if current_user.is_authenticated %}
+    <div class="section">
+        <h2>{{ t("progress.lowest_score_heading") }}</h2>
+        <table class="progress-table">
+            {% for (unit, exercise, score_) in lowest_score_exercises %}
+                {{ render_progress_row(unit, exercise, unit_name, session, answered_questions, total_questions, score, is_exercise_started, get_level_from_exercise) }}
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+    <script>
+        window.addEventListener("load", function () {
+            const loadingBar = document.getElementById("page-loading-bar");
+
+            loadingBar.classList.add("loaded");
+
+            setTimeout(function () {
+                loadingBar.classList.add("hidden");
+            }, 200);
+        });
+    </script>
+
+    {{ display_homepage_button(homepage) }}
+
+</body>
+</html>

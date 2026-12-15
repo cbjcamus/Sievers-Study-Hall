@@ -2,20 +2,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedScrollPosition = sessionStorage.getItem("resetScrollPosition");
 
     if (savedScrollPosition !== null) {
-        window.scrollTo({
-            top: Number(savedScrollPosition),
-            behavior: "instant"
-        });
-
+        const top = Number(savedScrollPosition);
+        if (Number.isFinite(top)) {
+            window.scrollTo({ top, behavior: "instant" });
+        }
         sessionStorage.removeItem("resetScrollPosition");
     }
 
-    document.querySelectorAll(".refresh-form").forEach(form => {
+    document.querySelectorAll(".refresh-form").forEach((form) => {
         form.addEventListener("submit", () => {
-            sessionStorage.setItem(
-                "resetScrollPosition",
-                String(window.scrollY)
-            );
+            sessionStorage.setItem("resetScrollPosition", String(window.scrollY));
         });
     });
 });

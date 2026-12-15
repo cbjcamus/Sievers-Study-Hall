@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ lang_code or 'en' }}">
+<head>
+    <title>{{ t("auth.sign_in_title") }}</title>
+    <meta name="description" content="{{ t('auth.sign_in_meta') }}">
+    {% from "macros/header.html" import header %}
+    {{ header(noindex=True) }}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/authorization.css', v='2026-12-15-1') }}">
+</head>
+
+<body class="{{ 'day-mode' if is_day_mode else '' }}">
+
+{% from "macros/render_title.html" import render_title with context %}
+{% from "macros/button.html" import display_homepage_button %}
+{% from "macros/flashes.html" import render_flashes %}
+
+    {{ render_title("Sievers Study Hall") }}
+
+    {{ render_flashes() }}
+
+    <h2>{{ t("auth.sign_in_heading") }}</h2>
+
+    <form method="post" action="{{ url_for('routes.signin', next=request.args.get('next')) }}" autocomplete="off">
+        <label for="email">{{ t("auth.email_label") }}</label>
+        <br>
+        <input id="email" name="email" type="email" class="input-authorization" required autofocus>
+        <br><br>
+        <label for="password">{{ t("auth.password_label") }}</label>
+        <br>
+        <input id="password" name="password" type="password" class="input-authorization" required>
+        <br><br>
+        <label><input type="checkbox" name="remember"> {{ t("auth.remember_me") }}</label>
+        <br><br>
+        <button type="submit" class="button">{{ t("auth.sign_in_button") }}</button>
+    </form>
+
+    <p>{{ t("auth.no_account_yet") }} <a href="{{ url_for('routes.signup') }}">{{ t("auth.create_one") }}</a>.</p>
+
+    <p><a href="{{ url_for('routes.forgot_password') }}">{{ t("auth.forgot_password_link") }}</a></p>
+
+    {{ display_homepage_button(homepage) }}
+
+</body>
+</html>

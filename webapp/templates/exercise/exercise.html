@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ lang_code or 'en' }}">
 <head>
-    <title>{{ unit_name }} – Practice German Grammar for Free</title>
-    <meta name="description" content="Practice German with interactive exercises. Perfect your grammar and boost your language skills online for free.">
+    <title>{{ t("meta.grammar_title", unit_name=unit_name) }}</title>
+    <meta name="description" content="{{ t('meta.grammar_description') }}">
     {% from "macros/header.html" import header %}
-    {{ header() }}
+    {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/exercise.css', v='2026-06-29-1') }}">
-    <script src="{{ url_for('static', filename='js/exercise/answer-input.js', v='2026-06-29-1') }}" defer></script>
+          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-15-1') }}">
+    <script src="{{ url_for('static', filename='js/exercise/answer-input.js', v='2026-12-14-1') }}" defer></script>
 </head>
 
 {% from "macros/render_title.html" import render_title with context %}
 {% from "macros/render_feedback.html" import render_feedback %}
 {% from "macros/button.html" import display_back_button %}
+{% from "macros/exercise.html" import render_guidance_modal, render_question_counter, render_clearance_popup %}
 
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -21,7 +22,7 @@
 
     {{ render_title(unit_name) }}
 
-    <h2 class="exercise-title">{{ exercise_title }} {{ exercise }}</h2>
+    <h2 class="exercise-title">{{ t("exercise.title_with_number", exercise=exercise) }}</h2>
 
     {% if instruction_text %}
         <div class="instruction-container">
@@ -44,7 +45,7 @@
                        id="input-answer"
                        name="answer"
                        class="input-box"
-                       placeholder="{{ enter_answer_here }}"
+                       placeholder="{{ t('exercise.enter_answer_here') }}"
                        autocomplete="off"
                        spellcheck="false"
                        inputmode="text"
@@ -61,42 +62,52 @@
 
                 <script src="{{ url_for('static', filename='js/exercise/insertSpecialCharacter.js') }}" defer></script>
 
-                <button type="submit" id="input-submit-button" class="submit-button" >{{ submit }}</button>
+                <button type="submit" id="input-submit-button" class="submit-button" >{{ t("exercise.submit") }}</button>
             {% endif %}
 
             {% if exercise_is_word_order %}
                 <input type="hidden" id="word-order-answer" name="answer" value="">
 
-                <div class="word-order-line"></div>
+                {% if options_in_word_order_exercises_hidden %}
+                    <button type="button"
+                            id="show-words-button"
+                            class="submit-button show-options-button">
+                        {{ t("exercise.show_words") }}
+                    </button>
+                {% endif %}
 
-                <div id="selected-words" class="word-order-selected"></div>
+                <div id="word-order-content"{% if options_in_word_order_exercises_hidden %} style="display: none;"{% endif %}>
+                    <div class="word-order-line"></div>
 
-                <div class="word-order-line"></div>
+                    <div id="selected-words" class="word-order-selected"></div>
 
-                <div id="available-words" class="word-order-available">
-                    {% for word in word_order_words %}
-                        <button type="button"
-                                class="word-order-word"
-                                data-word="{{ word }}"
-                                data-index="{{ loop.index0 }}">
-                            {{ word }}
-                        </button>
-                    {% endfor %}
+                    <div class="word-order-line"></div>
+
+                    <div id="available-words" class="word-order-available">
+                        {% for word in word_order_words %}
+                            <button type="button"
+                                    class="word-order-word"
+                                    data-word="{{ word }}"
+                                    data-index="{{ loop.index0 }}">
+                                {{ word }}
+                            </button>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" id="word-order-submit-button" class="submit-button word-order-submit-button">
+                    {{ t("exercise.submit") }}
+                    </button>
                 </div>
 
                 <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
-                <script src="{{ url_for('static', filename='js/exercise/wordOrder.js') }}" defer></script>
-
-                <button type="submit" id="word-order-submit-button" class="submit-button word-order-submit-button">
-                {{ submit }}
-                </button>
+                <script src="{{ url_for('static', filename='js/exercise/wordOrder.js', v='2026-12-14-1') }}" defer></script>
             {% endif %}
 
-            {% if exercise_is_prompt %}
-                <textarea id="prompt-answer"
+            {% if exercise_is_writing %}
+                <textarea id="writing-answer"
                           name="answer"
-                          class="prompt-box"
-                          placeholder="{{ enter_answer_here }}"
+                          class="writing-box"
+                          placeholder="{{ t('exercise.enter_answer_here') }}"
                           autocomplete="off"
                           spellcheck="false"
                           maxlength="300"
@@ -115,15 +126,15 @@
                 <script src="{{ url_for('static', filename='js/exercise/insertSpecialCharacter.js') }}" defer></script>
 
                 <button type="submit"
-                        id="prompt-submit-button"
+                        id="writing-submit-button"
                         class="submit-button">
-                    {{ submit }}
+                    {{ t("exercise.submit") }}
                 </button>
             {% endif %}
 
         </form>
 
-        {% if gender %}
+        {% if hint %}
             <script src="{{ url_for('static', filename='js/exercise/toggleGenderHelp.js') }}" defer></script>
 
             <div class="gender-help-container">
@@ -131,42 +142,25 @@
                         id="gender-help-button"
                         class="gender-help-button"
                         onclick="toggleGenderHelp()"
-                        title="Get a guidance for the gender">m/f/n/pl
+                        title="{{ t('exercise.hint_tooltip') }}"
+                        aria-label="{{ t('exercise.hint_tooltip') }}">
+                    <img src="{{ url_for('static', filename='icons/bulb/bulb_black.png') }}"
+                         alt=""
+                         class="gender-help-icon">
                 </button>
 
                 <div id="gender-tooltip" class="gender-tooltip" style="display: none;">
-                    {{ gender }}
+                    {{ hint | safe }}
                 </div>
             </div>
         {% endif %}
 
-        <div class="guidance-help-container" style="position:absolute; bottom:12px; left:14px; z-index:50;">
-            <button type="button"
-                    id="guidance-help-button"
-                    class="guidance-help-button"
-                    onclick="toggleGuidanceHelp()"
-                    title="Help">?
-            </button>
-        </div>
-
-        <div id="guidance-overlay" class="guidance-overlay" aria-hidden="true">
-            <div class="guidance-modal" role="dialog" aria-modal="true">
-                <div class="guidance-modal-header">
-                    <h2>Instruction</h2>
-                    <button type="button" class="guidance-close" onclick="toggleGuidanceHelp(true)" aria-label="Close">×</button>
-                </div>
-                <div class="guidance-modal-body">
-                    {{ guidance | safe }}
-                    <h2>{{ additional_help | safe }}</h2>
-                    <p align="left">{{ consult_faq | safe }}</p>
-                </div>
-            </div>
-        </div>
+        {{ render_guidance_modal(guidance, container_style="position:absolute; bottom:12px; left:14px; z-index:50;") }}
 
     </div>
 
-    {{ render_feedback(unit, exercise, is_feedback_box, result, feedback_message, your_answer, user_answer, correction,
-    current_user, False, icon_full, icon_empty, icon_flag) }}
+    {{ render_feedback(unit, exercise, is_feedback_box, result, feedback_message, user_answer, correction,
+    current_user, False, icon_full, icon_empty, icon_flag, question_id=previous_question_id) }}
 
     <script src="{{ url_for('static', filename='js/exercise/flags.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/exercise/bookmarks.js') }}" defer></script>
@@ -181,11 +175,7 @@
         {% endif %}
     {% endwith %}
 
-    <div class="question-count">
-        <form action="{{ url_for('routes.reset_exercise', unit=unit, exercise=exercise) }}" method="post" class="refresh-form">
-            {{ answered_questions }}/{{ total_questions }} <button type="submit" class="refresh-button" title="Reset progress">&#8634;</button>
-        </form>
-    </div>
+    {{ render_question_counter(unit, exercise, answered_questions, total_questions) }}
 
     {% if proverb %}
         <div class="proverb-container">
@@ -193,19 +183,9 @@
         </div>
     {% endif %}
 
-    {{ display_back_button(unit_url_path, level_exercise, back_to, unit, unit_name) }}
+    {{ display_back_button(unit_url_path, level_exercise, unit, unit_name) }}
 
-    {% if clearance_popup_title %}
-        <div id="popup-overlay" class="popup-overlay" role="dialog" aria-modal="true">
-            <div class="popup-card">
-                <button class="popup-close" aria-label="Close" onclick="document.getElementById('popup-overlay').style.display='none'">
-                  ×
-                </button>
-                <div class="popup-title">{{ clearance_popup_title | safe }}</div>
-                <div class="popup-text">{{ clearance_popup_text | safe }}</div>
-            </div>
-        </div>
-    {% endif %}
+    {{ render_clearance_popup(clearance_popup_title, clearance_popup_text) }}
 
     <script src="{{ url_for('static', filename='js/exercise/guidance.js') }}" defer></script>
 

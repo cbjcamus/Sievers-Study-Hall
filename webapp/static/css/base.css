@@ -1,56 +1,141 @@
+/* ==========================================================================
+   Theme Tokens
+   ========================================================================== */
+
+:root {
+    --bg-page: #131b22;
+    --bg-surface: #1f2f40;
+    --bg-menu-hover: #1f2f40;
+    --bg-input: #1e2a30;
+    --bg-input-readonly: #5e5e5e;
+    --bg-overlay-loading: rgba(19, 27, 34, 0.8);
+
+    --text-primary: #ffffff;
+    --text-muted: #dddddd;
+    --text-subtle-hover: #cccccc;
+
+    --border-menu: 1px solid #cccccc;
+    --border-card: 1px solid rgba(255, 255, 255, 0.12);
+    --border-input: 1px solid #ffffff;
+    --border-modal: none;
+
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
+    --card-radius: 12px;
+
+    --btn-bg: #ffffff;
+    --btn-text: #161f23;
+    --btn-border: none;
+    --btn-hover-bg: #cccccc;
+    --btn-icon-hover-bg: #f0f0f0;
+    --btn-radius: 5px;
+
+    --row-hover-bg: rgba(255, 255, 255, 0.08);
+
+    --feedback-correct-bg: #1f311c;
+    --feedback-correct-border: 1px solid rgba(255, 255, 255, 0.12);
+    --feedback-incorrect-bg: #3a1e1e;
+    --feedback-incorrect-border: 1px solid rgba(255, 255, 255, 0.12);
+    --flash-info-bg: #401f2e;
+    --flash-info-border: none;
+    --proverb-bg: #332116;
+    --proverb-border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.day-mode {
+    --bg-page: #deedfa;
+    --bg-surface: #deedfa;
+    --bg-menu-hover: #3d6a85;
+    --bg-input: #ffffff;
+    --bg-input-readonly: #e0e0e0;
+    --bg-overlay-loading: rgba(222, 237, 250, 0.8);
+
+    --text-primary: #000000;
+    --text-muted: #000000;
+    --text-subtle-hover: #555555;
+
+    --border-menu: 1px solid #000000;
+    --border-card: 2px solid #000000;
+    --border-input: 2px solid #000000;
+    --border-modal: 1px solid #000000;
+
+    --btn-text: #000000;
+    --btn-border: 1px solid #000000;
+    --btn-icon-hover-bg: #ffffff;
+
+    --row-hover-bg: rgba(0, 0, 0, 0.08);
+
+    --feedback-correct-bg: #deedfa;
+    --feedback-correct-border: 2px solid green;
+    --feedback-incorrect-bg: #deedfa;
+    --feedback-incorrect-border: 2px solid red;
+    --flash-info-bg: #deedfa;
+    --flash-info-border: 2px solid purple;
+    --proverb-bg: #deedfa;
+    --proverb-border: 2px solid orange;
+}
+
+/* ==========================================================================
+   Base & Typography
+   ========================================================================== */
+
 body {
-    background-color: #131b22;
-    color: white;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     font-family: Arial, sans-serif;
     text-align: center;
     padding: 20px;
 }
 
-body.day-mode {
-  background-color: #deedfa;
-  color: black;
-}
-
 html.day-mode,
 html.day-mode body {
     background-color: #deedfa;
-    color: black;
-}
-
-p {
-    /*line-height: 1.3;*/
-    /*margin: 1.3;*/
+    color: #000000;
 }
 
 a {
-    color: white; /* or any color you want */
+    color: var(--text-primary);
 }
 
-a:hover {
+h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: normal;
 }
 
-body.day-mode a {
-    color: black;
+h2 {
+    font-weight: normal;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   Header, Logos & Navigation Menus
+   ========================================================================== */
+
+.title-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: 0;
+}
+
+.logo-link {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.page-title {
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
 }
 
 .logo {
     height: 60px;
 }
 
-@media (max-width: 768px) {
-    .logo {
-        height: 40px;
-    }
-}
-
 .counter_logo {
     width: 60px;
-}
-
-@media (max-width: 768px) {
-    .counter_logo {
-        width: 40px;
-    }
 }
 
 .hamburger-container {
@@ -64,211 +149,100 @@ body.day-mode a {
     background: none;
     border: none;
     cursor: pointer;
-    color: white;
-}
-
-body.day-mode .hamburger {
-    color: black;
-    background: #deedfa;
-    border: black;
-}
-
-.menu {
-    display: none;
-    font-size: 24px;
-    position: absolute;
-    right: 45px;
-    top: 15px;
-    background-color: #131b22;
-    border: 1px solid #ccc;
-    z-index: 1000;
-    flex-direction: column;
-}
-
-body.day-mode .menu {
-    color: black
-    background-color: #deedfa;
-    border: 1px solid black;
-}
-
-.menu a {
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    text-decoration: none;
-    color: white;
-}
-
-body.day-mode .menu a {
-    color: black;
-    background-color: #deedfa;
-}
-
-.menu a:hover {
-    background-color: #1f2f40;
-}
-
-body.day-mode .menu a:hover {
-    background-color: #3d6a85;
-}
-
-.menu.show {
-    display: flex;
+    color: var(--text-primary);
 }
 
 .lang-container {
     position: absolute;
     top: 37px;
     right: 80px;
-    /*z-index: 1001;*/
 }
 
 .lang-button {
     font-size: 20px;
     line-height: 1;
-    padding: 0px 0px;
-    border-radius: 0px;
-    border: 0px solid #ccc;
-    background: #131b22;
-    color: white;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    background: var(--bg-page);
+    color: var(--text-primary);
     cursor: pointer;
 }
 
-body.day-mode .lang-button {
-    background: #deedfa;
-    color: black;
-    border: 0px solid black;
-}
-
+.menu,
 .lang-menu {
     display: none;
     position: absolute;
-    right: 36px;
-    top: 0px;
-    background-color: #131b22;
-    border: 1px solid #ccc;
-    min-width: 80px;
-    z-index: 1001;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    border: var(--border-menu);
     flex-direction: column;
 }
 
-body.day-mode .lang-menu {
-    background-color: #deedfa;
-    color: black;
-    border: 1px solid black;
+.menu {
+    font-size: 24px;
+    right: 45px;
+    top: 15px;
+    z-index: 1000;
+}
+
+.lang-menu {
+    right: 36px;
+    top: 0;
+    min-width: 80px;
+    z-index: 1001;
+}
+
+.menu a,
+.lang-menu a {
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
 }
 
 .lang-menu a {
     display: block;
     padding: 8px 10px;
-    text-decoration: none;
-    color: white;
     font-size: 20px;
 }
 
-body.day-mode .lang-menu a {
-    color: black;
-}
-
+.menu a:hover,
 .lang-menu a:hover {
-    background-color: #1f2f40;
+    background-color: var(--bg-menu-hover);
 }
 
-body.day-mode .lang-menu a:hover {
-    background-color: #3d6a85;
-}
-
+.menu.show,
 .lang-menu.show {
     display: flex;
 }
 
 .lang-menu a.active {
     font-weight: bold;
-    pointer-events: none; /* current language non-clickable */
+    pointer-events: none;
     opacity: 0.8;
 }
 
-@media (max-width: 768px) {
-
-    /* Hamburger */
-    .hamburger-container {
-        top: 25px;
-        right: 5px;
-    }
-
-    .hamburger {
-        font-size: 25px;
-    }
-
-    /* Hamburger menu */
-    .menu {
-        font-size: 18px;
-        right: 40px;
-        top: 10px;
-    }
-
-    /* Language button */
-    .lang-container {
-        top: 35px;
-        right: 45px;
-    }
-
-    .lang-button {
-        font-size: 14px;
-    }
-
-    /* Language menu */
-    .lang-menu {
-        right: 31px;
-        top: 0;
-    }
-
-    .lang-menu a {
-        font-size: 16px;
-    }
-}
-
-h1 {
-    text-align: center;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    font-weight: normal;
-}
-
-h2 {
-    font-weight: normal;
-}
-
-h2 {
-    font-weight: normal;
-    margin-top: 10px;
-}
-
-@media (max-width: 768px) {
-    h1 {
-        font-size: 24px;
-    }
-    h2 {
-        font-size: 18px;
-    }
-    body {
-        font-size: 14px;
-    }
-}
+/* ==========================================================================
+   Collapsible Sections
+   ========================================================================== */
 
 .section {
     text-align: left;
-    margin-bottom: 15px;
-    margin-top: 30px;
+    margin: 30px auto 15px;
     font-weight: normal;
-
     border: 0.5px solid grey;
     border-radius: 8px;
-    padding: 0 16px 5px 16px;
-
+    padding: 0 16px 5px;
     max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
+}
+
+.section:first-child {
+    margin-top: -20px;
 }
 
 .section.no-border {
@@ -287,7 +261,7 @@ h2 {
 }
 
 .section-header h2 {
-    margin: 12px 0 22px 0;
+    margin: 12px 0 22px;
 }
 
 .section-toggle {
@@ -302,22 +276,16 @@ h2 {
     display: block;
     width: 7px;
     height: 7px;
-    border-right: 2px solid white;
-    border-bottom: 2px solid white;
+    border-right: 2px solid var(--text-primary);
+    border-bottom: 2px solid var(--text-primary);
     transform: rotate(45deg);
     transition: transform 0.2s ease;
-}
-
-body.day-mode .section-toggle::before {
-    border-right-color: black;
-    border-bottom-color: black;
 }
 
 .section.collapsed {
     padding-bottom: 0;
 }
 
-/* Hide the content when collapsed */
 .section.collapsed .section-content {
     display: none;
 }
@@ -326,44 +294,31 @@ body.day-mode .section-toggle::before {
     margin-bottom: 12px;
 }
 
-/* Point the chevron to the left when collapsed */
 .section.collapsed .section-toggle::before {
     transform: rotate(135deg);
 }
 
-.section:first-child {
-    margin-top: -20px;
-}
+/* ==========================================================================
+   Shared Buttons
+   ========================================================================== */
 
 .button {
-    background-color: white;
-    color: #161F23;
-    border: none;
-    border-radius: 5px;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: var(--btn-border);
+    border-radius: var(--btn-radius);
     padding: 5px 10px;
     font-size: 16px;
     cursor: pointer;
     width: auto;
     text-align: center;
-    margin-top: 0px;
-    margin-bottom: 0px;
+    margin-top: 0;
+    margin-bottom: 0;
     text-decoration: none;
 }
 
-@media (max-width: 768px) {
-    .button {
-        font-size: 13px;
-    }
-}
-
-body.day-mode .button {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
-}
-
 .button:hover {
-    background-color: #ccc;
+    background-color: var(--btn-hover-bg);
 }
 
 .home-button-container {
@@ -376,27 +331,27 @@ body.day-mode .button {
     background: none;
     border: none;
     font: inherit;
-    color: white;
+    color: var(--text-primary);
     cursor: pointer;
     padding: 0;
 }
 
-body.day-mode .refresh-button {
-    color: black;
+.refresh-button:hover {
+    color: var(--text-subtle-hover);
 }
+
+/* ==========================================================================
+   Loading Overlay
+   ========================================================================== */
 
 #progress-loading-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(19, 27, 34, 0.8);
+    background: var(--bg-overlay-loading);
     z-index: 9999;
     align-items: center;
     justify-content: center;
-}
-
-body.day-mode #progress-loading-overlay {
-    background: rgba(222, 237, 250, 0.8);
 }
 
 #progress-loading-overlay.visible {
@@ -433,20 +388,65 @@ body.day-mode #progress-loading-overlay {
     }
 }
 
-.title-container {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin: 0;
-}
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 
-.logo-link {
-    flex-shrink: 0;
-    margin: 0;
-}
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
 
-.page-title {
-    flex-grow: 1;
-    text-align: center;
-    margin: 0;
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .logo {
+        height: 40px;
+    }
+
+    .counter_logo {
+        width: 40px;
+    }
+
+    .hamburger-container {
+        top: 25px;
+        right: 5px;
+    }
+
+    .hamburger {
+        font-size: 25px;
+    }
+
+    .menu {
+        font-size: 18px;
+        right: 40px;
+        top: 10px;
+    }
+
+    .lang-container {
+        top: 35px;
+        right: 45px;
+    }
+
+    .lang-button {
+        font-size: 14px;
+    }
+
+    .lang-menu {
+        right: 31px;
+        top: 0;
+    }
+
+    .lang-menu a {
+        font-size: 16px;
+    }
+
+    .button {
+        font-size: 13px;
+    }
 }

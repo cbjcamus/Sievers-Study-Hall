@@ -1,10 +1,9 @@
 from flask_login import current_user
 
 from data.data_processing.data_loading import load_data_exercise
-
-from users.users.models import UserExerciseState
 from users.questions.pick_a_question import pick_a_question
-from users.session_management.verification_session import is_key_in_exercise
+from users.session.session_init import is_key_in_exercise
+from users.users.models import UserExerciseState
 
 
 def is_exercise_finished(session, unit, exercise):

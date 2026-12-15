@@ -1,12 +1,10 @@
 import pandas as pd
-
 from flask_login import current_user
 
 from data.data_processing.data_loading import load_data_exercise
-from data.data_processing.exercises import is_exercise_prompt
-
-from users.users.models import UserExerciseState
+from data.data_processing.exercises import is_exercise_writing
 from users.questions.content_format import format_feedback
+from users.users.models import UserExerciseState
 
 
 def get_incorrect_answers(session, unit, exercise):
@@ -101,7 +99,7 @@ def get_feedback_exercise(session, unit, exercise, language, incorrect):
         lambda nr: incorrect[str(int(nr))]["answer"]
     )
 
-    if is_exercise_prompt(unit, exercise):
+    if is_exercise_writing(unit, exercise):
         data["translation"] = data["Nr"].apply(
             lambda nr: incorrect[str(int(nr))].get("translation", "")
         )

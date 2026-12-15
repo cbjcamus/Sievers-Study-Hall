@@ -1,111 +1,101 @@
-from data.data_processing.exercises import isolation, context, synonym, antonym, prompt
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 FEEDBACK_UNIT_FR = {
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         "{german}"
         "<br><br><i>{french}</i>"
         "<br><br>{person}, {gender_french}{case_french} → {article}"
         "<br><br>{explanation_french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    verben_artikel:
+    Unit.verben_artikel:
         "{german}"
         "<br><br><i>{french}</i>"
         "<br><br>{explanation_french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    wortstellung:
+    Unit.wortstellung:
         "{german}"
         "<br><br><i>{french}</i>"
         "{indication_french}"
         "<br><br>{explanation_french}"
         "<br><br>Réponse(s) correcte(s): {correct_answers_bullet_points}",
 
-    komparativ_superlativ:
+    Unit.komparativ_superlativ:
         "{explanation_french}"
         "<br><br><i>{french}</i>"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         "{german}"
         "<br><br><i>{french}</i>"
         "<br><br>{explanation_french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    trennbare_verben:
+    Unit.trennbare_verben:
         "{root_french} → {root_german_wiktionary}"
         "<br><br>{french} → {correct_answer_wiktionary}",
 
-    partizip_II:
+    Unit.partizip_II:
         "Partizip II {german_wiktionary} → {first_correct_answer}"
         "<br><br>{explanation_french}"
         "<br><br>{german_wiktionary} = {french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    perfekt:
+    Unit.perfekt:
         "{user_answer}"
         "<br><br><i>{translation}</i>"
         "<br><br>{explanation_french}"
         "<br><br>{cefr_level}"
         "{commentary}",
 
-    imperativ:
+    Unit.imperativ:
         "{german_wiktionary}, {person} → {first_correct_answer}"
         "<br><br>{german_wiktionary} = {french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         "{german_wiktionary} → {person} {first_correct_answer}"
         "<br><br>{german_wiktionary} = {french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    partizip_I:
+    Unit.partizip_I:
         "Partizip I {german_wiktionary} → {first_correct_answer}"
         "<br><br>{german_wiktionary} = {french}"
         "<br><br>{first_correct_answer} = {explanation_french}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    nomen_verben_wortstaemme:
+    Unit.nomen_verben_wortstaemme:
         "{root_french} → {previous_question_wiktionary}"
         "<br><br>{french} → {first_correct_answer_wiktionary}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    adjektive_verben_wortstaemme:
+    Unit.adjektive_verben_wortstaemme:
         "{root_french} → {previous_question_wiktionary}"
         "<br><br>{french} → {first_correct_answer_wiktionary}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    adjektive_nomen_wortstaemme:
+    Unit.adjektive_nomen_wortstaemme:
         "{root_french} → {previous_question_wiktionary}"
         "<br><br>{french} → {first_correct_answer_wiktionary}"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    genus_regeln:
+    Unit.genus_regeln:
         "{german}"
         "<br><br><i>{french}</i>"
         "<br><br>{explanation_french}",
 
-    genus:
+    Unit.genus:
         "{german}"
         "<br><br><i>{french}</i>"
         "{explanation_french}",
 
-    plural:
+    Unit.plural:
         "{previous_question} &#8594 die {correct_answer}"
         "<br><br><i>{french}</i>",
 
-    alpha:
+    Unit.alpha:
         "{user_answer}"
         "<br><br><i>{translation}</i>"
         "<br><br>{explanation_french}"
@@ -117,23 +107,23 @@ FEEDBACK_CATEGORY_FR = {
 }
 
 FEEDBACK_SUBCATEGORY_FR = {
-    praepositionen: {
-        context:
+    Unit.praepositionen: {
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answer_praepositionen}",
-        isolation:
+        Subcategory.isolation:
             "{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answer_praepositionen}",
-        synonym:
+        Subcategory.synonym:
             "{french} = {correct_answers}",
-        antonym:
+        Subcategory.antonym:
             "{german} ↔ {first_correct_answer}"
             "<br><br>{french}"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -141,15 +131,15 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    praepositionen_verben: {
-        isolation:
+    Unit.praepositionen_verben: {
+        Subcategory.isolation:
             "{explanation_french}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -157,49 +147,49 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    praepositionen_adjektive: {
-        isolation:
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation:
             "{explanation_french}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
     },
 
-    praepositionen_nomen: {
-        isolation:
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation:
             "{explanation_french}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
     },
 
-    pronominaladverbien: {
-        context:
+    Unit.pronominaladverbien: {
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}"
             "<br><br>{explanation_french}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{cefr_level}"
             "{commentary}",
     },
 
-    artikel: {
-        isolation:
+    Unit.artikel: {
+        Subcategory.isolation:
             "{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{gender_french}, {case_french} → {first_correct_answer}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -207,16 +197,16 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    pronomen: {
-        isolation:
+    Unit.pronomen: {
+        Subcategory.isolation:
             "{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -224,18 +214,18 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    konnektoren: {
-        isolation:
+    Unit.konnektoren: {
+        Subcategory.isolation:
             "{french} \u25CF {case_french} → {first_correct_answer_wiktionary}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        synonym:
+        Subcategory.synonym:
             "{french} = {correct_answers_wiktionary}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -243,16 +233,16 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    fragen: {
-        isolation:
+    Unit.fragen: {
+        Subcategory.isolation:
             "{french} = {first_correct_answer_wiktionary}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -260,24 +250,24 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    adverbien: {
-        isolation:
+    Unit.adverbien: {
+        Subcategory.isolation:
             "{french} = {first_correct_answer_wiktionary}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        synonym:
+        Subcategory.synonym:
             "{french} = {first_correct_answer_wiktionary}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        antonym:
+        Subcategory.antonym:
             "{german} ↔ {first_correct_answer_wiktionary}"
             "<br><br>{french}"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -285,11 +275,11 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    verben: {
-        isolation:
+    Unit.verben: {
+        Subcategory.isolation:
             "{french} = {first_correct_answer_wiktionary}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers_wiktionary}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -297,17 +287,17 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    nomen_verben_verbindungen: {
-        isolation:
+    Unit.nomen_verben_verbindungen: {
+        Subcategory.isolation:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{explanation_french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -315,11 +305,11 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    adjektive: {
-        isolation:
+    Unit.adjektive: {
+        Subcategory.isolation:
             "{french} = {correct_answers}"
             "{explanation_french}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -327,22 +317,22 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    adjektivdeklinationen: {
-        isolation:
+    Unit.adjektivdeklinationen: {
+        Subcategory.isolation:
             "{german}"
             "<br><br>{article_french}, {gender_french}, {case_french} → {correct_answers}",
-        context:
+        Subcategory.context:
             "{german}"
             "<br><br><i>{french}</i>"
             "<br><br>{article_french}, {gender_french}, {case_french} → {correct_answers}",
     },
 
-    praesens: {
-        isolation:
+    Unit.praesens: {
+        Subcategory.isolation:
             "{german_wiktionary} → {person} {first_correct_answer}"
             "<br><br>{german_wiktionary} = {french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -350,13 +340,13 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    praeteritum: {
-        isolation:
+    Unit.praeteritum: {
+        Subcategory.isolation:
             "{german_wiktionary} → {person} {first_correct_answer}"
             "<br><br>{explanation_french}"
             "<br><br>{german_wiktionary} = {french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -364,12 +354,12 @@ FEEDBACK_SUBCATEGORY_FR = {
             "{commentary}",
     },
 
-    konjunktiv_II: {
-        isolation:
+    Unit.konjunktiv_II: {
+        Subcategory.isolation:
             "{german_wiktionary} → {person} {first_correct_answer}"
             "<br><br>{german_wiktionary} = {french}"
             "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-        prompt:
+        Subcategory.short_writing:
             "{user_answer}"
             "<br><br><i>{translation}</i>"
             "<br><br>{explanation_french}"
@@ -379,7 +369,7 @@ FEEDBACK_SUBCATEGORY_FR = {
 }
 
 FEEDBACK_EXERCISE_FR = {
-    zahlen: {
+    Unit.zahlen: {
         1: "{previous_question} → {first_correct_answer}"
            "<br><br>Réponse(s) correcte(s) : {correct_answers}",
         2: "{previous_question} → {first_correct_answer}"

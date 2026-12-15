@@ -10,13 +10,13 @@ Covers:
 """
 
 import pytest
-from flask import Flask, g
+from flask import Flask
 from flask_login import LoginManager, login_user
 
-from users.users.models import db, User, UserExerciseState
 from users.progress.exercise_state_cache import get_user_exercise_states
-from users.progress.progress import is_exercise_started, is_exercise_completed_db
+from users.progress.progress import is_exercise_completed_db, is_exercise_started
 from users.progress.score import get_lowest_scored_exercises
+from users.users.models import User, UserExerciseState, db
 
 UNIT = "genus"
 

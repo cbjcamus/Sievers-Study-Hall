@@ -1,30 +1,14 @@
 from flask import jsonify, request, session
 from flask_login import current_user
 
+from users.users.models import UserSettings, db
+from users.users.settings import (
+    DEFAULT_SETTINGS,
+    are_special_characters_enabled,
+    get_theme,
+)
+
 from . import routes_bp
-from users.users.models import db
-from users.users.models import UserSettings
-from users.users.settings import DEFAULT_SETTINGS, get_theme, are_special_characters_enabled
-
-
-def get_or_create_settings(user_id):
-    row = UserSettings.query.get(user_id)
-    if not row:
-        row = UserSettings(user_id=user_id, settings=dict(DEFAULT_SETTINGS))
-        db.session.add(row); db.session.commit()
-    else:
-        changed = False
-        for k, v in DEFAULT_SETTINGS.items():
-            if k not in row.settings:
-                row.settings[k] = v; changed = True
-        if changed: db.session.commit()
-    return row
-
-
-@routes_bp.app_context_processor
-def inject_theme_flag():
-    theme = get_theme()
-    return {"is_day_mode": theme == "day"}
 
 
 @routes_bp.route('/api/settings', methods=['GET', 'POST'])

@@ -16,19 +16,17 @@
             {{ (lang_code or 'en')|upper }}
         </button>
         <div id="lang-menu" class="lang-menu" role="menu">
+            {% for code in LANG_CODES %}
             <a role="menuitem"
-               href="{{ url_for('routes.set_lang', code='en') }}"
-               class="{{ 'active' if lang_code=='en' else '' }}">EN</a>
-
-            <a role="menuitem"
-               href="{{ url_for('routes.set_lang', code='fr') }}"
-               class="{{ 'active' if lang_code=='fr' else '' }}">FR</a>
+               href="{{ url_for('routes.set_lang', code=code) }}"
+               class="{{ 'active' if lang_code == code else '' }}">{{ code|upper }}</a>
+            {% endfor %}
         </div>
     </div>
 
     <div id="progress-loading-overlay">
         <div class="progress-loading-box">
-            <div class="progress-loading-text">Loading progress…</div>
+            <div class="progress-loading-text">{{ t("nav.loading_progress") }}</div>
             <div class="progress-loading-bar">
                 <div class="progress-loading-bar-inner"></div>
             </div>
@@ -38,47 +36,41 @@
     <div class="hamburger-container">
         <button class="hamburger"
             onclick="toggleMenu()"
-            aria-label="Menu"
+            aria-label="{{ t('common.menu') }}"
             aria-haspopup="true"
             aria-expanded="false">
             ☰
         </button>
 
         <div id="menu" class="menu">
-            {% if session.get('lang', 'en') == 'fr' %}
-                <a href="{{ url_for('routes.home') }}">Accueil</a>
+            <a href="{{ url_for('routes.home') }}">{{ t("nav.home") }}</a>
 
-                {% if not current_user.is_authenticated %}
-                    <a href="{{ url_for('routes.signin') }}">Connexion</a>
-                {% endif %}
-
-                <a href="{{ url_for('routes.progress') }}" class="progress-link">Progression</a>
-
-                {% if current_user.is_authenticated %}
-                    <a href="{{ url_for('routes.bookmarks') }}">Favoris</a>
-                {% endif %}
-
-                <a href="{{ url_for('routes.settings') }}">Paramètres</a>
-                <a href="{{ url_for('routes.about') }}">À propos</a>
-            {% else %}
-                <a href="{{ url_for('routes.home') }}">Home</a>
-
-                {% if not current_user.is_authenticated %}
-                    <a href="{{ url_for('routes.signin') }}">Login</a>
-                {% endif %}
-
-                <a href="{{ url_for('routes.progress') }}" class="progress-link">Progress</a>
-
-                {% if current_user.is_authenticated %}
-                    <a href="{{ url_for('routes.bookmarks') }}">Bookmarks</a>
-                {% endif %}
-
-                <a href="{{ url_for('routes.settings') }}">Settings</a>
-                <a href="{{ url_for('routes.about') }}">About</a>
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('routes.signin') }}">{{ t("nav.login") }}</a>
             {% endif %}
+
+            <a href="{{ url_for('routes.progress') }}" class="progress-link">{{ t("nav.progress") }}</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('routes.bookmarks') }}">{{ t("nav.bookmarks") }}</a>
+            {% endif %}
+
+            <a href="{{ url_for('routes.resources') }}">{{ t("nav.resources") }}</a>
+            <a href="{{ url_for('routes.settings') }}">{{ t("nav.settings") }}</a>
+            <a href="{{ url_for('routes.about') }}">{{ t("nav.about") }}</a>
         </div>
     </div>
 
+    <script>
+        window.FLAG_I18N = {{ {
+            "loading": t("flag.loading"),
+            "title": t("flag.modal_title"),
+            "errorTitle": t("flag.error_title"),
+            "errorMessage": t("flag.error_message"),
+            "defaultMessage": t("flag.success_message"),
+            "close": t("common.close"),
+        } | tojson }};
+    </script>
     <script src="{{ url_for('static', filename='js/menu/toggleMenu.js') }}"></script>
     <script src="{{ url_for('static', filename='js/menu/toggleLanguage.js') }}"></script>
 

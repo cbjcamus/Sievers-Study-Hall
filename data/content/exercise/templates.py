@@ -1,28 +1,87 @@
-from data.content.exercise.english.descriptions_en import (DESCRIPTION_UNIT_EN, DESCRIPTION_EXERCISE_EN,
-                                                           DESCRIPTION_CATEGORY_EN, DESCRIPTION_SUBCATEGORY_EN)
-from data.content.exercise.english.feedbacks_en import (FEEDBACK_UNIT_EN, FEEDBACK_EXERCISE_EN, FEEDBACK_SUBCATEGORY_EN,
-                                                        FEEDBACK_CATEGORY_EN)
-from data.content.exercise.english.guidance_en import (GUIDANCE_UNIT_EN, GUIDANCE_EXERCISE_EN, GUIDANCE_CATEGORY_EN,
-                                                       GUIDANCE_SUBCATEGORY_EN)
-from data.content.exercise.english.instructions_en import (INSTRUCTION_UNIT_EN, INSTRUCTION_EXERCISE_EN,
-                                                           INSTRUCTION_CATEGORY_EN, INSTRUCTION_SUBCATEGORY_EN)
-from data.content.exercise.english.questions_en import (QUESTION_UNIT_EN, QUESTION_EXERCISE_EN,
-                                                        QUESTION_SUBCATEGORY_EN, QUESTION_CATEGORY_EN)
-from data.content.exercise.english.prompts_en import PROMPT_UNIT_EN, PROMPT_EXERCISE_EN, PROMPT_CATEGORY_EN, \
-    PROMPT_SUBCATEGORY_EN
-
-from data.content.exercise.french.descriptions_fr import (DESCRIPTION_UNIT_FR, DESCRIPTION_EXERCISE_FR,
-                                                          DESCRIPTION_SUBCATEGORY_FR, DESCRIPTION_CATEGORY_FR)
-from data.content.exercise.french.feedbacks_fr import (FEEDBACK_UNIT_FR, FEEDBACK_EXERCISE_FR,
-                                                       FEEDBACK_CATEGORY_FR, FEEDBACK_SUBCATEGORY_FR)
-from data.content.exercise.french.guidance_fr import (GUIDANCE_UNIT_FR, GUIDANCE_EXERCISE_FR,
-                                                      GUIDANCE_SUBCATEGORY_FR, GUIDANCE_CATEGORY_FR)
-from data.content.exercise.french.instructions_fr import (INSTRUCTION_UNIT_FR, INSTRUCTION_EXERCISE_FR,
-                                                          INSTRUCTION_CATEGORY_FR, INSTRUCTION_SUBCATEGORY_FR)
-from data.content.exercise.french.questions_fr import (QUESTION_UNIT_FR, QUESTION_EXERCISE_FR,
-                                                       QUESTION_CATEGORY_FR, QUESTION_SUBCATEGORY_FR)
-from data.content.exercise.french.prompts_fr import PROMPT_UNIT_FR, PROMPT_EXERCISE_FR, PROMPT_CATEGORY_FR, \
-    PROMPT_SUBCATEGORY_FR
+from data.content.exercise.english.descriptions_en import (
+                                                           DESCRIPTION_CATEGORY_EN,
+                                                           DESCRIPTION_EXERCISE_EN,
+                                                           DESCRIPTION_SUBCATEGORY_EN,
+                                                           DESCRIPTION_UNIT_EN,
+)
+from data.content.exercise.english.feedbacks_en import (
+                                                           FEEDBACK_CATEGORY_EN,
+                                                           FEEDBACK_EXERCISE_EN,
+                                                           FEEDBACK_SUBCATEGORY_EN,
+                                                           FEEDBACK_UNIT_EN,
+)
+from data.content.exercise.english.guidance_en import (
+                                                           GUIDANCE_CATEGORY_EN,
+                                                           GUIDANCE_EXERCISE_EN,
+                                                           GUIDANCE_SUBCATEGORY_EN,
+                                                           GUIDANCE_UNIT_EN,
+)
+from data.content.exercise.english.hint_en import (
+                                                       HINT_CATEGORY_EN,
+                                                       HINT_EXERCISE_EN,
+                                                       HINT_SUBCATEGORY_EN,
+                                                       HINT_UNIT_EN,
+)
+from data.content.exercise.english.instructions_en import (
+                                                           INSTRUCTION_CATEGORY_EN,
+                                                           INSTRUCTION_EXERCISE_EN,
+                                                           INSTRUCTION_SUBCATEGORY_EN,
+                                                           INSTRUCTION_UNIT_EN,
+)
+from data.content.exercise.english.prompts_en import (
+                                                           PROMPT_CATEGORY_EN,
+                                                           PROMPT_EXERCISE_EN,
+                                                           PROMPT_SUBCATEGORY_EN,
+                                                           PROMPT_UNIT_EN,
+)
+from data.content.exercise.english.questions_en import (
+                                                           QUESTION_CATEGORY_EN,
+                                                           QUESTION_EXERCISE_EN,
+                                                           QUESTION_SUBCATEGORY_EN,
+                                                           QUESTION_UNIT_EN,
+)
+from data.content.exercise.french.descriptions_fr import (
+                                                           DESCRIPTION_CATEGORY_FR,
+                                                           DESCRIPTION_EXERCISE_FR,
+                                                           DESCRIPTION_SUBCATEGORY_FR,
+                                                           DESCRIPTION_UNIT_FR,
+)
+from data.content.exercise.french.feedbacks_fr import (
+                                                           FEEDBACK_CATEGORY_FR,
+                                                           FEEDBACK_EXERCISE_FR,
+                                                           FEEDBACK_SUBCATEGORY_FR,
+                                                           FEEDBACK_UNIT_FR,
+)
+from data.content.exercise.french.guidance_fr import (
+                                                           GUIDANCE_CATEGORY_FR,
+                                                           GUIDANCE_EXERCISE_FR,
+                                                           GUIDANCE_SUBCATEGORY_FR,
+                                                           GUIDANCE_UNIT_FR,
+)
+from data.content.exercise.french.hint_fr import (
+                                                      HINT_CATEGORY_FR,
+                                                      HINT_EXERCISE_FR,
+                                                      HINT_SUBCATEGORY_FR,
+                                                      HINT_UNIT_FR,
+)
+from data.content.exercise.french.instructions_fr import (
+                                                           INSTRUCTION_CATEGORY_FR,
+                                                           INSTRUCTION_EXERCISE_FR,
+                                                           INSTRUCTION_SUBCATEGORY_FR,
+                                                           INSTRUCTION_UNIT_FR,
+)
+from data.content.exercise.french.prompts_fr import (
+                                                           PROMPT_CATEGORY_FR,
+                                                           PROMPT_EXERCISE_FR,
+                                                           PROMPT_SUBCATEGORY_FR,
+                                                           PROMPT_UNIT_FR,
+)
+from data.content.exercise.french.questions_fr import (
+                                                           QUESTION_CATEGORY_FR,
+                                                           QUESTION_EXERCISE_FR,
+                                                           QUESTION_SUBCATEGORY_FR,
+                                                           QUESTION_UNIT_FR,
+)
 
 DESCRIPTION_EN = {
     'name': 'description_en',
@@ -85,6 +144,27 @@ GUIDANCE_FR = {
 GUIDANCE = {
     'english': GUIDANCE_EN,
     'french': GUIDANCE_FR,
+}
+
+HINT_EN = {
+    'name': 'hint_en',
+    'unit': HINT_UNIT_EN,
+    'category': HINT_CATEGORY_EN,
+    'subcategory': HINT_SUBCATEGORY_EN,
+    'exercise': HINT_EXERCISE_EN,
+}
+
+HINT_FR = {
+    'name': 'hint_fr',
+    'unit': HINT_UNIT_FR,
+    'category': HINT_CATEGORY_FR,
+    'subcategory': HINT_SUBCATEGORY_FR,
+    'exercise': HINT_EXERCISE_FR,
+}
+
+HINT = {
+    'english': HINT_EN,
+    'french': HINT_FR,
 }
 
 INSTRUCTION_EN = {

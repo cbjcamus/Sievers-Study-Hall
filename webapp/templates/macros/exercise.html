@@ -1,0 +1,55 @@
+{% macro render_guidance_modal(guidance, container_style="") %}
+    <div class="guidance-help-container"{% if container_style %} style="{{ container_style }}"{% endif %}>
+        <button type="button"
+                id="guidance-help-button"
+                class="guidance-help-button"
+                onclick="toggleGuidanceHelp()"
+                title="{{ t('exercise.help_tooltip') }}"
+                aria-label="{{ t('exercise.help_tooltip') }}">
+            <img src="{{ url_for('static', filename='icons/question/question_black.png') }}"
+                 alt=""
+                 class="guidance-help-icon">
+        </button>
+    </div>
+
+    <div id="guidance-overlay" class="guidance-overlay" aria-hidden="true">
+        <div class="guidance-modal" role="dialog" aria-modal="true">
+            <div class="guidance-modal-header">
+                <h2>{{ t("exercise.instruction_heading") }}</h2>
+                <button type="button" class="guidance-close" onclick="toggleGuidanceHelp(true)" aria-label="{{ t('common.close') }}">×</button>
+            </div>
+            <div class="guidance-modal-body">
+                {{ guidance | safe }}
+                <h2>{{ t("exercise.additional_help") | safe }}</h2>
+                <p align="left">{{ t("exercise.consult_faq") | safe }}</p>
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+
+
+{% macro render_question_counter(unit, exercise, answered_questions, total_questions, is_guidance=false) %}
+    <div class="question-count">
+        <form action="{{ url_for('routes.reset_exercise', unit=unit, exercise=exercise) }}" method="post" class="refresh-form">
+            {{ answered_questions }}/{{ total_questions }} <button type="submit" class="refresh-button" title="{{ t('exercise.reset_progress') }}">&#8634;</button>
+            {% if is_guidance %}
+                <input type="hidden" name="guidance" value="true">
+            {% endif %}
+        </form>
+    </div>
+{% endmacro %}
+
+
+{% macro render_clearance_popup(clearance_popup_title, clearance_popup_text) %}
+    {% if clearance_popup_title %}
+        <div id="popup-overlay" class="popup-overlay" role="dialog" aria-modal="true">
+            <div class="popup-card">
+                <button class="popup-close" aria-label="{{ t('common.close') }}" onclick="document.getElementById('popup-overlay').style.display='none'">
+                  ×
+                </button>
+                <div class="popup-title">{{ clearance_popup_title | safe }}</div>
+                <div class="popup-text">{{ clearance_popup_text | safe }}</div>
+            </div>
+        </div>
+    {% endif %}
+{% endmacro %}

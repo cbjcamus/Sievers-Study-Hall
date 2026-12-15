@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{{ lang_code or 'en' }}">
+<head>
+    <title>{{ t("settings.page_title") }}</title>
+    <meta name="description" content="{{ t('settings.meta') }}">
+    {% from "macros/header.html" import header %}
+    {{ header(noindex=True) }}
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/menu.css', v='2026-12-15-1') }}">
+</head>
+<body class="{{ 'day-mode' if is_day_mode else '' }}">
+
+{% from "macros/render_title.html" import render_title with context %}
+{% from "macros/button.html" import display_homepage_button %}
+
+{% macro render_setting_toggle(heading_key, input_id, desc_key) %}
+    <div class="section no-border">
+        <h2>{{ t(heading_key) }}</h2>
+        <table class="settings-table">
+            <tr>
+                <td>
+                    <label class="switch">
+                        <input type="checkbox" id="{{ input_id }}">
+                        <span class="slider"></span>
+                    </label>
+                </td>
+                <td>{{ t(desc_key) }}</td>
+            </tr>
+        </table>
+    </div>
+{% endmacro %}
+
+    {{ render_title(t("settings.page_title")) }}
+
+    {{ render_setting_toggle("settings.theme_heading", "mode-toggle", "settings.day_mode") }}
+    {{ render_setting_toggle("settings.feedback_heading", "intermediate-feedback-page-toggle", "settings.feedback_desc") }}
+    {{ render_setting_toggle("settings.special_chars_heading", "special-character-toggle", "settings.special_chars_desc") }}
+    {{ render_setting_toggle("settings.instruction_heading", "instruction-page-toggle", "settings.instruction_desc") }}
+    {{ render_setting_toggle("settings.word_order_hide_heading", "hide-options-word-order-toggle", "settings.word_order_hide_desc") }}
+
+    {% if current_user.is_authenticated %}
+    <div class="section no-border">
+        <h2>{{ t("auth.account_heading") }}</h2>
+        <p>{{ t("auth.connected_with", email=email) }}</p>
+
+        <form method="post" action="{{ url_for('routes.signout') }}">
+            <button type="submit" class="button">{{ t("auth.sign_out_button") }}</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="section no-border">
+        <h2>{{ t("settings.newsletter_heading") }}</h2>
+
+        <p>{{ t("settings.newsletter_desc") }}</p>
+
+        <p>
+            <a href="https://sieversstudyhall.substack.com/subscribe"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button">
+                {{ t("settings.newsletter_button") }}
+            </a>
+        </p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/settings/toggleDayMode.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/settings/toggleIntermediatePage.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/settings/toggleSpecialCharactersButtons.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/settings/toggleHideOptionsWordOrder.js', v='2026-12-14-1') }}"></script>
+    <script src="{{ url_for('static', filename='js/settings/toggleInstructionPage.js') }}"></script>
+
+    {{ display_homepage_button(homepage) }}
+
+</body>
+</html>

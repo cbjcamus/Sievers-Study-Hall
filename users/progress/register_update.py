@@ -1,130 +1,57 @@
-from flask_login import current_user
-
 from datetime import datetime, timezone
 
-from data.data_processing.total_questions import total_question_exercises
+from flask_login import current_user
 
-from users.users.models import db, UserExerciseState
+from data.data_processing.exercises import does_unit_exercise_exist
+from data.data_processing.total_questions import total_question_exercises
+from data.data_processing.units import units
+from users.progress.exercise_state_cache import invalidate_user_exercise_states_cache
 from users.progress.score import compute_score
-from users.session_management.logging import log_exercise_completed
-from users.session_management.verification_session import is_key_in_exercise, init_session_key
+from users.session.session_init import init_session_key, is_key_in_exercise
+from users.users.models import UserExerciseState, db
+
+
+def _get_or_create_exercise_state(user_id, unit, ex_int):
+    row = UserExerciseState.query.filter_by(
+        user_id=user_id, unit=unit, exercise=ex_int
+    ).first()
+    if not row:
+        row = UserExerciseState(user_id=user_id, unit=unit, exercise=ex_int, state={})
+        db.session.add(row)
+    return row
+
+
+def _commit_exercise_state(row, next_state, completed_at=None):
+    now = datetime.now(timezone.utc)
+    row.state = next_state
+    row.updated_at = now
+    if completed_at is not None:
+        row.completed_at = completed_at
+    db.session.commit()
+    invalidate_user_exercise_states_cache()
 
 
 def register_progress(session, unit, exercise, nr):
     """
     Registers progress for a specific question number in a given unit and exercise.
 
-    If the (unit, exercise) pair is not already listed in 'unfinished_exercise',
-    it is added to that list.
-
-    Ensures the 'progress' key exists in the session for the exercise, then appends
-    the question number to the tracked progress list.
-
     Args:
         session (dict): The session dictionary tracking user progress.
         unit (str): The unit identifier.
         exercise (str or int): The exercise identifier.
         nr (int or str): The question number to register as answered.
-
-    Returns:
-        None
     """
     ex_int = int(exercise) if not isinstance(exercise, int) else exercise
     nr_int = int(nr) if not isinstance(nr, int) else nr
 
     if current_user.is_authenticated:
-        row = UserExerciseState.query.filter_by(
-            user_id=current_user.id, unit=unit, exercise=ex_int
-        ).first()
-        if not row:
-            row = UserExerciseState(user_id=current_user.id, unit=unit, exercise=ex_int, state={})
-            db.session.add(row)
-
+        row = _get_or_create_exercise_state(current_user.id, unit, ex_int)
         s = row.state or {}
         correct_nrs = set(int(n) for n in s.get("correct_nrs", []))
-        incorrect   = {int(k): v for k, v in (s.get("incorrect") or {}).items()}
+        incorrect = {int(k): v for k, v in (s.get("incorrect") or {}).items()}
 
-        correct_nrs.add(nr_int)          # mark this Nr as correct
-        # incorrect.pop(nr_int, None)      # remove from incorrect if it was there
+        correct_nrs.add(nr_int)
 
-        # keep any existing finished fields if they exist (won’t in progress)
-        next_state = {"correct_nrs": sorted(correct_nrs), "incorrect": {str(k): v for k, v in incorrect.items()}}
-        if "score" in s: next_state["score"] = s["score"]
-        if "total_questions" in s: next_state["total_questions"] = s["total_questions"]
-
-        row.state = next_state
-        row.updated_at = datetime.now(timezone.utc)
-        db.session.commit()
-        return
-
-    else:
-        #if (unit, exercise) not in session['unfinished_exercise']:
-        #    session['unfinished_exercise'].append((unit, exercise))
-
-        init_session_key(session, unit, exercise, 'progress')
-        session[unit][str(exercise)]['progress'].append(nr)
-
-        # add_new_id_in_session(session, "current_exercise", "progress", nr)
-        return
-
-
-def register_incorrect_answer(session, unit, exercise, nr, incorrect_answer,
-                              translation=None, cefr_level=None, commentary=None, ):
-    """
-    Stores the user's incorrect answer for a given unit and exercise.
-
-    Ensures the 'incorrect_answer' key exists in the session for the specified exercise,
-    then appends the user's incorrect response to the list.
-
-    Args:
-        session (dict): The session dictionary tracking user input.
-        unit (str): The unit identifier.
-        exercise (str or int): The exercise identifier.
-        nr (str): Question ID, or Nr.
-        incorrect_answer (str): The user's incorrect answer to store.
-
-    Returns:
-        None
-    """
-
-    ex_int = int(exercise) if not isinstance(exercise, int) else exercise
-    nr_int = int(nr) if not isinstance(nr, int) else nr
-
-    if current_user.is_authenticated:
-        row = UserExerciseState.query.filter_by(
-            user_id=current_user.id, unit=unit, exercise=ex_int
-        ).first()
-        if not row:
-            row = UserExerciseState(user_id=current_user.id, unit=unit, exercise=ex_int, state={})
-            db.session.add(row)
-
-        s = row.state or {}
-        # Use Nrs for in-progress state
-        correct_nrs = {int(n) for n in s.get("correct_nrs", [])}
-        incorrect = {
-            int(k): v if isinstance(v, dict) else {
-                "answer": v,
-                "translation": "",
-                "cefr_level": "",
-                "commentary": ""
-            }
-            for k, v in (s.get("incorrect") or {}).items()
-        }
-
-        # Only record an incorrect if this Nr isn't already marked correct
-        if nr_int not in correct_nrs:
-            key = nr_int
-
-            # Keep first incorrect attempt
-            if key not in incorrect:
-                incorrect[key] = {
-                    "answer": incorrect_answer or "",
-                    "translation": translation or "",
-                    "cefr_level": cefr_level or "",
-                    "commentary": commentary or "",
-                }
-
-        # Rebuild state; preserve any finished fields if present
         next_state = {
             "correct_nrs": sorted(correct_nrs),
             "incorrect": {str(k): v for k, v in incorrect.items()},
@@ -134,89 +61,97 @@ def register_incorrect_answer(session, unit, exercise, nr, incorrect_answer,
         if "total_questions" in s:
             next_state["total_questions"] = s["total_questions"]
 
-        row.state = next_state
-        row.updated_at = datetime.now(timezone.utc)
-
-        db.session.commit()
+        _commit_exercise_state(row, next_state)
         return
 
-    else:
-        # if (unit, exercise) not in session['unfinished_exercise']:
-        #     session['unfinished_exercise'].append((unit, exercise))
+    init_session_key(session, unit, exercise, "progress")
+    session[unit][str(exercise)]["progress"].append(nr)
 
-        init_session_key(session, unit, exercise, 'falses')
-        session[unit][str(exercise)]['falses'].append(nr)
 
-        # add_new_id_in_session(session, "current_exercise", "falses", nr)
-    return
+def register_incorrect_answer(
+    session,
+    unit,
+    exercise,
+    nr,
+    incorrect_answer,
+    translation=None,
+    cefr_level=None,
+    commentary=None,
+):
+    """
+    Stores the user's incorrect answer for a given unit and exercise.
+    """
+    ex_int = int(exercise) if not isinstance(exercise, int) else exercise
+    nr_int = int(nr) if not isinstance(nr, int) else nr
+
+    if current_user.is_authenticated:
+        row = _get_or_create_exercise_state(current_user.id, unit, ex_int)
+        s = row.state or {}
+        correct_nrs = {int(n) for n in s.get("correct_nrs", [])}
+        incorrect = {
+            int(k): v
+            if isinstance(v, dict)
+            else {
+                "answer": v,
+                "translation": "",
+                "cefr_level": "",
+                "commentary": "",
+            }
+            for k, v in (s.get("incorrect") or {}).items()
+        }
+
+        if nr_int not in correct_nrs and nr_int not in incorrect:
+            incorrect[nr_int] = {
+                "answer": incorrect_answer or "",
+                "translation": translation or "",
+                "cefr_level": cefr_level or "",
+                "commentary": commentary or "",
+            }
+
+        next_state = {
+            "correct_nrs": sorted(correct_nrs),
+            "incorrect": {str(k): v for k, v in incorrect.items()},
+        }
+        if "score" in s:
+            next_state["score"] = s["score"]
+        if "total_questions" in s:
+            next_state["total_questions"] = s["total_questions"]
+
+        _commit_exercise_state(row, next_state)
+        return
+
+    init_session_key(session, unit, exercise, "falses")
+    session[unit][str(exercise)]["falses"].append(nr)
 
 
 def register_result(session, unit, exercise, feedback):
     """
-    Finalizes and records the result of a completed exercise.
-
-    If feedback is provided, prints a completion message.
-    Ensures required session keys ('progress' and 'falses') exist before computing the score.
-    Stores the computed score (rounded to two decimal places) under the 'result' key.
-
-    Cleans up temporary progress data by removing:
-    - 'progress' (answered questions),
-    - 'falses' (incorrect question IDs),
-    - 'incorrect_answer' (user's incorrect responses).
-
-    Also removes the (unit, exercise) pair from the 'unfinished_exercise' list if present,
-    and marks the session as modified to ensure the update is saved.
-
-    Args:
-        session (dict): The session dictionary tracking user data.
-        unit (str): The unit identifier.
-        exercise (str or int): The exercise identifier.
-        feedback (any): Feedback data used to confirm completion.
-
-    Returns:
-        None
+    Finalizes and records the result of a completed exercise and returns its score.
     """
-
     ex_int = int(exercise) if not isinstance(exercise, int) else exercise
     ex_str = str(ex_int)
 
     if current_user.is_authenticated:
-        # total_q = int(compute_total_questions(unit, ex_int) or 0)
         total_q = int(total_question_exercises[unit][ex_int] or 0)
-
-        # Use the same scoring function your UI uses
-        # If your project exposes compute_score_exercise(...), use that instead.
         score_val = compute_score(session, unit, ex_int)
         try:
             score_final = float(score_val) if score_val is not None else 0.0
         except (TypeError, ValueError):
             score_final = 0.0
-        # score_final = round(score_final, 2)
 
-        row = UserExerciseState.query.filter_by(
-            user_id=current_user.id, unit=unit, exercise=ex_int
-        ).first()
-        if not row:
-            row = UserExerciseState(user_id=current_user.id, unit=unit, exercise=ex_int, state={})
-            db.session.add(row)
-
-        # Persist only canonical completion state; drop per-question JSON
+        row = _get_or_create_exercise_state(current_user.id, unit, ex_int)
         old_state = row.state or {}
-        row.state = {
+        next_state = {
             **old_state,
             "score": score_final,
             "total_questions": total_q,
         }
+        _commit_exercise_state(
+            row,
+            next_state,
+            completed_at=datetime.now(timezone.utc),
+        )
 
-        row.completed_at = datetime.now(timezone.utc)
-        row.updated_at = row.completed_at
-        db.session.commit()
-
-        # Optional: analytics/logging
-        if len(feedback) > 0:
-            log_exercise_completed(unit, ex_int, score_final, email=current_user.email)
-
-        # We don't need to touch session for logged-in users, but it's harmless to clean:
         if unit in session and ex_str in session[unit]:
             for key in ("progress", "falses", "incorrect_answer", "result"):
                 session[unit][ex_str].pop(key, None)
@@ -224,30 +159,87 @@ def register_result(session, unit, exercise, feedback):
         if (unit, ex_int) in session["unfinished_exercise"]:
             session["unfinished_exercise"].remove((unit, ex_int))
         session.modified = True
+        return score_final
+
+    init_session_key(session, unit, exercise, "progress")
+    init_session_key(session, unit, exercise, "falses")
+
+    score_exercise = compute_score(session, unit, exercise)
+    session[unit][str(exercise)]["result"] = score_exercise
+
+    for key in ("progress", "falses", "incorrect_answer"):
+        if is_key_in_exercise(session, unit, exercise, key):
+            del session[unit][str(exercise)][key]
+
+    if (unit, exercise) in session["unfinished_exercise"]:
+        session["unfinished_exercise"].remove((unit, exercise))
+
+    session.modified = True
+    return score_exercise
+
+
+def merge_anonymous_progress_in_database(session):
+    """Merge any anonymous session exercise progress into the authenticated user's DB rows."""
+    if not current_user.is_authenticated:
         return
 
-    else:
-        init_session_key(session, unit, exercise, 'progress')
-        init_session_key(session, unit, exercise, 'falses')
+    for unit in units:
+        unit_data = session.get(unit)
+        if not isinstance(unit_data, dict):
+            continue
 
-        score_exercise = compute_score(session, unit, exercise)
-        session[unit][str(exercise)]['result'] = score_exercise
+        for exercise_str, ex_data in list(unit_data.items()):
+            if not isinstance(ex_data, dict):
+                continue
+            try:
+                ex = int(exercise_str)
+            except (TypeError, ValueError):
+                continue
 
-        if len(feedback) > 0:
-            log_exercise_completed(unit, exercise, score_exercise)
+            if not does_unit_exercise_exist(unit, ex):
+                continue
 
-        if is_key_in_exercise(session, unit, exercise, 'progress'):
-            del session[unit][str(exercise)]['progress']
+            progress_nrs = [int(n) for n in (ex_data.get("progress") or []) if str(n).isdigit()]
+            falses_nrs = [int(n) for n in (ex_data.get("falses") or []) if str(n).isdigit()]
+            wrong_texts = list(ex_data.get("incorrect_answer", [])) or []
 
-        if is_key_in_exercise(session, unit, exercise, 'falses'):
-            del session[unit][str(exercise)]['falses']
+            has_detail = bool(progress_nrs or falses_nrs)
+            has_summary = "result" in ex_data
+            if not has_detail and not has_summary:
+                continue
 
-        if is_key_in_exercise(session, unit, exercise, 'incorrect_answer'):
-            del session[unit][str(exercise)]['incorrect_answer']
+            row = _get_or_create_exercise_state(current_user.id, unit, ex)
 
-        if (unit, exercise) in session['unfinished_exercise']:
-            session['unfinished_exercise'].remove((unit, exercise))
+            if has_summary:
+                score = float(ex_data["result"])
+                total_questions = total_question_exercises[unit][ex]
+                next_state = {"score": score, "total_questions": int(total_questions)}
+            else:
+                correct = sorted(set(progress_nrs) - set(falses_nrs))
+                inc_map = {}
+                for i, nr in enumerate(falses_nrs):
+                    if nr in correct or nr in inc_map:
+                        continue
+                    inc_map[nr] = wrong_texts[i] if i < len(wrong_texts) else ""
 
-        session.modified = True
+                s_old = row.state or {}
+                old_correct = {int(n) for n in s_old.get("correct_nrs", [])}
+                old_incorrect = {int(k): v for k, v in (s_old.get("incorrect") or {}).items()}
+                for n in correct:
+                    old_incorrect.pop(n, None)
+                next_state = {
+                    "correct_nrs": sorted(old_correct | set(correct)),
+                    "incorrect": {str(k): v for k, v in {**old_incorrect, **inc_map}.items()},
+                }
 
-    return
+            _commit_exercise_state(row, next_state)
+            for key in ("progress", "falses", "incorrect_answer"):
+                ex_data.pop(key, None)
+
+
+def clean_session_after_signing_up(session):
+    """Remove anonymous unit/unfinished progress keys from the Flask session."""
+    for unit in units:
+        session.pop(unit, None)
+
+    session.pop("unfinished_exercise", None)

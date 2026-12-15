@@ -1,4 +1,5 @@
 import os
+from enum import StrEnum
 
 import pandas as pd
 
@@ -8,13 +9,24 @@ df_exercises = pd.read_csv(EXERCISES_PATH)
 
 levels = ["A1", "A2", "B1", "B2", "C1", "C2",]
 
-isolation = 'isolation'
-context = 'context'
-synonym = 'synonym'
-antonym = 'antonym'
 
-word_order = 'word_order'
-prompt = 'prompt'
+class Category(StrEnum):
+    input = 'input'
+    word_order = 'word_order'
+    writing = 'writing'
+
+
+class Subcategory(StrEnum):
+    isolation = 'isolation'
+    context = 'context'
+    synonym = 'synonym'
+    antonym = 'antonym'
+    word_order = 'word_order'
+    short_writing = 'short_writing'
+
+
+categories = list(Category)
+subcategories = list(Subcategory)
 
 
 def get_level_from_exercise(unit, exercise, df=df_exercises):
@@ -55,40 +67,29 @@ def get_exercises_by_unit_and_level(unit, level, df_level=df_exercises):
     return df_filtered
 
 
-def is_exercise_input(unit, exercise):
+def _matches_exercise(unit, exercise, column, value):
     df = df_exercises
     return not df[
         (df['unit'] == unit) &
         (df['exercise'] == exercise) &
-        (df['category'] == 'input')
+        (df[column] == value)
     ].empty
+
+
+def is_exercise_input(unit, exercise):
+    return _matches_exercise(unit, exercise, 'category', Category.input)
 
 
 def is_exercise_synonym(unit, exercise):
-    df = df_exercises
-    return not df[
-        (df['unit'] == unit) &
-        (df['exercise'] == exercise) &
-        (df['subcategory'] == 'synonym')
-    ].empty
+    return _matches_exercise(unit, exercise, 'subcategory', Subcategory.synonym)
 
 
 def is_exercise_word_order(unit, exercise):
-    df = df_exercises
-    return not df[
-        (df['unit'] == unit) &
-        (df['exercise'] == exercise) &
-        (df['category'] == 'word_order')
-    ].empty
+    return _matches_exercise(unit, exercise, 'category', Category.word_order)
 
 
-def is_exercise_prompt(unit, exercise):
-    df = df_exercises
-    return not df[
-        (df['unit'] == unit) &
-        (df['exercise'] == exercise) &
-        (df['category'] == 'prompt')
-    ].empty
+def is_exercise_writing(unit, exercise):
+    return _matches_exercise(unit, exercise, 'category', Category.writing)
 
 
 def does_unit_exercise_exist(unit, exercise, df=df_exercises):

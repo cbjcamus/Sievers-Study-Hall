@@ -1,90 +1,78 @@
-from data.data_processing.exercises import isolation, context, synonym, prompt, antonym
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 DESCRIPTION_UNIT_EN = {
-    verben_artikel: "Cases of articles and pronouns after verbs in sentences",
+    Unit.verben_artikel: "Cases of articles and pronouns after verbs in sentences",
 
-    adjektive_konjunktionen: "Adjective conjunctions in sentences",
+    Unit.adjektive_konjunktionen: "Adjective conjunctions in sentences",
 
-    #perfekt: "Perfect of German verbs",
+    Unit.konjunktiv_I: "Konjunktiv I of A1 verbs",
 
-    konjunktiv_I: "Konjunktiv I of A1 verbs",
+    Unit.partizip_I: "Partizip I of A1 verbs",
 
-    partizip_I: "Partizip I of A1 verbs",
+    Unit.genus: "Definite articles in isolation",
 
-    genus: "Definite articles in isolation",
+    Unit.plural: "Plural form of German nouns in isolation",
 
-    plural: "Plural form of German nouns in isolation",
-
-    alpha: "Practice connectors in sentences"
+    Unit.alpha: "Practice connectors in sentences"
 }
 
 DESCRIPTION_SUBCATEGORY_EN = {
-    praepositionen_verben: {
-        isolation: "Verb-preposition pairs in isolation",
-        context: "Verb-preposition pairs in sentences",
-        prompt: "Writing sentences with verb-preposition pairs",
+    Unit.praepositionen_verben: {
+        Subcategory.isolation: "Verb-preposition pairs in isolation",
+        Subcategory.context: "Verb-preposition pairs in sentences",
+        Subcategory.short_writing: "Writing sentences with verb-preposition pairs",
     },
 
-    praepositionen_adjektive: {
-        isolation: "Adjective-preposition pairs in isolation",
-        context: "Adjective-preposition pairs in sentences",
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation: "Adjective-preposition pairs in isolation",
+        Subcategory.context: "Adjective-preposition pairs in sentences",
     },
 
-    praepositionen_nomen: {
-        isolation: "Noun-preposition pairs in isolation",
-        context: "Noun-preposition pairs in sentences",
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation: "Noun-preposition pairs in isolation",
+        Subcategory.context: "Noun-preposition pairs in sentences",
     },
 
-    konnektoren: {
-        isolation: "Connectors in isolation",
-        context: "Connectors in sentences",
-        prompt: "Writing sentences with connectors",
-        synonym: "Synonyms of connectors in sentences",
+    Unit.konnektoren: {
+        Subcategory.isolation: "Connectors in isolation",
+        Subcategory.context: "Connectors in sentences",
+        Subcategory.short_writing: "Writing sentences with connectors",
+        Subcategory.synonym: "Synonyms of connectors in sentences",
     },
 
-    fragen: {
-        isolation: 'Question words in isolation',
-        context: 'Question words in sentences',
-        prompt: "Writing sentences with question words",
+    Unit.fragen: {
+        Subcategory.isolation: 'Question words in isolation',
+        Subcategory.context: 'Question words in sentences',
+        Subcategory.short_writing: "Writing sentences with question words",
     },
 
-    adverbien: {
-        isolation: "Adverbs in isolation",
-        context: "Adverbs in sentences",
-        prompt: "Writing sentences with adverbs",
-        synonym: "Synonyms adverbs in sentences",
-        antonym: "Antonyms adverbs in isolation",
+    Unit.adverbien: {
+        Subcategory.isolation: "Adverbs in isolation",
+        Subcategory.context: "Adverbs in sentences",
+        Subcategory.short_writing: "Writing sentences with adverbs",
+        Subcategory.synonym: "Synonyms adverbs in sentences",
+        Subcategory.antonym: "Antonyms adverbs in isolation",
     },
 
-    verben: {
-        isolation: "Translation of German verbs",
-        prompt: "Writing sentences with German verbs",
+    Unit.verben: {
+        Subcategory.isolation: "Translation of German verbs",
+        Subcategory.short_writing: "Writing sentences with German verbs",
     },
 
-    adjektive: {
-        isolation: "Adjectives in isolation",
-        synonym: "Synonyms of adjectives in isolation",
-        prompt: "Writing sentences with German adjectives",
+    Unit.adjektive: {
+        Subcategory.isolation: "Adjectives in isolation",
+        Subcategory.synonym: "Synonyms of adjectives in isolation",
+        Subcategory.short_writing: "Writing sentences with German adjectives",
     },
 
-    praesens: {
-        isolation: "Present tense in isolation",
-        prompt: "Writing sentences using the present tense",
+    Unit.praesens: {
+        Subcategory.isolation: "Present tense in isolation",
+        Subcategory.short_writing: "Writing sentences using the present tense",
     },
 
-    imperativ: {
-        isolation: "Imperative in isolation",
+    Unit.imperativ: {
+        Subcategory.isolation: "Imperative in isolation",
     },
 }
 
@@ -93,7 +81,7 @@ DESCRIPTION_CATEGORY_EN = {
 }
 
 DESCRIPTION_EXERCISE_EN = {
-    praepositionen: {
+    Unit.praepositionen: {
         1: "Prepositions of time in sentences",
         2: "Prepositions of place (position) in sentences",
         3: "Prepositions of place (direction) in sentences",
@@ -153,7 +141,7 @@ DESCRIPTION_EXERCISE_EN = {
         52: "Postpositions in sentences",
     },
 
-    pronominaladverbien: {
+    Unit.pronominaladverbien: {
         1: "Da-words as pronouns in sentences",
         2: "Da-words as pronouns in sentences",
 
@@ -167,7 +155,7 @@ DESCRIPTION_EXERCISE_EN = {
         9: "Wo-words introducing supplementary clauses in sentences",
     },
 
-    artikel: {
+    Unit.artikel: {
         1: "Definite articles <i>der, die, das</i> in isolation",
         2: "Definite articles in the nominative case in sentences",
         3: "Definite articles in the accusative case in sentences",
@@ -239,7 +227,7 @@ DESCRIPTION_EXERCISE_EN = {
         65: "<i>dieselbe</i> articles in sentences",
     },
 
-    pronomen: {
+    Unit.pronomen: {
         1: "Nominative pronouns in isolation",
         2: "Nominative pronouns in sentences",
         3: "Writing sentences using nominative pronouns",
@@ -292,7 +280,7 @@ DESCRIPTION_EXERCISE_EN = {
         46: "C1 Pronouns in <i>die ...</i> in sentences",
     },
 
-    praepositionen_artikel: {
+    Unit.praepositionen_artikel: {
         1: "Articles and pronouns following prepositions in sentences",
         2: "Articles and pronouns following prepositions in sentences",
         3: "Articles and pronouns following prepositions in sentences",
@@ -334,7 +322,7 @@ DESCRIPTION_EXERCISE_EN = {
         36: "Articles and pronouns following noun-preposition pairs in sentences",
     },
 
-    konnektoren: {
+    Unit.konnektoren: {
         7: "Constructions with <i>als</i>, <i>so</i> and <i>wie</i> in sentences",
         8: "Writing sentences using constructions with <i>als</i>, <i>so</i> and <i>wie</i>",
 
@@ -359,7 +347,7 @@ DESCRIPTION_EXERCISE_EN = {
         60: "Writing sentences using constructions",
     },
 
-    fragen: {
+    Unit.fragen: {
         10: '<i>Wer</i> and <i>Wie viele</i> in different cases in isolation',
         11: '<i>Wer</i> and <i>Wie viele</i> in different cases in sentences',
         12: '<i>Welch-</i> in the accusative and the dative in isolation',
@@ -372,7 +360,7 @@ DESCRIPTION_EXERCISE_EN = {
         19: '<i>Welche</i> and <i>Wie viele</i> in the genitive in sentences',
     },
 
-    adverbien: {
+    Unit.adverbien: {
         22: "Adverbs derived from adjectives in isolation",
         23: "Adverbs derived from adjectives in sentences",
 
@@ -427,7 +415,7 @@ DESCRIPTION_EXERCISE_EN = {
         83: "Absolute superlative adverbs in <i>aufs + superlative</i> in sentences",
     },
 
-    wortstellung: {
+    Unit.wortstellung: {
         1: "Simple German sentences",
         2: "Simple German sentences with adjectives and adverbs",
         3: "Simple German sentences with temporal and local phrases in first position",
@@ -512,7 +500,7 @@ DESCRIPTION_EXERCISE_EN = {
         78: "Three-Verb constructions: Modals for supposition in the perfect tense",
     },
 
-    komparativ_superlativ: {
+    Unit.komparativ_superlativ: {
         1: "Comparatives in isolation",
         2: "Comparatives in isolation",
         3: "Comparatives in isolation",
@@ -528,7 +516,7 @@ DESCRIPTION_EXERCISE_EN = {
         12: "Superlatives in isolation",
     },
 
-    adjektivdeklinationen: {
+    Unit.adjektivdeklinationen: {
         1: "Nominative adjective declensions in isolation",
         2: "Nominative adjective declensions in sentences",
         3: "Accusative adjective declensions in isolation",
@@ -566,7 +554,7 @@ DESCRIPTION_EXERCISE_EN = {
         32: "Adjective declension after <i>alle</i> and <i>viele</i> in sentences",
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: "A1 (un)separable verbs with root hint",
         2: "A1 (un)separable verbs with prefix hint",
         3: "A1 (un)separable verbs without hints",
@@ -676,7 +664,7 @@ DESCRIPTION_EXERCISE_EN = {
         103: "C1 (un)separable verbs without hints",
     },
 
-    nomen_verben_verbindungen: {
+    Unit.nomen_verben_verbindungen: {
         1: "Noun-verb combinations with the noun missing in isolation",
         2: "Noun-verb combinations with the verb missing in isolation",
         3: "Noun-verb combinations with the noun missing in context",
@@ -721,7 +709,7 @@ DESCRIPTION_EXERCISE_EN = {
         40: "Writing sentences using noun-verb combinations",
     },
 
-    partizip_II: {
+    Unit.partizip_II: {
         1: "Partizip II of irregular A1 verbs",
         2: "Partizip II of irregular A1 verbs",
         3: "Partizip II of A1 verbs",
@@ -814,7 +802,7 @@ DESCRIPTION_EXERCISE_EN = {
         86: "Partizip II of C1 verbs",
     },
 
-    praeteritum: {
+    Unit.praeteritum: {
         1: "Präteritum of the most important verbs",
 
         2: "Präteritum (3<sup>rd</sup> person singular) of irregular A1 verbs",
@@ -972,7 +960,7 @@ DESCRIPTION_EXERCISE_EN = {
         151: "Writing sentences using the Präteritum of C1 verbs",
     },
 
-    perfekt: {
+    Unit.perfekt: {
         1: "Perfect of A1 verbs",
         2: "Perfect of A1 verbs",
         3: "Perfect of A1 verbs",
@@ -1044,7 +1032,7 @@ DESCRIPTION_EXERCISE_EN = {
         65: "Perfect of C1 verbs",
     },
 
-    konjunktiv_II: {
+    Unit.konjunktiv_II: {
         1: "Konjunktiv II of the most common verbs, in isolation",
         2: "Writing sentences using the Konjunktiv II of the most common verbs",
 
@@ -1062,7 +1050,7 @@ DESCRIPTION_EXERCISE_EN = {
         13: "Writing sentences using the Konjunktiv II of common verbs without werden",
     },
 
-    adjektive_verben_wortstaemme: {
+    Unit.adjektive_verben_wortstaemme: {
         1: "Adjective missing in the adjective-verb etymological pair",
         2: "Verb missing in the adjective-verb etymological pair",
         3: "Adjective missing in the adjective-verb etymological pair",
@@ -1087,7 +1075,7 @@ DESCRIPTION_EXERCISE_EN = {
         20: "Verb missing in the adjective-verb etymological pair",
     },
 
-    adjektive_nomen_wortstaemme: {
+    Unit.adjektive_nomen_wortstaemme: {
         1: "Adjective missing in the adjective-noun etymological pair",
         2: "Noun missing in the adjective-noun etymological pair",
         3: "Adjective missing in the adjective-noun etymological pair",
@@ -1110,7 +1098,7 @@ DESCRIPTION_EXERCISE_EN = {
         18: "Noun missing in the adjective-noun etymological pair",
     },
 
-    nomen_verben_wortstaemme: {
+    Unit.nomen_verben_wortstaemme: {
         1: "Verb missing in the noun-verb etymological pair",
         2: "Noun missing in the noun-verb etymological pair",
 
@@ -1209,7 +1197,7 @@ DESCRIPTION_EXERCISE_EN = {
         92: "Noun missing in the noun-verb etymological pair",
     },
 
-    genus_regeln: {
+    Unit.genus_regeln: {
         1: "A1 gender rules, in isolation",
         2: "A1 gender rules, in isolation",
         3: "A1 gender rules, in isolation",
@@ -1243,7 +1231,7 @@ DESCRIPTION_EXERCISE_EN = {
         27: "Exceptions to the gender rules, in isolation",
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: "Numbers from 0 to 10 in isolation",
         2: "Numbers from 11 to 20 in isolation",
         3: "Numbers from 21 to 100 in isolation",
@@ -1274,7 +1262,7 @@ DESCRIPTION_EXERCISE_EN = {
         24: "Genitive form of numbers in sentences",
     },
 
-    alpha: {
+    Unit.alpha: {
         1: "Practice connectors in sentences",
         2: "Practice question words in sentences",
         3: "Practice adverbs in sentences",

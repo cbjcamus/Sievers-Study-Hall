@@ -1,133 +1,123 @@
-from data.data_processing.exercises import isolation, context, synonym, antonym, prompt
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 INSTRUCTION_UNIT_EN = {
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         "Complete the following sentence with the preposition indicated and the article or pronoun that fits:",
 
-    verben_artikel:
+    Unit.verben_artikel:
         "Complete the following sentence with the article or pronoun that fits:",
 
-    wortstellung:
+    Unit.wortstellung:
         "Build the sentence that translates the following English sentence, taking into account any indications provided:",
 
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         "Complete the following sentence with the word that fits:",
 
-    partizip_II:
+    Unit.partizip_II:
         "Write the past participle (Partizip II) of the following verb:",
 
-    perfekt:
+    Unit.perfekt:
         "Write one or two German sentences using the following verb in the perfect:",
 
-    imperativ:
+    Unit.imperativ:
         "Conjugate the following verb in the imperative:",
 
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         "Conjugate the following verb in the Konjunktiv I:",
 
-    partizip_I:
+    Unit.partizip_I:
         "Write the Partizip I of the following verb:",
 
-    genus_regeln:
+    Unit.genus_regeln:
         "Write the definite article (<i>der</i>, <i>die</i> or <i>das</i>) that fits the noun provided:",
 
-    genus:
+    Unit.genus:
         "Write the definite article (<i>der</i>, <i>die</i> or <i>das</i>) that fits the noun provided:",
 
-    plural:
+    Unit.plural:
         "Write the plural form of the German noun displayed below:",
 
-    alpha:
+    Unit.alpha:
         "Write one or two sentences using the following connector:",
 }
 
 INSTRUCTION_SUBCATEGORY_EN = {
-    praepositionen: {
-        context: "Complete the following sentence with the preposition that fits:",
-        isolation: "Translate the following preposition:",
-        synonym: "Find a synonym for the following preposition:",
-        antonym: "Write an antonym for the following preposition:",
-        prompt: "Write one or two German sentences using the following preposition in the function described:"
+    Unit.praepositionen: {
+        Subcategory.context: "Complete the following sentence with the preposition that fits:",
+        Subcategory.isolation: "Translate the following preposition:",
+        Subcategory.synonym: "Find a synonym for the following preposition:",
+        Subcategory.antonym: "Write an antonym for the following preposition:",
+        Subcategory.short_writing: "Write one or two German sentences using the following preposition in the function described:"
     },
 
-    praepositionen_verben: {
-        isolation: "Write the preposition that matches the following verb:",
-        context: "Complete the following sentence with the preposition that fits:",
-        prompt: "Write a German sentence using the following verb-preposition pair:"
+    Unit.praepositionen_verben: {
+        Subcategory.isolation: "Write the preposition that matches the following verb:",
+        Subcategory.context: "Complete the following sentence with the preposition that fits:",
+        Subcategory.short_writing: "Write a German sentence using the following verb-preposition pair:"
     },
 
-    praepositionen_adjektive: {
-        isolation: "Write the preposition that matches the following adjective:",
-        context: "Complete the following sentence with the preposition that fits:",
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation: "Write the preposition that matches the following adjective:",
+        Subcategory.context: "Complete the following sentence with the preposition that fits:",
     },
 
-    praepositionen_nomen: {
-        isolation: "Write the preposition that matches the following noun:",
-        context: "Complete the following sentence with the preposition that fits:",
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation: "Write the preposition that matches the following noun:",
+        Subcategory.context: "Complete the following sentence with the preposition that fits:",
     },
 
-    artikel: {
-        isolation: "Write the article that fits the case and gender provided:",
-        context: "Complete the following sentence with the article that fits:",
-        prompt: "Write one or two German sentences using the following article:"
+    Unit.artikel: {
+        Subcategory.isolation: "Write the article that fits the case and gender provided:",
+        Subcategory.context: "Complete the following sentence with the article that fits:",
+        Subcategory.short_writing: "Write one or two German sentences using the following article:"
     },
 
-    konnektoren: {
-        isolation: "Translate the following connector:",
-        context: "Complete the following sentence with the connector that fits:",
-        synonym: "Find a synonym for the following connector:",
-        prompt: "Write one or two German sentences using the following connector:"
+    Unit.konnektoren: {
+        Subcategory.isolation: "Translate the following connector:",
+        Subcategory.context: "Complete the following sentence with the connector that fits:",
+        Subcategory.synonym: "Find a synonym for the following connector:",
+        Subcategory.short_writing: "Write one or two German sentences using the following connector:"
     },
 
-    fragen: {
-        isolation: "Translate the following question word:",
-        context: "Complete the following sentence with the question word that fits:",
-        prompt: "Write one or two German sentences using the following question word:"
+    Unit.fragen: {
+        Subcategory.isolation: "Translate the following question word:",
+        Subcategory.context: "Complete the following sentence with the question word that fits:",
+        Subcategory.short_writing: "Write one or two German sentences using the following question word:"
     },
 
-    adverbien: {
-        isolation: "Translate the following adverb:",
-        context: "Complete the following sentence with the adverb that fits:",
-        synonym: "Find a synonym for the following adverb:",
-        antonym: "Write an antonym of the following adverb:",
-        prompt: "Write one or two German sentences using the following adverb:"
+    Unit.adverbien: {
+        Subcategory.isolation: "Translate the following adverb:",
+        Subcategory.context: "Complete the following sentence with the adverb that fits:",
+        Subcategory.synonym: "Find a synonym for the following adverb:",
+        Subcategory.antonym: "Write an antonym of the following adverb:",
+        Subcategory.short_writing: "Write one or two German sentences using the following adverb:"
     },
 
-    verben: {
-        isolation: "Translate the following verb:",
-        prompt: "Write one or two German sentences using the following verb:",
+    Unit.verben: {
+        Subcategory.isolation: "Translate the following verb:",
+        Subcategory.short_writing: "Write one or two German sentences using the following verb:",
     },
 
-    adjektive: {
-        isolation: "Translate the following adjective:",
-        synonym: "Find a synonym for the following adjective:",
-        prompt: "Write one or two German sentences using the following adjective:",
+    Unit.adjektive: {
+        Subcategory.isolation: "Translate the following adjective:",
+        Subcategory.synonym: "Find a synonym for the following adjective:",
+        Subcategory.short_writing: "Write one or two German sentences using the following adjective:",
     },
 
-    praesens: {
-        isolation: "Conjugate the following verb in the present tense:",
-        prompt: "Write one or two German sentences using the following verb in the present tense:"
+    Unit.praesens: {
+        Subcategory.isolation: "Conjugate the following verb in the present tense:",
+        Subcategory.short_writing: "Write one or two German sentences using the following verb in the present tense:"
     },
 
-    praeteritum: {
-        isolation: "Conjugate the following verb in the Präteritum:",
-        prompt: "Write one or two German sentences using the following verb in the simple past (<i>Präteritum</i>) tense:",
+    Unit.praeteritum: {
+        Subcategory.isolation: "Conjugate the following verb in the Präteritum:",
+        Subcategory.short_writing: "Write one or two German sentences using the following verb in the simple past (<i>Präteritum</i>) tense:",
     },
 
-    konjunktiv_II: {
-        isolation: "Conjugate the following verb in the Konjunktiv II:",
-        prompt: "Write one or two German sentences using the following verb in the Konjunktiv II:"
+    Unit.konjunktiv_II: {
+        Subcategory.isolation: "Conjugate the following verb in the Konjunktiv II:",
+        Subcategory.short_writing: "Write one or two German sentences using the following verb in the Konjunktiv II:"
     },
 }
 
@@ -136,12 +126,12 @@ INSTRUCTION_CATEGORY_EN = {
 }
 
 INSTRUCTION_EXERCISE_EN = {
-    praepositionen: {
+    Unit.praepositionen: {
         45: "Translate the following prepositional phrase:",
         46: "Complete the following sentence with the prepositional phrase that fits:",
     },
 
-    pronominaladverbien: {
+    Unit.pronominaladverbien: {
         1: "Complete the following sentence with the pronominal adverb in <i>Da</i> that fits:",
         2: "Complete the following sentence with the pronominal adverb in <i>Da</i> that fits:",
 
@@ -155,17 +145,17 @@ INSTRUCTION_EXERCISE_EN = {
         9: "Complete the following sentence with the pronominal adverb in <i>Wo</i> that fits:",
     },
 
-    konnektoren: {
+    Unit.konnektoren: {
         8: "Write one or two German sentences using the following construction or conjunction in the function described:",
         32: "Write one or two German sentences using the following construction or conjunction in the function described:",
         60: "Write one or two German sentences using the following construction or conjunction in the function described:",
     },
 
-    artikel: {
+    Unit.artikel: {
         38: "Translate the following article:",
     },
 
-    pronomen: {
+    Unit.pronomen: {
         1: "Write the nominative pronoun that fits the person given:",
         2: "Complete the following sentence with the nominative pronoun that fits:",
         3: "Write one or two German sentences using the following pronoun:",
@@ -218,7 +208,7 @@ INSTRUCTION_EXERCISE_EN = {
         46: "Complete the following sentence with the pronoun in <i>die ...</i> that fits:",
     },
 
-    komparativ_superlativ: {
+    Unit.komparativ_superlativ: {
         1: "Write the comparative of the following adjective:",
         2: "Write the comparative of the following adjective:",
         3: "Write the comparative of the following adjective:",
@@ -234,7 +224,7 @@ INSTRUCTION_EXERCISE_EN = {
         12: "Write the superlative of the following adjective:",
     },
 
-    adjektivdeklinationen: {
+    Unit.adjektivdeklinationen: {
         1: "Complete the phrase with the correct form of the specified adjective:",
         2: "Complete the sentence with the correct form of the specified adjective:",
         3: "Complete the phrase with the correct form of the specified adjective:",
@@ -272,7 +262,7 @@ INSTRUCTION_EXERCISE_EN = {
         32: "Complete the sentence with the correct form of the specified adjective:",
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: "Translate the following (in)separable verb based on the specified base verb:",
         2: "Translate the following (in)separable verb based on the specified prefix:",
         3: "Translate the following (in)separable verb:",
@@ -382,7 +372,7 @@ INSTRUCTION_EXERCISE_EN = {
         103: "Translate the following (in)separable verb:",
     },
 
-    nomen_verben_verbindungen: {
+    Unit.nomen_verben_verbindungen: {
         1: "Find the missing noun in the noun-verb combination:",
         2: "Find the missing verb in the noun-verb combination:",
         3: "Find the missing noun in the following sentence:",
@@ -427,13 +417,13 @@ INSTRUCTION_EXERCISE_EN = {
         40: "Write one or two German sentences using the following question noun-verb combination:",
     },
 
-    konjunktiv_II: {
+    Unit.konjunktiv_II: {
         7: "Write one or two German sentences using the following verb in the past Konjunktiv II:",
         8: "Write one or two German sentences using the following verb in the past Konjunktiv II:",
         9: "Write one or two German sentences using the following verb in the past Konjunktiv II:",
     },
 
-    adjektive_verben_wortstaemme: {
+    Unit.adjektive_verben_wortstaemme: {
         1: "Find the missing adjective in the following adjective-verb pair:",
         2: "Find the missing verb in the following adjective-verb pair:",
         3: "Find the missing adjective in the following adjective-verb pair:",
@@ -458,7 +448,7 @@ INSTRUCTION_EXERCISE_EN = {
         20: "Find the missing verb in the following adjective-verb pair:",
     },
 
-    adjektive_nomen_wortstaemme: {
+    Unit.adjektive_nomen_wortstaemme: {
         1: "Find the missing adjective in the following adjective-noun pair:",
         2: "Find the missing noun in the following adjective-noun pair:",
         3: "Find the missing adjective in the following adjective-noun pair:",
@@ -481,7 +471,7 @@ INSTRUCTION_EXERCISE_EN = {
         18: "Find the missing noun in the following adjective-noun pair:",
     },
 
-    nomen_verben_wortstaemme: {
+    Unit.nomen_verben_wortstaemme: {
         1: "Find the missing verb in the following noun-verb pair:",
         2: "Find the missing noun in the following noun-verb pair:",
 
@@ -580,7 +570,7 @@ INSTRUCTION_EXERCISE_EN = {
         92: "Find the missing noun in the following noun-verb pair:",
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: "Write the following number in words:",
         2: "Write the following number in words:",
         3: "Write the following number in words:",
@@ -611,7 +601,7 @@ INSTRUCTION_EXERCISE_EN = {
         24: "Complete the following sentence with the genitive form of the number that fits:",
     },
 
-    alpha: {
+    Unit.alpha: {
         1: "Write a sentence (or a couple of sentences) that uses the following connector:",
         2: "Write a sentence (or a couple of sentences) that uses the following question word:",
         3: "Write a sentence (or a couple of sentences) that uses the following adverb:",

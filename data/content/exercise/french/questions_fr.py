@@ -1,261 +1,251 @@
-from data.data_processing.exercises import isolation, context, synonym, antonym, prompt
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 QUESTION_UNIT_FR = {
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         "{question} \u25CF {preposition} \u25CF {person}"
         "<br><br><i>{french}</i>",
 
-    verben_artikel:
+    Unit.verben_artikel:
         "{question} \u25CF {person}"
         "<br><br><i>{french}</i>",
 
-    wortstellung:
+    Unit.wortstellung:
         "<i>{french}</i>"
         "{indication_french}",
 
-    komparativ_superlativ:
+    Unit.komparativ_superlativ:
         "{german}"
         "<br><br><i>{french}</i>",
 
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         "{question}"
         "<br><br><i>{french}</i>",
 
-    partizip_II:
+    Unit.partizip_II:
         "{german}"
         "<br><br><i>{french}</i>",
 
-    perfekt:
+    Unit.perfekt:
         "{german_wiktionary}"
         "<br><br><i>{french}</i>",
 
-    imperativ:
+    Unit.imperativ:
         "{german} \u25CF {person} \u25CF _____"
         "<br><br><i>{french}</i>",
 
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         "{german} \u25CF {person} _____"
         "<br><br><i>{french}</i>",
 
-    partizip_I:
+    Unit.partizip_I:
         "{german}"
         "<br><br><i>{french}</i>",
 
-    adjektive_verben_wortstaemme:
+    Unit.adjektive_verben_wortstaemme:
         "{root_french} → {question}"
         "<br><br>{french} → _____",
 
-    adjektive_nomen_wortstaemme:
+    Unit.adjektive_nomen_wortstaemme:
         "{root_french} → {question}"
         "<br><br>{french} → _____",
 
-    nomen_verben_wortstaemme:
+    Unit.nomen_verben_wortstaemme:
         "{root_french} → {question}"
         "<br><br>{french} → _____",
 
-    genus_regeln:
+    Unit.genus_regeln:
         "{question}"
         "<br><br><i>{french}</i>",
 
-    genus:
+    Unit.genus:
         "{question}"
         "<br><br><i>{french}</i>",
 
-    plural:
+    Unit.plural:
         "Singulier : {question}"
         "<br><br>Pluriel : die _____"
         "<br><br><i>{french}</i>",
 
-    alpha:
+    Unit.alpha:
         "{question}"
         "<br><br><i>{french} \u25CF {case_french}</i>",
 }
 
 QUESTION_SUBCATEGORY_FR = {
-    praepositionen: {
-        context:
+    Unit.praepositionen: {
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        isolation:
+        Subcategory.isolation:
             "{french}",
-        synonym:
+        Subcategory.synonym:
             "{question}"
             "<br><br><i>\"{german}\"</i>",
-        antonym:
+        Subcategory.antonym:
             "{german}",
-        prompt:
+        Subcategory.short_writing:
             "{french}",
     },
 
-    praepositionen_verben: {
-        isolation:
+    Unit.praepositionen_verben: {
+        Subcategory.isolation:
             "{french} = {question}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}{case_french}"
             "<br><br><i>{french}</i>",
     },
 
-    praepositionen_adjektive: {
-        isolation:
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation:
             "{french} = {question}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
     },
 
-    praepositionen_nomen: {
-        isolation:
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation:
             "{french} = {question}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
     },
 
-    pronominaladverbien: {
-        context:
+    Unit.pronominaladverbien: {
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}",
     },
 
-    artikel: {
-        isolation:
+    Unit.artikel: {
+        Subcategory.isolation:
             "{german} \u25CF {gender_french}, {case_french}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{article} \u25CF {gender_french}, {case_french}",
     },
 
-    pronomen: {
-        isolation:
+    Unit.pronomen: {
+        Subcategory.isolation:
             "{french}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}"
             "<br><br><i>{french}</i>",
     },
 
-    konnektoren: {
-        isolation:
+    Unit.konnektoren: {
+        Subcategory.isolation:
             "{french} \u25CF {case_french}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        synonym:
+        Subcategory.synonym:
             "{question}"
             "<br><br><i>\"{german}\"</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french} \u25CF {case_french}</i>",
     },
 
-    fragen: {
-        isolation:
+    Unit.fragen: {
+        Subcategory.isolation:
             "{french}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
 
-    adverbien: {
-        isolation:
+    Unit.adverbien: {
+        Subcategory.isolation:
             "{french}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        synonym:
+        Subcategory.synonym:
             "{question}"
             "<br><br><i>\"{german}\"</i>",
-        antonym:
+        Subcategory.antonym:
             "{german}",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
 
-    verben: {
-        isolation:
+    Unit.verben: {
+        Subcategory.isolation:
             "{french}",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
 
-    nomen_verben_verbindungen: {
-        isolation:
+    Unit.nomen_verben_verbindungen: {
+        Subcategory.isolation:
             "{question}"
             "<br><br><i>{french}</i>",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}"
             "<br><br><i>{french}</i>",
     },
 
-    adjektive: {
-        isolation:
+    Unit.adjektive: {
+        Subcategory.isolation:
             "{french}",
-        synonym:
+        Subcategory.synonym:
             "{german}",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
 
-    adjektivdeklinationen: {
-        isolation:
+    Unit.adjektivdeklinationen: {
+        Subcategory.isolation:
             "{question} \u25CF {case_french} \u25CF {adjective}",
-        context:
+        Subcategory.context:
             "{question} \u25CF {adjective}"
             "<br><br><i>{french}</i>",
     },
 
-    praesens: {
-        isolation:
+    Unit.praesens: {
+        Subcategory.isolation:
             "{german_wiktionary} \u25CF {person} _____"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
 
-    praeteritum: {
-        isolation:
+    Unit.praeteritum: {
+        Subcategory.isolation:
             "{german_wiktionary} \u25CF {person} _____"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     },
 
-    konjunktiv_II: {
-        isolation:
+    Unit.konjunktiv_II: {
+        Subcategory.isolation:
             "{german_wiktionary} \u25CF {person} _____"
             "<br><br><i>{french}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{french}</i>",
     }
@@ -266,13 +256,13 @@ QUESTION_CATEGORY_FR = {
 }
 
 QUESTION_EXERCISE_FR = {
-    konnektoren: {
+    Unit.konnektoren: {
         8: "{french}",
         32: "{french}",
         60: "{french}",
     },
 
-    artikel: {
+    Unit.artikel: {
         1: "{german} \u25CF {gender_french} \u25CF {case_french}",
         2: "{question} \u25CF {gender_french} \u25CF {case_french}"
            "<br><br><i>{french}</i>",
@@ -336,7 +326,7 @@ QUESTION_EXERCISE_FR = {
             "<br><br>Article : {article}",
     },
 
-    pronomen: {
+    Unit.pronomen: {
         12: "{french} \u25CF {case_french}",
 
         19: "{gender_french} \u25CF {case_french}",
@@ -346,7 +336,7 @@ QUESTION_EXERCISE_FR = {
         39: "{french} \u25CF {case_french}, {gender_french}",
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: "{root_french} → {root_german}"
            "<br><br>{french} → _____",
         2: "{french} \u25CF {prefix}",
@@ -501,7 +491,7 @@ QUESTION_EXERCISE_FR = {
         103: "{french}",
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: "{question}",
         2: "{question}",
         3: "{question}",

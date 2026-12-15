@@ -1,17 +1,28 @@
 import random
 import string
 
-from data.content.application.text import CEFR_LEVEL
-from data.data_processing.units import konnektoren, adverbien, fragen, verben, trennbare_verben, adjektive, \
-    adjektive_nomen_wortstaemme, adjektive_verben_wortstaemme, nomen_verben_wortstaemme, praepositionen_verben, \
-    praepositionen_adjektive, praepositionen_nomen
-from data.data_processing.exercises import get_category_from_exercise, \
-    get_subcategory_from_exercise, is_exercise_word_order
+from data.content.exercise.templates import (
+    DESCRIPTION,
+    FEEDBACK,
+    GUIDANCE,
+    HINT,
+    INSTRUCTION,
+    PROMPT,
+    QUESTION,
+)
 from data.data_processing.data_loading import load_data_question, load_data_unit
-from data.content.exercise.templates import FEEDBACK, QUESTION, INSTRUCTION, GUIDANCE, DESCRIPTION, PROMPT
-
-from users.questions.normalization import get_correct_answer, get_list_of_correct_answers, get_first_correct_answer, \
-    remove_punctuation
+from data.data_processing.exercises import (
+    get_category_from_exercise,
+    get_subcategory_from_exercise,
+    is_exercise_word_order,
+)
+from data.data_processing.units import Unit
+from users.questions.normalization import (
+    get_correct_answer,
+    get_first_correct_answer,
+    get_list_of_correct_answers,
+)
+from webapp.i18n import lang_code_for, t
 
 
 def get_template(unit, exercise, language, template):
@@ -287,7 +298,7 @@ def format_feedback(unit, exercise, language, question_id,
     root_english = question_data.get("root_english", "")
     root_french = question_data.get("root_french", "")
 
-    cefr_level = "" if (cefr_level == "none" or cefr_level is None) else CEFR_LEVEL[language] + cefr_level
+    cefr_level = "" if (cefr_level == "none" or cefr_level is None) else t("feedback.cefr_level", lang_code=lang_code_for(language)) + cefr_level
     commentary = "" if (commentary == "none" or commentary is None) else "<br><br>" + commentary
 
     feedback_template = get_template(unit, exercise, language, FEEDBACK)
@@ -344,6 +355,8 @@ def format_feedback(unit, exercise, language, question_id,
 
 def format_gender(unit, exercise, language, question_id):
     question_data = load_data_question(unit, exercise, question_id)
+    if question_data is None:
+        return ""
     gender_english = question_data.get("gender_english", "")
     gender_french = question_data.get("gender_french", "")
 
@@ -351,11 +364,61 @@ def format_gender(unit, exercise, language, question_id):
     return gender
 
 
+def format_hint(unit, exercise, language, question_id):
+    if question_id is None:
+        return ""
+
+    hint_template = get_template(unit, exercise, language, HINT)
+    if hint_template is None:
+        return format_gender(unit, exercise, language, question_id)
+
+    question_data = load_data_question(unit, exercise, question_id)
+    if question_data is None:
+        return ""
+
+    german = str(question_data.get("german", ""))
+    root_german = question_data.get("root_german", "")
+
+    formatted_hint = hint_template.format(
+        question=str(question_data.get("question", "")),
+        german=german,
+        german_wiktionary=format_wiktionary_link(german, language),
+        english=str(question_data.get("english", "")),
+        french=str(question_data.get("french", "")),
+        gender_english=question_data.get("gender_english", ""),
+        gender_french=question_data.get("gender_french", ""),
+        case_english=question_data.get("case_english", ""),
+        case_french=question_data.get("case_french", ""),
+        article_english=question_data.get("article_english", ""),
+        article_french=question_data.get("article_french", ""),
+        person=question_data.get("person", ""),
+        prefix=question_data.get("prefix", ""),
+        article=question_data.get("article", ""),
+        adjective=question_data.get("adjective", ""),
+        preposition=question_data.get("preposition", ""),
+        explanation_english=question_data.get("explanation_english", ""),
+        explanation_french=question_data.get("explanation_french", ""),
+        indication_english=question_data.get("indication_english", ""),
+        indication_french=question_data.get("indication_french", ""),
+        root_german=root_german,
+        root_german_wiktionary=format_wiktionary_link(root_german, language),
+        root_english=question_data.get("root_english", ""),
+        root_french=question_data.get("root_french", ""),
+    )
+
+    formatted_hint = formatted_hint.replace("→ ", "→&nbsp;")
+    formatted_hint = formatted_hint.replace("= ", "=&nbsp;")
+    formatted_hint = formatted_hint.replace("+ ", "+&nbsp;")
+    formatted_hint = formatted_hint.replace("\u25CF ", "\u25CF&nbsp;")
+
+    return formatted_hint
+
+
 def format_correction(unit, exercise, language, result, incorrect_answer, question_text):
     if result != "incorrect":
         return ""
 
-    if unit == konnektoren:
+    if unit == Unit.konnektoren:
         data = load_data_unit(unit)
         match_question = data.loc[data['konnektor'] == incorrect_answer, f"explanation_{language}"]
 
@@ -364,7 +427,7 @@ def format_correction(unit, exercise, language, result, incorrect_answer, questi
         else:
             return ""
 
-    if unit == fragen:
+    if unit == Unit.fragen:
         data = load_data_unit(unit)
         match_question = data.loc[data['fragen'] == incorrect_answer, f"explanation_{language}"]
 
@@ -373,8 +436,8 @@ def format_correction(unit, exercise, language, result, incorrect_answer, questi
         else:
             return ""
 
-    if unit in [adverbien, verben, adjektive,
-                  adjektive_nomen_wortstaemme, adjektive_verben_wortstaemme, nomen_verben_wortstaemme]:
+    if unit in [Unit.adverbien, Unit.verben, Unit.adjektive,
+                  Unit.adjektive_nomen_wortstaemme, Unit.adjektive_verben_wortstaemme, Unit.nomen_verben_wortstaemme]:
 
         data = load_data_unit(unit)
         match_question = data.loc[data['answer'] == incorrect_answer, language]
@@ -386,7 +449,7 @@ def format_correction(unit, exercise, language, result, incorrect_answer, questi
         else:
             return ""
 
-    if unit == trennbare_verben:
+    if unit == Unit.trennbare_verben:
 
         data = load_data_unit(unit)
         match_question = data.loc[data['answer'] == incorrect_answer, language]

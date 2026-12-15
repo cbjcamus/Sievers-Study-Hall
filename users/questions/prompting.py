@@ -1,14 +1,11 @@
-import os
 import json
+import os
 
 from flask import current_app
-
 from huggingface_hub import InferenceClient
-from huggingface_hub.errors import HfHubHTTPError
-from huggingface_hub.errors import BadRequestError
+from huggingface_hub.errors import BadRequestError, HfHubHTTPError
 
 from data.data_processing.exercises import get_level_from_exercise
-from users.session_management.logging import log_prompt_usage
 
 response_format = {
     "type": "json_schema",
@@ -58,7 +55,7 @@ model = {
 }
 
 
-def get_response_from_prompt(unit, exercise, prompt):
+def get_response_from_prompt(unit, exercise, prompt, on_usage=None):
     client = InferenceClient(
         api_key=os.environ["HF_TOKEN"],
         base_url="https://router.huggingface.co/v1",
@@ -87,7 +84,8 @@ def get_response_from_prompt(unit, exercise, prompt):
         output_tokens = response.usage.completion_tokens
         usage= response.usage
 
-        log_prompt_usage(unit, exercise, input_tokens, output_tokens, usage)
+        if on_usage is not None:
+            on_usage(unit, exercise, input_tokens, output_tokens, usage)
 
         return json.loads(response.choices[0].message.content)
 

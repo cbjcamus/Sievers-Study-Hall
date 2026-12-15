@@ -3,13 +3,15 @@ import random
 from flask_login import current_user
 from sqlalchemy.dialects.sqlite import insert
 
-from data.data_processing.exercises import get_exercises_by_level, df_exercises
-from data.data_processing.total_questions import total_question_exercises, highest_exercise_per_unit
-
-from users.users.models import db, UserExerciseState, UserUnitHomeProgress
-from users.progress.is_exercise_finished import is_exercise_finished
+from data.data_processing.exercises import df_exercises, get_exercises_by_level
+from data.data_processing.total_questions import (
+    highest_exercise_per_unit,
+    total_question_exercises,
+)
 from users.progress.exercise_state_cache import get_user_exercise_states
-from users.session_management.verification_session import is_key_in_exercise
+from users.progress.is_exercise_finished import is_exercise_finished
+from users.session.session_init import is_key_in_exercise
+from users.users.models import UserUnitHomeProgress, db
 
 
 def compute_completed_exercises(session, unit, highest_exercise):
@@ -184,9 +186,7 @@ def compute_answered_questions_exercise(session, unit, exercise):
 
     # DB-first path for authenticated users
     if current_user.is_authenticated:
-        row = UserExerciseState.query.filter_by(
-            user_id=current_user.id, unit=unit, exercise=ex_int
-        ).first()
+        row = get_user_exercise_states(current_user.id).get((unit, ex_int))
         if not row or not row.state:
             return 0
 

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="{{ lang_code or 'en' }}">
+<head>
+    <title>{{ t("resources.page_title") }}</title>
+    <meta name="description" content="{{ t('resources.meta') }}">
+    {% from "macros/header.html" import header %}
+    {{ header() }}
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/menu.css', v='2026-12-15-1') }}">
+</head>
+<body class="{{ 'day-mode' if is_day_mode else '' }}">
+
+{% from "macros/render_title.html" import render_title with context %}
+{% from "macros/button.html" import display_homepage_button %}
+
+    {{ render_title(t("resources.title")) }}
+
+    {#
+    <div class="section no-border">
+        <h2>{{ t("resources.anki_heading") }}</h2>
+
+        <p>{{ t("resources.anki_desc") }}</p>
+
+        <table class="resources-table">
+            {% for deck in decks %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('routes.download_anki_deck', lang_code=deck.lang_code, level=deck.level) }}"
+                       class="button">
+                        {{ t("resources.anki_download", level=deck.level) }}
+                    </a>
+                </td>
+                <td class="resources-meta">
+                    <strong>{{ t("resources.anki_cards_count", count=deck.total_cards) }}</strong>
+                    ({% for mod in deck.modules %}{{ mod.label }}: {{ mod.count }}{% if not loop.last %}, {% endif %}{% endfor %})
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    #}
+
+    <div class="section no-border">
+        <h2>{{ t("resources.learning_material_heading") }}</h2>
+
+        <p>
+            <a href="{{ t('resources.learning_material_prepositions_url') }}" target="_blank" rel="noopener noreferrer">
+                {{ t("resources.learning_material_prepositions_label") }}
+            </a>
+        </p>
+
+        <p>
+            <a href="{{ t('resources.learning_material_genders_url') }}" target="_blank" rel="noopener noreferrer">
+                {{ t("resources.learning_material_genders_label") }}
+            </a>
+        </p>
+    </div>
+
+    <div class="section no-border">
+        <h2>{{ t("resources.external_heading") }}</h2>
+
+        <p>
+            <a href="{{ t('resources.external_wiktionary_url') }}" target="_blank" rel="noopener noreferrer">Wiktionary</a>
+            – {{ t("resources.external_wiktionary_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_selected") }})</span>
+        </p>
+
+        <p>
+            <a href="https://www.linguee.de/" target="_blank" rel="noopener noreferrer">Linguee</a>
+            – {{ t("resources.external_linguee_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_selected") }})</span>
+        </p>
+
+        <p>
+            <a href="https://www.dwds.de/" target="_blank" rel="noopener noreferrer">DWDS</a>
+            – {{ t("resources.external_dwds_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_german_only") }})</span>
+        </p>
+
+        <p>
+            <a href="https://www.verbformen.de/" target="_blank" rel="noopener noreferrer">Verbformen</a>
+            – {{ t("resources.external_verbformen_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_selected") }})</span>
+        </p>
+
+        <p>
+            <a href="https://yourdailygerman.com/" target="_blank" rel="noopener noreferrer">YourDailyGerman</a>
+            – {{ t("resources.external_ydg_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_english_only") }})</span>
+        </p>
+
+        <p>
+            <a href="https://www.youtube.com/@deutschmitrieke" target="_blank" rel="noopener noreferrer">Deutsch mit Rieke</a>
+            – {{ t("resources.external_rieke_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_german_only") }})</span>
+        </p>
+
+        <p>
+            <a href="https://www.learngerman.io/" target="_blank" rel="noopener noreferrer">LearnGerman.io</a>
+            – {{ t("resources.external_learngerman_desc") }}
+            <span class="resources-meta">({{ t("resources.lang_english_only") }})</span>
+        </p>
+    </div>
+
+    {{ display_homepage_button() }}
+
+</body>
+</html>

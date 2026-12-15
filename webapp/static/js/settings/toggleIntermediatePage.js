@@ -1,22 +1,46 @@
-const feedbackToggle = document.getElementById("intermediate-feedback-page-toggle");
+(() => {
+    const toggle = document.getElementById("intermediate-feedback-page-toggle");
+    if (!toggle) return;
 
-if (feedbackToggle) {
-  feedbackToggle.checked = true;
-
-  fetch("/api/settings")
-    .then(r => r.json())
-    .then(s => {
-      feedbackToggle.checked = !!s.feedback_enabled;
-    })
-    .catch(() => {
-      feedbackToggle.checked = true;
+    const settingsApi = (window.__sieversSettings ||= {
+        load() {
+            if (!this._promise) {
+                this._promise = fetch("/api/settings").then((response) => {
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return response.json();
+                });
+            }
+            return this._promise;
+        },
+        async save(payload) {
+            const response = await fetch("/api/settings", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        }
     });
 
-  feedbackToggle.addEventListener("change", () => {
-    fetch("/api/settings", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ feedback_enabled: feedbackToggle.checked })
+    toggle.checked = true;
+
+    settingsApi.load()
+        .then((settings) => {
+            toggle.checked = Boolean(settings.feedback_enabled);
+        })
+        .catch(() => {
+            toggle.checked = true;
+        });
+
+    toggle.addEventListener("change", async () => {
+        const value = toggle.checked;
+
+        try {
+            await settingsApi.save({ feedback_enabled: value });
+        } catch (err) {
+            console.error("Failed to save feedback_enabled setting:", err);
+            toggle.checked = !value;
+        }
     });
-  });
-}
+})();

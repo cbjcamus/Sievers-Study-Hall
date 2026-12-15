@@ -1,7 +1,10 @@
-from flask import Blueprint, request, session, redirect, url_for
-routes_bp = Blueprint("routes", __name__)
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
-from webapp.i18n import get_lang_code, dict_key_for  # noqa: E402
+from flask import Blueprint, redirect, request, session, url_for
+
+from webapp.i18n import LANG_CODES, dict_key_for, get_lang_code  # noqa: E402
+
+routes_bp = Blueprint("routes", __name__)
 
 
 @routes_bp.app_context_processor
@@ -13,11 +16,9 @@ def inject_language():
     }
 
 
-from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
-
 @routes_bp.route("/lang/<code>")
 def set_lang(code):
-    if code not in ("en", "fr"):
+    if code not in LANG_CODES:
         return redirect(url_for("routes.home"))
 
     # Keep the user's language preference in the session
@@ -37,6 +38,15 @@ def set_lang(code):
 
 
 # Import submodules so their route decorators run
-from . import authorization, exercises, menu, background  # noqa: E402,F401
+from . import (  # noqa: E402,F401
+    authorization,
+    background,
+    bookmarks,
+    exercise_actions,
+    exercises,
+    menu,
+    seo,
+    settings_api,
+)
 
 __all__ = ["routes_bp"]

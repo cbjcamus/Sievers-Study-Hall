@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang_code or 'en' }}">
 <head>
-    <title>Bookmarks – Practice German Grammar for Free</title>
-    <meta name="description" content="Practice German with interactive exercises. Perfect your grammar and boost your language skills online for free.">
+    <title>{{ t("bookmark.page_title") }}</title>
+    <meta name="description" content="{{ t('bookmark.meta') }}">
     {% from "macros/header.html" import header %}
-    {{ header() }}
+    {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/exercise.css', v='2026-04-25-1') }}">
+          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-15-1') }}">
 </head>
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -15,7 +15,7 @@
 {% from "macros/render_feedback.html" import render_feedback %}
 {% from "macros/button.html" import display_homepage_button %}
 
-    {{ render_title("Bookmarks") }}
+    {{ render_title(t("bookmark.title")) }}
 
 {% block content %}
 
@@ -27,7 +27,7 @@
         <li class="bookmark-item">
           <div class="bookmark-meta">
               {{ bm.created_at.strftime("%Y-%m-%d %H:%M") }},
-              {{ unit_name[bm.unit] }}, Exercise {{ bm.exercise }}
+              {{ unit_name[bm.unit] }}, {{ t("exercise.title_with_number", exercise=bm.exercise) }}
           </div>
 
             {{ render_feedback(
@@ -36,7 +36,6 @@
                 is_feedback_box=is_feedback_box,
                 result=bm.result,
                 feedback_message=bm.feedback_message,
-                your_answer=your_answer,
                 user_answer=bm.user_answer,
                 correction=format_correction(bm.unit, bm.exercise, language, bm.result, bm.user_answer, bm.question_text),
                 current_user=current_user,
@@ -45,22 +44,23 @@
                 icon_empty=icon_empty,
                 icon_flag=icon_flag,
                 bookmark_id=bm.id,
+                question_id=bm.question_id,
             ) }}
 
         </li>
       {% endfor %}
     </ul>
   {% else %}
-    <p>No bookmarks yet. You can bookmark feedbacks by click on the
-        <img class="bookmark-icon" src="{{ url_for('static', filename=icon_empty) }}">
-        icon in the top left corner of the feedback containers.</p>
+    <p>{{ t("bookmark.empty_prefix") }}
+        <img class="bookmark-icon" src="{{ url_for('static', filename=icon_empty) }}" alt="">
+        {{ t("bookmark.empty_suffix") }}</p>
   {% endif %}
 
 {% endblock %}
 
     <script src="{{ url_for('static', filename='js/exercise/flags.js') }}" defer></script>
 
-    {{ display_homepage_button(homepage) }}
+    {{ display_homepage_button() }}
 
 </body>
 </html>

@@ -1,25 +1,15 @@
-from data.data_processing.exercises import isolation, context, synonym, antonym, prompt
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, konnektoren, fragen, adverbien, adjektive, komparativ_superlativ, adjektivdeklinationen, verben,
-    trennbare_verben, nomen_verben_verbindungen,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    praepositionen_artikel, verben_artikel, wortstellung, genus_regeln, genus, plural,
-    adjektive_konjunktionen, praesens, partizip_II, praeteritum, perfekt, imperativ, konjunktiv_II,
-    konjunktiv_I, partizip_I,
-    zahlen, alpha,
-)
-
-from webapp.style.icons import ICON_CHECK, ICON_CROSS, ICON_WARN
+from data.content.application.icons import ICON_BULB, ICON_CHECK, ICON_CROSS, ICON_WARN
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 GUIDANCE_UNIT_FR = {
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         "Pour chaque question, une phrase allemande incomplète, sa traduction en français, "
         "une préposition et un article ou un pronom seront présentés."
 
         "<br><br>Complétez la phrase allemande avec la préposition et l’article ou le pronom appropriés."
 
-        f"<br><br>➡️ Si vous avez besoin d'aide pour déterminer le genre du nom, cliquez sur le bouton m/f/n/pl."
+        f"<br><br>➡️ Si vous avez besoin d'aide pour déterminer le genre du nom, cliquez sur le bouton {ICON_BULB}."
 
         "<h2>Exemple</h2>"
         "Ein Zettel klebt _____ Schrank. \u25CF an \u25CF der/die/das"
@@ -30,13 +20,13 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} an"
     ,
 
-    verben_artikel:
+    Unit.verben_artikel:
         "Pour chaque question, une phrase allemande incomplète, sa traduction en français et un article "
         "ou un pronom seront présentés."
 
         "<br><br>Complétez la phrase allemande avec l’article ou le pronom approprié."
 
-        f"<br><br>➡️ Si vous avez besoin d'aide pour déterminer le genre du nom, cliquez sur le bouton m/f/n/pl."
+        f"<br><br>➡️ Si vous avez besoin d'aide pour déterminer le genre du nom, cliquez sur le bouton {ICON_BULB}."
 
         "<h2>Exemples</h2>"
         "Ich danke _____ für deine Hilfe. \u25CF du"
@@ -53,7 +43,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} den"
     ,
 
-    wortstellung:
+    Unit.wortstellung:
         "Pour chaque question, une phrase en français et une série de mots en allemand seront présentées."
         "<br><br>Construisez une phrase allemande grammaticalement correcte qui traduit la phrase française"
         " et respecte les éventuelles indications."
@@ -83,7 +73,7 @@ GUIDANCE_UNIT_FR = {
         f" (à défaut d'indication contraire, le premier mot doit être le sujet)"
     ,
 
-    genus_regeln:
+    Unit.genus_regeln:
         "Pour chaque question, un nom allemand et sa traduction en français seront présentés."
         "<br><br>Donnez l’article défini (Der, Die ou Das) correspondant au nom."
 
@@ -99,7 +89,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CHECK} der"
     ,
 
-    genus:
+    Unit.genus:
         "Pour chaque question, un nom allemand et sa traduction en français seront présentés."
         "<br><br>Donnez l’article défini (Der, Die ou Das) correspondant au nom."
 
@@ -115,7 +105,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CHECK} der"
     ,
 
-    plural:
+    Unit.plural:
         "Pour chaque question, un nom commun allemand et sa traduction en français seront présentés."
         "<br><br>Trouvez la forme plurielle de ce nom."
 
@@ -129,7 +119,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} Stunde"
     ,
 
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         "Pour chaque question, une phrase allemande et sa traduction française seront présentées."
 
         "<br><br>Il manque un mot dans la phrase allemande. Trouvez celui qui convient."
@@ -140,7 +130,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CHECK} als"
     ,
 
-    partizip_II:
+    Unit.partizip_II:
         "Pour chaque question, un verbe allemand sera présenté."
         "<br>Indiquez le Partizip II (participe passé) du verbe donné."
 
@@ -159,7 +149,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} hat sich gefreut"
     ,
 
-    perfekt:
+    Unit.perfekt:
         "Pour chaque question, un verbe allemand et sa traduction française seront présentés."
         "<br><br>Écrivez une phrase en allemand utilisant ce verbe au passé composé (<i>Perfekt</i>)."
 
@@ -185,7 +175,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} Ich habe die Musik nicht gesehen. (Phrase incohérente)"
     ,
 
-    imperativ:
+    Unit.imperativ:
         "Pour chaque question, un verbe allemand et un pronom personnel seront présentés."
         "<br>Conjuguez le verbe à l’impératif pour ce pronom."
 
@@ -211,7 +201,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} freuen sich"
     ,
 
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         "Pour chaque question, un verbe allemand et un pronom personnel seront présentés."
         "<br>Conjuguez le verbe au Konjunktiv I pour ce pronom."
 
@@ -223,7 +213,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} Du seiest"
     ,
 
-    partizip_I:
+    Unit.partizip_I:
         "Pour chaque question, un verbe allemand sera présenté."
         "<br>Indiquez le Partizip I (participe présent) du verbe donné."
 
@@ -235,7 +225,7 @@ GUIDANCE_UNIT_FR = {
         f"<br><br> &nbsp; {ICON_CROSS} freuend"
     ,
 
-    alpha:
+    Unit.alpha:
         "Pour chaque question, une conjonction allemande, sa traduction en français et sa catégorie grammaticale "
         " (conjonction de coordination, conjonction de subordination, adverbe, conjonction corrélative) seront présentés."
         "<br><br>Écrivez une phrase en allemand en utilisant cette conjonction."
@@ -522,7 +512,7 @@ guidance_artikel_sentences = (
     "Pour chaque question, une phrase en allemand et sa traduction française seront présentées."
     "<br><br>Il manque un article dans la phrase allemande. Trouvez celui qui convient, en tenant compte du cas et du genre."
 
-    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton m/f/n/pl."
+    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton {ICON_BULB}."
 
     "<h2>Exemple</h2>"
     "_____ Woche hat sieben Tage."
@@ -810,7 +800,7 @@ guidance_fragen_sentences = (
     f"<br><br> {ICON_WARN} Des synonymes sont disponibles pour cet exercice. Il peut y avoir plusieurs réponses possibles."
     f"<br><br> {ICON_WARN} N'écrivez pas plus d'une réponse, sinon votre réponse sera signalée comme fausse."
     
-    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton m/f/n/pl."
+    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton {ICON_BULB}."
 
     "<h2>Exemple</h2>"
     "_____ lernst du Deutsch?"
@@ -1010,7 +1000,7 @@ guidance_nomen_verben_verbindungen_nomen_isolation = (
     f"<br><br> {ICON_WARN} N'écrivez pas plus d'une réponse, sinon votre réponse sera signalée comme fausse."
     f"<br><br> {ICON_WARN} La réponse peut nécessiter un article et/ou une préposition."
 
-    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton m/f/n/pl."
+    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton {ICON_BULB}."
 
     "<h2>Exemples</h2>"
     "_____ haben"
@@ -1294,7 +1284,7 @@ guidance_nomen_verben_wortstaemme_nomen = (
     f"<br><br> {ICON_WARN} Il peut y avoir plusieurs réponses possibles."
     f"<br><br> {ICON_WARN} N'écrivez pas plus d'une réponse, sinon votre réponse sera signalée comme fausse."
 
-    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton m/f/n/pl."
+    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton {ICON_BULB}."
     
     "<h2>Exemple</h2>"
     "travailler → arbeiten"
@@ -1351,7 +1341,7 @@ guidance_adjektive_nomen_wortstaemme_nomen = (
     f"<br><br> {ICON_WARN} Il peut y avoir plusieurs réponses possibles."
     f"<br><br> {ICON_WARN} N'écrivez pas plus d'une réponse, sinon votre réponse sera signalée comme fausse."
 
-    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton m/f/n/pl."
+    f"<br><br>➡️ Si vous avez besoin d'aide pour le genre du nom commun, cliquez sur le bouton {ICON_BULB}."
 
     "<h2>Exemple</h2>"
     "correct, juste → richtig"
@@ -1704,87 +1694,87 @@ guidance_zahlen_genitive_sentence = (
 )
 
 GUIDANCE_SUBCATEGORY_FR = {
-    praepositionen: {
-        isolation: guidance_praepositionen_isolation,
-        context: guidance_praepositionen_sentences,
-        synonym: guidance_praepositionen_synonyms,
-        antonym: guidance_praepositionen_antonym,
-        prompt: guidance_praepositionen_prompt,
+    Unit.praepositionen: {
+        Subcategory.isolation: guidance_praepositionen_isolation,
+        Subcategory.context: guidance_praepositionen_sentences,
+        Subcategory.synonym: guidance_praepositionen_synonyms,
+        Subcategory.antonym: guidance_praepositionen_antonym,
+        Subcategory.short_writing: guidance_praepositionen_prompt,
     },
 
-    praepositionen_verben: {
-        isolation: guidance_praepositionen_verben_isolation,
-        context: guidance_praepositionen_verben_sentences,
-        prompt: guidance_praepositionen_verben_prompt,
+    Unit.praepositionen_verben: {
+        Subcategory.isolation: guidance_praepositionen_verben_isolation,
+        Subcategory.context: guidance_praepositionen_verben_sentences,
+        Subcategory.short_writing: guidance_praepositionen_verben_prompt,
     },
 
-    praepositionen_adjektive: {
-        isolation: guidance_praepositionen_adjektive_isolation,
-        context: guidance_praepositionen_adjektive_sentences,
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation: guidance_praepositionen_adjektive_isolation,
+        Subcategory.context: guidance_praepositionen_adjektive_sentences,
     },
 
-    praepositionen_nomen: {
-        isolation: guidance_praepositionen_nomen_isolation,
-        context: guidance_praepositionen_nomen_sentences,
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation: guidance_praepositionen_nomen_isolation,
+        Subcategory.context: guidance_praepositionen_nomen_sentences,
     },
 
-    artikel: {
-        isolation: guidance_artikel_isolation,
-        context: guidance_artikel_sentences,
-        prompt: guidance_artikel_prompt,
+    Unit.artikel: {
+        Subcategory.isolation: guidance_artikel_isolation,
+        Subcategory.context: guidance_artikel_sentences,
+        Subcategory.short_writing: guidance_artikel_prompt,
     },
 
-    pronomen: {
-        isolation: guidance_pronomen_isolation,
-        context: guidance_pronomen_sentences,
-        prompt: guidance_pronomen_prompt,
+    Unit.pronomen: {
+        Subcategory.isolation: guidance_pronomen_isolation,
+        Subcategory.context: guidance_pronomen_sentences,
+        Subcategory.short_writing: guidance_pronomen_prompt,
     },
 
-    konnektoren: {
-        isolation: guidance_konnektoren_isolation,
-        context: guidance_konnektoren_sentences,
-        synonym: guidance_konnektoren_synonyms,
-        prompt: guidance_konnektoren_prompt,
+    Unit.konnektoren: {
+        Subcategory.isolation: guidance_konnektoren_isolation,
+        Subcategory.context: guidance_konnektoren_sentences,
+        Subcategory.synonym: guidance_konnektoren_synonyms,
+        Subcategory.short_writing: guidance_konnektoren_prompt,
     },
 
-    fragen: {
-        isolation: guidance_fragen_isolation,
-        context: guidance_fragen_sentences,
-        prompt: guidance_fragen_prompt,
+    Unit.fragen: {
+        Subcategory.isolation: guidance_fragen_isolation,
+        Subcategory.context: guidance_fragen_sentences,
+        Subcategory.short_writing: guidance_fragen_prompt,
     },
 
-    adverbien: {
-        isolation: guidance_adverbien_isolation,
-        context: guidance_adverbien_sentences,
-        synonym: guidance_adverbien_synonyms,
-        antonym: guidance_adverbien_antonym,
-        prompt: guidance_adverbien_prompt,
+    Unit.adverbien: {
+        Subcategory.isolation: guidance_adverbien_isolation,
+        Subcategory.context: guidance_adverbien_sentences,
+        Subcategory.synonym: guidance_adverbien_synonyms,
+        Subcategory.antonym: guidance_adverbien_antonym,
+        Subcategory.short_writing: guidance_adverbien_prompt,
     },
 
-    verben: {
-        isolation: guidance_verben_translation,
-        prompt: guidance_verben_prompt,
+    Unit.verben: {
+        Subcategory.isolation: guidance_verben_translation,
+        Subcategory.short_writing: guidance_verben_prompt,
     },
 
-    adjektive: {
-        isolation: guidance_adjektive_isolation,
-        synonym: guidance_adjektive_synonym,
-        prompt: guidance_adjektive_prompt,
+    Unit.adjektive: {
+        Subcategory.isolation: guidance_adjektive_isolation,
+        Subcategory.synonym: guidance_adjektive_synonym,
+        Subcategory.short_writing: guidance_adjektive_prompt,
     },
 
-    adjektivdeklinationen: {
-        isolation: guidance_adjektivdeklinationen_isolation,
-        context: guidance_adjektivdeklinationen_sentences,
+    Unit.adjektivdeklinationen: {
+        Subcategory.isolation: guidance_adjektivdeklinationen_isolation,
+        Subcategory.context: guidance_adjektivdeklinationen_sentences,
     },
 
-    praesens: {
-        isolation: guidance_praesens_isolation,
-        prompt: guidance_praesens_prompt,
+    Unit.praesens: {
+        Subcategory.isolation: guidance_praesens_isolation,
+        Subcategory.short_writing: guidance_praesens_prompt,
     },
 
-    praeteritum: {
-        isolation: guidance_praeteritum_isolation,
-        prompt: guidance_praeteritum_prompt,
+    Unit.praeteritum: {
+        Subcategory.isolation: guidance_praeteritum_isolation,
+        Subcategory.short_writing: guidance_praeteritum_prompt,
     },
 }
 
@@ -1793,7 +1783,7 @@ GUIDANCE_CATEGORY_FR = {
 }
 
 GUIDANCE_EXERCISE_FR = {
-    pronominaladverbien: {
+    Unit.pronominaladverbien: {
         1: guidance_pronominaladverbien_dawort_context,
         2: guidance_pronominaladverbien_dawort_context,
 
@@ -1807,17 +1797,17 @@ GUIDANCE_EXERCISE_FR = {
         9: guidance_pronominaladverbien_wowort_context,
     },
 
-    konnektoren: {
+    Unit.konnektoren: {
         8: guidance_konnektoren_construction_prompt,
         32: guidance_konnektoren_construction_prompt,
         60: guidance_konnektoren_construction_prompt,
     },
 
-    artikel: {
+    Unit.artikel: {
         38: guidance_artikel_translation,
     },
 
-    pronomen: {
+    Unit.pronomen: {
         16: guidance_prompt_translation,
         19: guidance_pronomen_relative_isolation,
         20: guidance_pronomen_relative_sentences,
@@ -1844,7 +1834,7 @@ GUIDANCE_EXERCISE_FR = {
         45: guidance_prompt_translation,
     },
 
-    komparativ_superlativ: {
+    Unit.komparativ_superlativ: {
         1: guidance_adjektive_comparative,
         2: guidance_adjektive_comparative,
         3: guidance_adjektive_comparative,
@@ -1860,14 +1850,14 @@ GUIDANCE_EXERCISE_FR = {
         12: guidance_adjektive_superlative,
     },
 
-    adjektivdeklinationen: {
+    Unit.adjektivdeklinationen: {
         19: guidance_adjektivdeklinationen_comparative_isolation,
         20: guidance_adjektivdeklinationen_comparative_sentences,
         21: guidance_adjektivdeklinationen_superlative_isolation,
         22: guidance_adjektivdeklinationen_superlative_sentences,
     },
 
-    adjektive_verben_wortstaemme: {
+    Unit.adjektive_verben_wortstaemme: {
         1: guidance_adjektive_verben_wortstaemme_adjektive,
         2: guidance_adjektive_verben_wortstaemme_verben,
         3: guidance_adjektive_verben_wortstaemme_adjektive,
@@ -1892,7 +1882,7 @@ GUIDANCE_EXERCISE_FR = {
         20: guidance_adjektive_verben_wortstaemme_verben,
     },
 
-    adjektive_nomen_wortstaemme: {
+    Unit.adjektive_nomen_wortstaemme: {
         1: guidance_adjektive_nomen_wortstaemme_adjektive,
         2: guidance_adjektive_nomen_wortstaemme_nomen,
         3: guidance_adjektive_nomen_wortstaemme_adjektive,
@@ -1915,7 +1905,7 @@ GUIDANCE_EXERCISE_FR = {
         18: guidance_adjektive_nomen_wortstaemme_nomen,
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: guidance_trennbare_verben_root,
         2: guidance_trennbare_verben_prefix,
         3: guidance_trennbare_verben_no_help,
@@ -2025,7 +2015,7 @@ GUIDANCE_EXERCISE_FR = {
         103: guidance_trennbare_verben_no_help,
     },
 
-    nomen_verben_verbindungen: {
+    Unit.nomen_verben_verbindungen: {
         1: guidance_nomen_verben_verbindungen_nomen_isolation,
         2: guidance_nomen_verben_verbindungen_verben_isolation,
         3: guidance_nomen_verben_verbindungen_nomen_sentences,
@@ -2070,7 +2060,7 @@ GUIDANCE_EXERCISE_FR = {
         40: guidance_nomen_verben_verbindungen_prompt,
     },
 
-    konjunktiv_II: {
+    Unit.konjunktiv_II: {
         1: guidance_konjunktiv_II_isolation,
         2: guidance_konjunktiv_II_prompt,
 
@@ -2088,7 +2078,7 @@ GUIDANCE_EXERCISE_FR = {
         13: guidance_konjunktiv_II_prompt_without_werden,
     },
 
-    nomen_verben_wortstaemme: {
+    Unit.nomen_verben_wortstaemme: {
         1: guidance_nomen_verben_wortstaemme_verben,
         2: guidance_nomen_verben_wortstaemme_nomen,
 
@@ -2187,7 +2177,7 @@ GUIDANCE_EXERCISE_FR = {
         92: guidance_nomen_verben_wortstaemme_nomen,
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: guidance_zahlen_number,
         2: guidance_zahlen_number,
         3: guidance_zahlen_number,

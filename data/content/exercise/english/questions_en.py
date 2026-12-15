@@ -1,265 +1,255 @@
-from data.data_processing.exercises import isolation, context, synonym, antonym, prompt
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 QUESTION_UNIT_EN = {
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         "{question} \u25CF {preposition} \u25CF {person}"
         "<br><br><i>{english}</i>",
 
-    verben_artikel:
+    Unit.verben_artikel:
         "{question} \u25CF {person}"
         "<br><br><i>{english}</i>",
 
-    wortstellung:
+    Unit.wortstellung:
         "<i>{english}</i>"
         "{indication_english}",
 
-    komparativ_superlativ:
+    Unit.komparativ_superlativ:
         "{german}"
         "<br><br><i>{english}</i>",
 
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         "{question}"
         "<br><br><i>{english}</i>",
 
-    nomen_verben_verbindungen:
+    Unit.nomen_verben_verbindungen:
         "{question}"
         "<br><br><i>{english}</i>",
 
-    partizip_II:
+    Unit.partizip_II:
         "{german_wiktionary}"
         "<br><br><i>{english}</i>",
 
-    perfekt:
+    Unit.perfekt:
         "{german_wiktionary}"
         "<br><br><i>{english}</i>",
 
-    imperativ:
+    Unit.imperativ:
         "{german_wiktionary} \u25CF {person} \u25CF _____"
         "<br><br><i>{english}</i>",
 
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         "{german_wiktionary} \u25CF {person} _____"
         "<br><br><i>{english}</i>",
 
-    partizip_I:
+    Unit.partizip_I:
         "{german}"
         "<br><br><i>{english}</i>",
 
-    adjektive_verben_wortstaemme:
+    Unit.adjektive_verben_wortstaemme:
         "{root_english} → {question}"
         "<br><br>{english} → _____",
 
-    adjektive_nomen_wortstaemme:
+    Unit.adjektive_nomen_wortstaemme:
         "{root_english} → {question}"
         "<br><br>{english} → _____",
 
-    nomen_verben_wortstaemme:
+    Unit.nomen_verben_wortstaemme:
         "{root_english} → {question}"
         "<br><br>{english} → _____",
 
-    genus_regeln:
+    Unit.genus_regeln:
         "{question}"
         "<br><br><i>{english}</i>",
 
-    genus:
+    Unit.genus:
         "{question}"
         "<br><br><i>{english}</i>",
 
-    plural:
+    Unit.plural:
         "Singular: {question}"
         "<br><br>Plural: die _____"
         "<br><br><i>{english}</i>",
 
-    alpha:
+    Unit.alpha:
         "{german}"
         "<br><br><i>{english} \u25CF {case_english}</i>",
 }
 
 QUESTION_SUBCATEGORY_EN = {
-    praepositionen: {
-        context:
+    Unit.praepositionen: {
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        isolation:
+        Subcategory.isolation:
             "{english}",
-        synonym:
+        Subcategory.synonym:
             "{question}"
             "<br><br><i>\"{german}\"</i>",
-        antonym:
+        Subcategory.antonym:
             "{german}",
-        prompt:
+        Subcategory.short_writing:
             "{english}",
     },
 
-    praepositionen_verben: {
-        isolation:
+    Unit.praepositionen_verben: {
+        Subcategory.isolation:
             "{english} = {question}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}{case_english}"
             "<br><br><i>{english}</i>",
     },
 
-    praepositionen_adjektive: {
-        isolation:
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation:
             "{english} = {question}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
     },
 
-    praepositionen_nomen: {
-        isolation:
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation:
             "{english} = {question}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
     },
 
-    pronominaladverbien: {
-        context:
+    Unit.pronominaladverbien: {
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}",
     },
 
-    artikel: {
-        isolation:
+    Unit.artikel: {
+        Subcategory.isolation:
             "{german} \u25CF {gender_english}, {case_english}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{article} \u25CF {gender_english}, {case_english}",
     },
 
-    pronomen: {
-        isolation:
+    Unit.pronomen: {
+        Subcategory.isolation:
             "{english}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}"
             "<br><br><i>{english}</i>",
     },
 
-    konnektoren: {
-        isolation:
+    Unit.konnektoren: {
+        Subcategory.isolation:
             "{english} \u25CF {case_english}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        synonym:
+        Subcategory.synonym:
             "{question}"
             "<br><br><i>\"{german}\"</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english} \u25CF {case_english}</i>",
     },
 
-    fragen: {
-        isolation:
+    Unit.fragen: {
+        Subcategory.isolation:
             "{english}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
 
-    adverbien: {
-        isolation:
+    Unit.adverbien: {
+        Subcategory.isolation:
             "{english}",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        synonym:
+        Subcategory.synonym:
             "{question}"
             "<br><br><i>\"{german}\"</i>",
-        antonym:
+        Subcategory.antonym:
             "{german}",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
 
-    verben: {
-        isolation:
+    Unit.verben: {
+        Subcategory.isolation:
             "{english}",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
 
-    nomen_verben_verbindungen: {
-        isolation:
+    Unit.nomen_verben_verbindungen: {
+        Subcategory.isolation:
             "{question}"
             "<br><br><i>{english}</i>",
-        context:
+        Subcategory.context:
             "{question}"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german}"
             "<br><br><i>{english}</i>",
     },
 
-    adjektive: {
-        isolation:
+    Unit.adjektive: {
+        Subcategory.isolation:
             "{english}",
-        synonym:
+        Subcategory.synonym:
             "{german}",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
 
-    adjektivdeklinationen: {
-        isolation:
+    Unit.adjektivdeklinationen: {
+        Subcategory.isolation:
             "{question} \u25CF {case_english} \u25CF {adjective}",
-        context:
+        Subcategory.context:
             "{question} \u25CF {adjective}"
             "<br><br><i>{english}</i>",
     },
 
-    praesens: {
-        isolation:
+    Unit.praesens: {
+        Subcategory.isolation:
             "{german_wiktionary} \u25CF {person} _____"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
 
-    praeteritum: {
-        isolation:
+    Unit.praeteritum: {
+        Subcategory.isolation:
             "{german_wiktionary} \u25CF {person} _____"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
 
-    konjunktiv_II: {
-        isolation:
+    Unit.konjunktiv_II: {
+        Subcategory.isolation:
             "{german_wiktionary} \u25CF {person} _____"
             "<br><br><i>{english}</i>",
-        prompt:
+        Subcategory.short_writing:
             "{german_wiktionary}"
             "<br><br><i>{english}</i>",
     },
@@ -270,13 +260,13 @@ QUESTION_CATEGORY_EN = {
 }
 
 QUESTION_EXERCISE_EN = {
-    konnektoren: {
+    Unit.konnektoren: {
         8: "{english}",
         32: "{english}",
         60: "{english}",
     },
 
-    artikel: {
+    Unit.artikel: {
         1: "{german} \u25CF {gender_english} \u25CF {case_english}",
         2: "{question} \u25CF {gender_english} \u25CF {case_english}"
            "<br><br><i>{english}</i>",
@@ -340,7 +330,7 @@ QUESTION_EXERCISE_EN = {
             "<br><br>Article: {article}",
     },
 
-    pronomen: {
+    Unit.pronomen: {
         12: "{english} \u25CF {case_english}",
 
         19: "{gender_english} \u25CF {case_english}",
@@ -350,7 +340,7 @@ QUESTION_EXERCISE_EN = {
         39: "{english} \u25CF {case_english}, {gender_english}",
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: "{root_english} → {root_german}"
            "<br><br>{english} → _____",
         2: "{english} \u25CF {prefix}",
@@ -505,7 +495,7 @@ QUESTION_EXERCISE_EN = {
         103: "{english}",
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: "{question}",
         2: "{question}",
         3: "{question}",
@@ -541,7 +531,7 @@ QUESTION_EXERCISE_EN = {
             "<br><br><i>{english}</i>",
     },
 
-    alpha: {
+    Unit.alpha: {
         1: "{german}"
            "<br><br><i>{english} \u25CF {case_english}</i>",
         2: "{german}"

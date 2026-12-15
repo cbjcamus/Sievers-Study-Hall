@@ -26,3 +26,4 @@ alembic~=1.17.2
 huggingface_hub~=1.29.0
 bs4~=0.0.2
 beautifulsoup4~=4.15.0
+genanki~=0.13.1

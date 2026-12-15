@@ -1,90 +1,80 @@
-from data.data_processing.exercises import isolation, context, synonym, prompt, antonym
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    konnektoren, fragen, adverbien, wortstellung,
-    genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen, alpha,
-)
+from data.data_processing.exercises import Subcategory
+from data.data_processing.units import Unit
 
 DESCRIPTION_UNIT_FR = {
-    verben_artikel: "Articles et pronoms à la suite de verbes, en contexte",
+    Unit.verben_artikel: "Articles et pronoms à la suite de verbes, en contexte",
 
-    adjektive_konjunktionen: "Conjonctions d'adjectifs, en contexte",
+    Unit.adjektive_konjunktionen: "Conjonctions d'adjectifs, en contexte",
 
-    perfekt: "Passé composé des verbes allemands",
+    Unit.perfekt: "Passé composé des verbes allemands",
 
-    konjunktiv_I: "Konjunktiv I de verbes de niveau A1",
+    Unit.konjunktiv_I: "Konjunktiv I de verbes de niveau A1",
 
-    partizip_I: "Participe présent (Partizip I) de verbes de niveau A1",
+    Unit.partizip_I: "Participe présent (Partizip I) de verbes de niveau A1",
 
-    genus: "Articles définis, en isolation",
+    Unit.genus: "Articles définis, en isolation",
 
-    plural: "Forme plurielle de noms communs allemands, en isolation",
+    Unit.plural: "Forme plurielle de noms communs allemands, en isolation",
 
-    alpha: "Pratiquez les conjonctions, en contexte",
+    Unit.alpha: "Pratiquez les conjonctions, en contexte",
 }
 
 DESCRIPTION_SUBCATEGORY_FR = {
-    praepositionen_verben: {
-        isolation: "Paires verbe-préposition, en isolation",
-        context: "Paires verbe-préposition, en contexte",
-        prompt: "Rédaction de phrases avec des paires verbe-préposition",
+    Unit.praepositionen_verben: {
+        Subcategory.isolation: "Paires verbe-préposition, en isolation",
+        Subcategory.context: "Paires verbe-préposition, en contexte",
+        Subcategory.short_writing: "Rédaction de phrases avec des paires verbe-préposition",
     },
 
-    praepositionen_adjektive: {
-        isolation: "Paires adjectif-préposition, en isolation",
-        context: "Paires adjectif-préposition, en contexte",
+    Unit.praepositionen_adjektive: {
+        Subcategory.isolation: "Paires adjectif-préposition, en isolation",
+        Subcategory.context: "Paires adjectif-préposition, en contexte",
     },
 
-    praepositionen_nomen: {
-        isolation: "Paires nom-préposition, en isolation",
-        context: "Paires nom-préposition, en contexte",
+    Unit.praepositionen_nomen: {
+        Subcategory.isolation: "Paires nom-préposition, en isolation",
+        Subcategory.context: "Paires nom-préposition, en contexte",
     },
 
-    konnektoren: {
-        isolation: "Connecteurs en isolation",
-        context: "Connecteurs en contexte",
-        prompt: "Rédaction de phrases avec des connecteurs",
-        synonym: "Synonymes de connecteurs, en contexte",
+    Unit.konnektoren: {
+        Subcategory.isolation: "Connecteurs en isolation",
+        Subcategory.context: "Connecteurs en contexte",
+        Subcategory.short_writing: "Rédaction de phrases avec des connecteurs",
+        Subcategory.synonym: "Synonymes de connecteurs, en contexte",
     },
 
-    fragen: {
-        isolation: 'Mots interrogatifs en isolation',
-        context: 'Mots interrogatifs en contexte',
-        prompt: "Rédaction de phrases avec des mots interrogatifs",
+    Unit.fragen: {
+        Subcategory.isolation: 'Mots interrogatifs en isolation',
+        Subcategory.context: 'Mots interrogatifs en contexte',
+        Subcategory.short_writing: "Rédaction de phrases avec des mots interrogatifs",
     },
 
-    adverbien: {
-        isolation: "Adverbes en isolation",
-        context: "Adverbes en contexte",
-        prompt: "Rédaction de phrases avec des adverbes",
-        synonym: "Synonymes d'adverbes, en contexte",
-        antonym: "Antonymes d'adverbes, en isolation",
+    Unit.adverbien: {
+        Subcategory.isolation: "Adverbes en isolation",
+        Subcategory.context: "Adverbes en contexte",
+        Subcategory.short_writing: "Rédaction de phrases avec des adverbes",
+        Subcategory.synonym: "Synonymes d'adverbes, en contexte",
+        Subcategory.antonym: "Antonymes d'adverbes, en isolation",
     },
 
-    verben: {
-        isolation: "Traductions de verbes allemands",
-        prompt: "Rédaction de phrases avec des verbes allemands",
+    Unit.verben: {
+        Subcategory.isolation: "Traductions de verbes allemands",
+        Subcategory.short_writing: "Rédaction de phrases avec des verbes allemands",
     },
 
-    adjektive: {
-        isolation: "Adjectifs, en isolation",
-        synonym: "Synonymes d'adjectifs, en isolation",
-        prompt: "Rédaction de phrases avec des adjectifs allemands",
+    Unit.adjektive: {
+        Subcategory.isolation: "Adjectifs, en isolation",
+        Subcategory.synonym: "Synonymes d'adjectifs, en isolation",
+        Subcategory.short_writing: "Rédaction de phrases avec des adjectifs allemands",
     },
 
-    praesens: {
-        isolation: "Présent de l'indicatif – formes isolées",
-        prompt: "Rédaction de phrases au présent de l'indicatif",
+    Unit.praesens: {
+        Subcategory.isolation: "Présent de l'indicatif – formes isolées",
+        Subcategory.short_writing: "Rédaction de phrases au présent de l'indicatif",
     },
 
-    imperativ: {
-        isolation: "Impératif – formes isolées",
+    Unit.imperativ: {
+        Subcategory.isolation: "Impératif – formes isolées",
     },
 }
 
@@ -93,7 +83,7 @@ DESCRIPTION_CATEGORY_FR = {
 }
 
 DESCRIPTION_EXERCISE_FR = {
-    praepositionen: {
+    Unit.praepositionen: {
         1: "Prépositions temporelles, en contexte",
         2: "Prépositions locales (position), en contexte",
         3: "Prépositions locales (direction), en contexte",
@@ -153,7 +143,7 @@ DESCRIPTION_EXERCISE_FR = {
         52: "Postpositions, en contexte",
     },
 
-    pronominaladverbien: {
+    Unit.pronominaladverbien: {
         1: "Adverbes pronominaux en Da- en tant que pronoms, en contexte",
         2: "Adverbes pronominaux en Da- en tant que pronoms, en contexte",
 
@@ -167,7 +157,7 @@ DESCRIPTION_EXERCISE_FR = {
         9: "Adverbes pronominaux en Wo- introduisant des propositions complémentaires, en contexte",
     },
 
-    artikel: {
+    Unit.artikel: {
         1: "Articles définis <i>der, die, das</i>, en isolation",
         2: "Articles définis dans le cas nominatif, en contexte",
         3: "Articles définis dans le cas accusatif, en contexte",
@@ -244,7 +234,7 @@ DESCRIPTION_EXERCISE_FR = {
         65: "Articles <i>dieselbe</i>, en contexte",
     },
 
-    pronomen: {
+    Unit.pronomen: {
         1: "Pronoms nominatifs, en isolation",
         2: "Pronoms nominatifs, en contexte",
         3: "Rédaction de phrases avec des pronoms nominatifs",
@@ -297,7 +287,7 @@ DESCRIPTION_EXERCISE_FR = {
         46: "Pronoms en <i>die ...</i>, en contexte",
     },
 
-    praepositionen_artikel: {
+    Unit.praepositionen_artikel: {
         1: "Articles et pronoms à la suite de prépositions, en contexte",
         2: "Articles et pronoms à la suite de prépositions, en contexte",
         3: "Articles et pronoms à la suite de prépositions, en contexte",
@@ -339,7 +329,7 @@ DESCRIPTION_EXERCISE_FR = {
         36: "Articles et pronoms à la suite de paires nom-préposition, en contexte",
     },
 
-    konnektoren: {
+    Unit.konnektoren: {
         7: "Constructions avec <i>als</i>, <i>so</i> et <i>wie</i>, en contexte",
         8: "Rédaction de phrases avec des constructions utilisant <i>als</i>, <i>so</i> et <i>wie</i>",
 
@@ -364,7 +354,7 @@ DESCRIPTION_EXERCISE_FR = {
         60: "Rédaction de phrases en utilisant des constructions",
     },
 
-    fragen: {
+    Unit.fragen: {
         10: '<i>Wer</i> et <i>Wie viele</i> à différents cas, en isolation',
         11: '<i>Wer</i> et <i>Wie viele</i> à différents cas, en contexte',
         12: '<i>Welch-</i> à l\'accusatif et au datif, en isolation',
@@ -377,7 +367,7 @@ DESCRIPTION_EXERCISE_FR = {
         19: '<i>Welche</i> et <i>Wie viele</i> au génitif, en contexte',
     },
 
-    adverbien: {
+    Unit.adverbien: {
         22: "Adverbes dérivés d'adjectifs, en isolation",
         23: "Adverbes dérivés d'adjectifs, en contexte",
 
@@ -432,7 +422,7 @@ DESCRIPTION_EXERCISE_FR = {
         83: "Adverbes au superlatif absolu dans <i>aufs + superlatif</i>, en contexte",
     },
 
-    wortstellung: {
+    Unit.wortstellung: {
         1: "Phrases simples en allemand",
         2: "Phrases simples en allemand avec des adjectifs et des adverbes",
         3: "Phrases simples en allemand avec des expressions temporelles et locales en première position",
@@ -522,7 +512,7 @@ DESCRIPTION_EXERCISE_FR = {
         78: "3 verbes: verbes modaux utilisés pour exprimer une supposition au passé composé",
     },
 
-    genus_regeln: {
+    Unit.genus_regeln: {
         1: "Articles définis suivant des règles de niveau A1, en isolation",
         2: "Articles définis suivant des règles de niveau A1, en isolation",
         3: "Articles définis suivant des règles de niveau A1, en isolation",
@@ -556,7 +546,7 @@ DESCRIPTION_EXERCISE_FR = {
         27: "Articles définis, exceptions aux règles, en isolation",
     },
 
-    komparativ_superlativ: {
+    Unit.komparativ_superlativ: {
         1: "Comparatifs d'adjectifs en isolation",
         2: "Comparatifs d'adjectifs en isolation",
         3: "Comparatifs d'adjectifs en isolation",
@@ -572,7 +562,7 @@ DESCRIPTION_EXERCISE_FR = {
         12: "Superlatifs d'adjectifs en isolation",
     },
 
-    adjektivdeklinationen: {
+    Unit.adjektivdeklinationen: {
         1: "Déclinations des adjectifs au nominatif, en isolation",
         2: "Déclinations des adjectifs au nominatif, en contexte",
         3: "Déclinations des adjectifs à l'accusatif, en isolation",
@@ -610,7 +600,7 @@ DESCRIPTION_EXERCISE_FR = {
         32: "Déclinaison des adjectifs après <i>alle</i> et <i>viele</i>, en contexte",
     },
 
-    trennbare_verben: {
+    Unit.trennbare_verben: {
         1: "Verbes (in)séparables de niveau A1 avec indication du verbe de base",
         2: "Verbes (in)séparables de niveau A1 avec indication du préfixe",
         3: "Verbes (in)séparables de niveau A1 sans aide",
@@ -720,7 +710,7 @@ DESCRIPTION_EXERCISE_FR = {
         103: "Verbes (in)séparables de niveau C1 sans aide",
     },
 
-    nomen_verben_verbindungen: {
+    Unit.nomen_verben_verbindungen: {
         1: "Combinaisons nom-verbe sans le nom, en isolation",
         2: "Combinaisons nom-verbe sans le verbe, en isolation",
         3: "Combinaisons nom-verbe sans le nom, en contexte",
@@ -765,7 +755,7 @@ DESCRIPTION_EXERCISE_FR = {
         40: "Rédaction de phrases avec des combinaisons nom-verbe",
     },
 
-    partizip_II: {
+    Unit.partizip_II: {
         1: "Participe passé (Partizip II) de verbes irréguliers de niveau A1",
         2: "Participe passé (Partizip II) de verbes irréguliers de niveau A1",
         3: "Participe passé (Partizip II) de verbes de niveau A1",
@@ -858,7 +848,7 @@ DESCRIPTION_EXERCISE_FR = {
         86: "Participe passé (Partizip II) de verbes de niveau C1",
     },
 
-    praeteritum: {
+    Unit.praeteritum: {
         1: "Prétérit (Präteritum) des verbes les plus courants",
 
         2: "Prétérit (Präteritum) (3<sup>e</sup> personne du singulier) de verbes irréguliers de niveau A1",
@@ -1016,7 +1006,7 @@ DESCRIPTION_EXERCISE_FR = {
         151: "Rédaction de phrases avec le prétérit de verbes de niveau C1",
     },
 
-    perfekt: {
+    Unit.perfekt: {
         1: "Passé composé des verbes allemands de niveau A1",
         2: "Passé composé des verbes allemands de niveau A1",
         3: "Passé composé des verbes allemands de niveau A1",
@@ -1087,7 +1077,7 @@ DESCRIPTION_EXERCISE_FR = {
         64: "Passé composé des verbes allemands de niveau C1",
     },
 
-    konjunktiv_II: {
+    Unit.konjunktiv_II: {
         1: "Konjunktiv II des verbes les plus courants, en isolation",
         2: "Rédaction de phrases avec le Konjunktiv II des verbes les plus courants",
 
@@ -1105,7 +1095,7 @@ DESCRIPTION_EXERCISE_FR = {
         13: "Rédaction de phrases avec le Konjunktiv II de verbes courants sans <i>werden</i>",
     },
 
-    adjektive_verben_wortstaemme: {
+    Unit.adjektive_verben_wortstaemme: {
         1: "Adjectif manquant dans la paire adjectif-verbe",
         2: "Verbe manquant dans la paire adjectif-verbe",
         3: "Adjectif manquant dans la paire adjectif-verbe",
@@ -1130,7 +1120,7 @@ DESCRIPTION_EXERCISE_FR = {
         20: "Verbe manquant dans la paire adjectif-verbe",
     },
 
-    adjektive_nomen_wortstaemme: {
+    Unit.adjektive_nomen_wortstaemme: {
         1: "Adjectif manquant dans la paire adjectif-nom",
         2: "Nom commun manquant dans la paire adjectif-nom",
         3: "Adjectif manquant dans la paire adjectif-nom",
@@ -1153,7 +1143,7 @@ DESCRIPTION_EXERCISE_FR = {
         18: "Nom commun manquant dans la paire adjectif-nom",
     },
 
-    nomen_verben_wortstaemme: {
+    Unit.nomen_verben_wortstaemme: {
         1: "Verbe manquant dans la paire nom-verbe",
         2: "Nom manquant dans la paire nom-verbe",
 
@@ -1252,7 +1242,7 @@ DESCRIPTION_EXERCISE_FR = {
         92: "Nom manquant dans la paire nom-verbe",
     },
 
-    zahlen: {
+    Unit.zahlen: {
         1: "Nombres de 0 à 10, en isolation",
         2: "Nombres de 11 à 20, en isolation",
         3: "Nombres de 21 à 100, en isolation",

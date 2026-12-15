@@ -1,9 +1,7 @@
 .unit-table {
     width: calc(100% + 20px);
     border-collapse: collapse;
-    margin-top: -10px;
-    margin-left: -10px;
-    margin-right: -10px;
+    margin: -10px -10px 0;
 }
 
 .unit-table td {
@@ -27,8 +25,31 @@
     width: 55%;
 }
 
-@media (max-width: 768px) {
+.unit-table td a.button {
+    display: inline-block;
+    width: 90%;
+    max-width: 180px;
+    min-width: 90px;
+    hyphens: auto;
+    text-align: center;
+}
 
+.unit-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.unit-row:hover {
+    background-color: var(--row-hover-bg);
+}
+
+.unit-link {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
     /* Hide description column */
     .unit-table td:nth-child(4) {
         display: none;
@@ -48,33 +69,4 @@
         width: 15%;
         text-align: right;
     }
-}
-
-.unit-table td a.button {
-    display: inline-block;
-    width: 90%;
-    max-width: 180px;
-    min-width: 90px;
-    hyphens: auto;
-    /* width: 180px; */
-    text-align: center;
-}
-
-.unit-row {
-    cursor: pointer;
-    transition: background-color 0.15s ease;
-}
-
-.unit-row:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-}
-
-body.day-mode .unit-row:hover {
-    background-color: rgba(0, 0, 0, 0.08);
-}
-
-.unit-link {
-    color: inherit;
-    text-decoration: none;
-    font-weight: bold;
 }

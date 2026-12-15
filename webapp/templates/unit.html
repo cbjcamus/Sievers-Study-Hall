@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ lang_code or 'en' }}">
 <head>
-    <title>{{ unit_name }} – Practice German Grammar for Free</title>
+    <title>{{ t("meta.unit_title", unit_name=unit_name) }}</title>
     <meta name="description" content="{{ meta_description }}">
     {% from "macros/header.html" import header %}
-    {{ header() }}
+    {{ header(noindex=noindex) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/unit.css', v='2026-09-20-1') }}">
+          href="{{ url_for('static', filename='css/unit.css', v='2026-12-15-1') }}">
 </head>
 
 {% from "macros/render_title.html" import render_title with context %}
@@ -70,7 +70,7 @@
         {% endif %}
     {% endfor %}
 
-    {{ display_homepage_button(homepage) }}
+    {{ display_homepage_button() }}
 
     <script src="{{ url_for('static', filename='js/menu/resetExercise.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/menu/toggleSection.js') }}" defer></script>

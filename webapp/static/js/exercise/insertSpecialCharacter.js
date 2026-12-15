@@ -1,11 +1,16 @@
 function insertChar(char) {
-    const input = document.getElementById('input-answer');
+    const input =
+        document.getElementById("input-answer") ||
+        document.getElementById("writing-answer");
+    if (!input) return;
 
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
     const text = input.value;
 
     input.value = text.slice(0, start) + char + text.slice(end);
     input.focus();
-    input.setSelectionRange(start + 1, start + 1);
+
+    const caret = start + char.length;
+    input.setSelectionRange(caret, caret);
 }

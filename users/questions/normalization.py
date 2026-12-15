@@ -1,9 +1,13 @@
-import unicodedata
 import string
+import unicodedata
 
-from data.data_processing.synonyms import get_list_of_synonyms_for_feedback, df_synonyms, get_list_of_synonyms
-from data.data_processing.exercises import is_exercise_synonym
 from data.data_processing.data_loading import load_data_question
+from data.data_processing.exercises import is_exercise_synonym
+from data.data_processing.synonyms import (
+    df_synonyms,
+    get_list_of_synonyms,
+    get_list_of_synonyms_for_feedback,
+)
 
 
 def get_correct_answer(unit, exercise, question_id, language):

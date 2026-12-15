@@ -1,43 +1,38 @@
-window.onload = function () {
-    const input =
-        document.getElementById("input-answer") ||
-        document.getElementById("local-mc-input");
-
-    if (input) {
-        input.focus();
-    }
-};
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // INPUT EXERCISE
+document.addEventListener("DOMContentLoaded", () => {
     const inputAnswer = document.getElementById("input-answer");
 
     if (inputAnswer) {
-        inputAnswer.addEventListener("keypress", function (event) {
-            if (event.key === "Enter") {
+        inputAnswer.focus();
+
+        inputAnswer.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && !event.isComposing) {
                 event.preventDefault();
-
-                const submitBtn = document.getElementById("input-submit-button");
-
-                if (submitBtn) {
-                    submitBtn.click();
-                }
+                document.getElementById("input-submit-button")?.click();
             }
         });
     }
 
-    // WORD ORDER EXERCISE
-    document.addEventListener("keypress", function (event) {
-        if (event.key === "Enter") {
+    // Word-order exercise: Enter reveals or submits words when not typing or inside a modal
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.isComposing) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.target?.closest("input, textarea, select, button, a, [contenteditable]")) return;
+        if (document.querySelector(".guidance-overlay.is-open")) return;
 
-            const wordOrderSubmitBtn = document.getElementById("word-order-submit-button");
+        const popup = document.getElementById("popup-overlay");
+        if (popup && popup.style.display !== "none") return;
 
-            if (wordOrderSubmitBtn) {
-                event.preventDefault();
-                wordOrderSubmitBtn.click();
-            }
+        const showWordsBtn = document.getElementById("show-words-button");
+        if (showWordsBtn && showWordsBtn.offsetParent !== null) {
+            event.preventDefault();
+            showWordsBtn.click();
+            return;
+        }
+
+        const wordOrderSubmitBtn = document.getElementById("word-order-submit-button");
+        if (wordOrderSubmitBtn && wordOrderSubmitBtn.offsetParent !== null) {
+            event.preventDefault();
+            wordOrderSubmitBtn.click();
         }
     });
-
 });

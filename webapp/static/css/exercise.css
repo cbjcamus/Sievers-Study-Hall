@@ -1,3 +1,7 @@
+/* ==========================================================================
+   Page Layout & Headings
+   ========================================================================== */
+
 .exercise-page {
     min-height: calc(100vh - 50px);
     display: flex;
@@ -8,7 +12,7 @@
 .exercise-title {
     text-align: center;
     margin-top: -5px;
-    margin-bottom: 0px;
+    margin-bottom: 0;
     font-weight: normal;
 }
 
@@ -17,271 +21,224 @@ h2 {
     margin-top: 20px;
 }
 
-.guidance-container {
-    text-align: left;
-    width: 100%;
-    max-width: 600px;
-    margin: 10px auto;
-
-    padding: 5px 15px;
-    background-color: #1f2f40;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-
-    box-sizing: border-box;
+.hidden {
+    display: none;
 }
 
-body.day-mode .guidance-container {
-    background-color: #deedfa;
-    color: black;
-    border: 2px solid black;
+/* ==========================================================================
+   Shared Cards & Text Containers
+   ========================================================================== */
+
+.instruction-container,
+.question-container {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
 }
 
 .instruction-container {
-    width: 100%;
-    max-width: 400px;
     margin: -4px auto -12px;
+}
 
-    text-align: center;
+.question-container {
+    margin: 0 auto;
+}
 
-    overflow-wrap: break-word;
+.guidance-container,
+.exercise-container,
+.feedback-correct-container,
+.feedback-incorrect-container,
+.proverb-container,
+.signup-prompt-container {
+    width: 100%;
+    border-radius: var(--card-radius);
+    color: var(--text-primary);
     box-sizing: border-box;
+}
+
+.exercise-container,
+.feedback-correct-container,
+.feedback-incorrect-container,
+.proverb-container,
+.signup-prompt-container {
+    max-width: 400px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.guidance-container,
+.exercise-container,
+.signup-prompt-container {
+    background-color: var(--bg-surface);
+    border: var(--border-card);
+}
+
+.guidance-container {
+    text-align: left;
+    max-width: 600px;
+    margin: 10px auto;
+    padding: 5px 15px;
 }
 
 .exercise-container {
     position: relative;
-    width: 100%;
-    max-width: 400px;
     margin: 10px auto;
-
     padding: 1px 5px;
-    background-color: #1f2f40;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
-
-    box-sizing: border-box;
 }
 
-body.day-mode .exercise-container {
-    background-color: #deedfa;
-    color: black;
-    border: 2px solid black;
+.proverb-container {
+    margin: 10px auto;
+    padding: 1px 5px;
+    background-color: var(--proverb-bg);
+    border: var(--proverb-border);
 }
 
-.question-container {
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-    text-align: center;
-
-    overflow-wrap: break-word;
-    box-sizing: border-box;
+.signup-prompt-container {
+    margin: 20px auto;
+    padding: 12px 15px 15px;
 }
+
+.signup-prompt-container p {
+    margin: 5px 0 15px;
+}
+
+/* ==========================================================================
+   Answer Inputs
+   ========================================================================== */
 
 .input-box,
 .readonly-input,
-.prompt-box,
-.readonly-prompt {
+.writing-box,
+.readonly-writing {
     margin: 3px;
     padding: 10px;
     font: inherit;
-    border-radius: 5px;
-    border: 1px solid white;
-    color: white;
+    border-radius: var(--btn-radius);
+    border: var(--border-input);
+    color: var(--text-primary);
     width: 80%;
 }
 
-.input-box {
+.input-box,
+.writing-box {
     margin-bottom: 0;
-    background-color: #1E2A30;
-    max-width: 300px;
-    text-align: center;
+    background-color: var(--bg-input);
 }
 
-body.day-mode .input-box,
-body.day-mode .prompt-box {
-    color: black;
-    border: 2px solid black;
-    background-color: white;
+.readonly-input,
+.readonly-writing {
+    background-color: var(--bg-input-readonly);
+}
+
+.input-box,
+.readonly-input {
+    max-width: 300px;
+    text-align: center;
 }
 
 .readonly-input {
     margin-bottom: 4px;
-    background-color: #5e5e5e;
-    max-width: 300px;
-    text-align: center;
 }
 
-body.day-mode .readonly-input,
-body.day-mode .readonly-prompt {
-    color: black;
-    border: 2px solid black;
-    background-color: #e0e0e0;
-}
-
-.prompt-box {
-    margin-bottom: 0;
-    background-color: #1E2A30;
+.writing-box,
+.readonly-writing {
     max-width: 600px;
     min-height: 100px;
     text-align: left;
-    resize: both;
     box-sizing: border-box;
 }
 
-.readonly-prompt {
-    margin-bottom: 0;
-    background-color: #5e5e5e;
-    max-width: 600px;
-    min-height: 100px;
-    text-align: left;
+.writing-box {
+    resize: both;
 }
 
+.readonly-writing {
+    margin-bottom: 0;
+}
 
 body.day-mode .input-box:focus,
 body.day-mode .readonly-input:focus,
-body.day-mode .prompt-box:focus,
-body.day-mode .readonly-prompt:focus {
+body.day-mode .writing-box:focus,
+body.day-mode .readonly-writing:focus {
     outline: none;
-    border: 2px solid black;
+    border: var(--border-input);
 }
 
-.special-chars {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 15px;
-}
+/* ==========================================================================
+   Exercise Buttons
+   ========================================================================== */
 
-.special-chars button {
-    background-color: white;
-    color: #131b22;
-    border: none;
-    padding: 3px 10px;
+.submit-button,
+.word-order-word,
+.next-question-button,
+.back-button,
+.next-exercise-button,
+.flag-form button {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: var(--btn-border);
+    border-radius: var(--btn-radius);
     font: inherit;
     cursor: pointer;
-    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
 }
 
-.special-chars button:hover {
-    background-color: #f0f0f0;
-}
-
-body.day-mode .special-chars button {
-    border: 1px solid black;
-}
-
-body.day-mode .special-chars button:hover {
-    background-color: white;
+.submit-button:hover,
+.word-order-word:hover,
+.next-question-button:hover,
+.back-button:hover,
+.next-exercise-button:hover,
+.flag-form button:hover {
+    background-color: var(--btn-hover-bg);
 }
 
 .submit-button {
-    background-color: white;
-    color: #161F23;
-    border: none;
     padding: 7.5px 15px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
     margin-top: 20px;
-    width: 120px;
-    text-align: center;
     margin-bottom: 10px;
-    text-decoration: none;
-}
-
-body.day-mode .submit-button {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
-}
-
-.option-button {
-    background-color: white;
-    color: #161F23;
-    border: none;
-    padding: 7.5px 15px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
-    width: 250px;
-    text-align: center;
-    margin-top: 0;
-    margin-bottom: 15px;
-    text-decoration: none;
-}
-
-body.day-mode .option-button {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
+    width: 120px;
 }
 
 .show-options-button {
-    width: 170px;
-    margin-top: 5px;
-}
-
-.native-mc-options {
-    margin-top: 15px;
-}
-
-.local-mc-options {
-    margin-top: 20px;
-}
-
-.word-order-line {
-    width: 100%;
-    max-width: 350px;
-    height: 1px;
-    background-color: white;
-    margin: 10px auto;
-}
-
-body.day-mode .word-order-line {
-    background-color: black;
-}
-
-
-.word-order-selected,
-.word-order-available {
-    width: 100%;
-    max-width: 350px;
-    margin: 20px auto;
-    padding: 0;
-
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: flex-start;
-    gap: 10px;
-
-    box-sizing: border-box;
+    width: auto;
+    min-width: 140px;
+    margin-top: 10px;
+    margin-bottom: 12px;
 }
 
 .word-order-word {
-    background-color: white;
-    color: #161F23;
-    border: none;
-
     padding: 7.5px 10px;
     margin: 0;
-
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-body.day-mode .word-order-word {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
 }
 
 .word-order-submit-button {
     margin-top: 0;
     width: 150px;
+}
+
+.next-question-button {
+    padding: 7.5px 15px;
+    width: 160px;
+}
+
+.back-button,
+.next-exercise-button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    width: auto;
+    max-width: 300px;
+}
+
+.back-button {
+    min-width: 200px;
+}
+
+.next-exercise-button {
+    min-width: 150px;
 }
 
 .next-button-container {
@@ -291,71 +248,81 @@ body.day-mode .word-order-word {
     margin-bottom: 10px;
 }
 
-.next-question-button {
-    background-color: white;
-    color: #161F23;
-    border: none;
-    padding: 7.5px 15px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
-    width: 160px;
-    text-align: center;
-    text-decoration: none;
+.back-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 20px;
 }
 
-body.day-mode .next-question-button {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
+.next-exercise-button-container,
+.signup-button-container {
+    display: flex;
+    justify-content: center;
 }
+
+/* ==========================================================================
+   Special Characters & Word Order
+   ========================================================================== */
+
+.special-chars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.special-chars button,
+.gender-help-button,
+.guidance-help-button {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: var(--btn-border);
+    border-radius: var(--btn-radius);
+    font: inherit;
+    cursor: pointer;
+}
+
+.special-chars button:hover,
+.gender-help-button:hover,
+.guidance-help-button:hover {
+    background-color: var(--btn-icon-hover-bg);
+}
+
+.special-chars button {
+    padding: 3px 10px;
+}
+
+.word-order-line {
+    width: 100%;
+    max-width: 350px;
+    height: 1px;
+    background-color: var(--text-primary);
+    margin: 10px auto;
+}
+
+.word-order-selected,
+.word-order-available {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Hints, Help Buttons & Modals
+   ========================================================================== */
 
 .gender-help-container {
     position: absolute;
     bottom: 12px;
     right: 14px;
-}
-
-.gender-help-button {
-    background-color: white;
-    color: #131b22;
-    border: none;
-    padding: 5px;
-    margin: 2px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-.gender-help-button:hover {
-    background-color: #f0f0f0;
-}
-
-body.day-mode .gender-help-button {
-    border: 1px solid black;
-}
-
-body.day-mode .gender-help-button:hover {
-    background-color: white;
-}
-
-.gender-tooltip {
-    position: absolute;
-    bottom: 45px;
-    right: 0;
-    background-color: white;
-    color: #131b22;
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 14px;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-    z-index: 10;
-}
-
-body.day-mode .gender-tooltip {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
 }
 
 .guidance-help-container {
@@ -365,33 +332,62 @@ body.day-mode .gender-tooltip {
     z-index: 50;
 }
 
+.gender-help-button,
 .guidance-help-button {
-    background-color: white;
-    color: #131b22;
-    border: none;
-    padding: 5px 10px;
+    padding: 5px 8px;
     margin: 2px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.guidance-help-button:hover {
-    background-color: #f0f0f0;
+.gender-help-icon,
+.guidance-help-icon {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 
-body.day-mode .guidance-help-button {
-    border: 1px solid black;
+.inline-bulb-icon {
+    width: 1.05em;
+    height: 1.05em;
+    vertical-align: -0.15em;
+    display: inline-block;
 }
 
-body.day-mode .guidance-help-button:hover {
-    background-color: white;
+.inline-bulb-icon.icon-day {
+    display: none;
+}
+
+body.day-mode .inline-bulb-icon.icon-night {
+    display: none;
+}
+
+body.day-mode .inline-bulb-icon.icon-day {
+    display: inline-block;
+}
+
+.gender-tooltip {
+    position: absolute;
+    bottom: 45px;
+    right: 0;
+    max-width: 300px;
+    width: max-content;
+    text-align: left;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: var(--btn-border);
+    padding: 5px 10px;
+    border-radius: var(--btn-radius);
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 10;
 }
 
 .guidance-overlay {
     position: fixed;
     inset: 0;
-    display: none !important;
+    display: none;
     align-items: center;
     justify-content: center;
     background: rgba(0, 0, 0, 0.45);
@@ -399,24 +395,20 @@ body.day-mode .guidance-help-button:hover {
 }
 
 .guidance-overlay.is-open {
-    display: flex !important;
+    display: flex;
 }
 
 .guidance-modal {
     width: min(600px, calc(100vw - 40px));
     max-height: calc(100vh - 60px);
     overflow: auto;
-    background: #131b22;
-    color: white;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    border: var(--border-modal);
     border-radius: 10px;
-    box-shadow: 0px 8px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
     padding: 10px 20px;
-}
-
-body.day-mode .guidance-modal {
-    border: 1px solid black;
-    background: #deedfa;
-    color: black;
+    box-sizing: border-box;
 }
 
 .guidance-modal-header {
@@ -427,7 +419,8 @@ body.day-mode .guidance-modal {
     margin-bottom: 0;
 }
 
-.guidance-close {
+.guidance-close,
+.popup-close {
     background: transparent;
     border: none;
     font-size: 22px;
@@ -451,17 +444,56 @@ body.day-mode .guidance-modal {
     text-align: left;
 }
 
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 80px;
+    z-index: 9999;
+}
+
+.popup-card {
+    position: relative;
+    width: min(560px, 92vw);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: var(--border-modal);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+}
+
+.popup-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.popup-text {
+    text-align: left;
+    line-height: 1.35;
+}
+
+/* ==========================================================================
+   Question Counter & Feedback
+   ========================================================================== */
+
 .question-count {
     margin-top: 0;
-    color: #ddd;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-}
-
-body.day-mode .question-count {
-    color: black;
 }
 
 .refresh-form {
@@ -469,63 +501,21 @@ body.day-mode .question-count {
     margin-left: 5px;
 }
 
-.refresh-button {
-    background: none;
-    border: none;
-    font: inherit;
-    color: white;
-    cursor: pointer;
-    padding: 0;
-}
-
-body.day-mode .refresh-button {
-    color: black;
-}
-
-.refresh-button:hover {
-    color: #ccc;
-}
-
 .feedback-correct-container,
 .feedback-incorrect-container {
     position: relative;
-    width: 100%;
-    max-width: 400px;
-
     padding: 1px 5px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
-
     margin: 15px auto 10px;
-    text-align: center;
-
-    overflow-wrap: break-word;
-    box-sizing: border-box;
 }
 
 .feedback-correct-container {
-    background-color: #1F311C;
+    background-color: var(--feedback-correct-bg);
+    border: var(--feedback-correct-border);
 }
 
 .feedback-incorrect-container {
-    background-color: #3A1E1E;
-}
-
-body.day-mode .feedback-correct-container,
-body.day-mode .feedback-incorrect-container {
-    background-color: #deedfa;
-    color: black;
-    border-width: 2px;
-    border-style: solid;
-}
-
-body.day-mode .feedback-correct-container {
-    border-color: green;
-}
-
-body.day-mode .feedback-incorrect-container {
-    border-color: red;
+    background-color: var(--feedback-incorrect-bg);
+    border: var(--feedback-incorrect-border);
 }
 
 .correct,
@@ -546,20 +536,14 @@ body.day-mode .feedback-incorrect-container {
     max-width: 400px;
 }
 
-.flag-icon {
+/* ==========================================================================
+   Flags, Bookmarks & Flash Messages
+   ========================================================================== */
+
+.flag-icon,
+.bookmark-icon {
     width: 18px;
     height: 18px;
-}
-
-.flag-form {
-    position: absolute;
-
-    right: 0;
-    top: -70px;
-
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
 }
 
 .flag-form-container {
@@ -567,80 +551,45 @@ body.day-mode .feedback-incorrect-container {
     top: 13px;
     right: 15px;
     z-index: 99;
-
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0;
 }
 
+.flag-form {
+    position: absolute;
+    right: 0;
+    top: -70px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
 .flag-button {
     background: none;
     border: none;
     font-size: 18px;
-    color: white;
+    color: var(--text-primary);
     cursor: pointer;
     padding: 0;
 }
 
-body.day-mode .flag-button {
-    color: black;
-}
-
 .flag-button:hover {
-    color: #ccc;
+    color: var(--text-subtle-hover);
 }
 
 .flag-form textarea {
     width: 260px;
     padding: 5px 8px;
     font: inherit;
-    border-radius: 5px;
-    border: none;
+    border-radius: var(--btn-radius);
+    border: var(--btn-border);
     box-sizing: border-box;
 }
 
-@media (max-width: 768px) {
-    .flag-form {
-        right: -5px;
-        gap: 5px;
-    }
-
-    .flag-form textarea {
-        width: 200px;
-    }
-
-    .flag-form button {
-        padding: 5px 8px;
-    }
-}
-
-.hidden {
-    display: none;
-}
-
-body.day-mode .flag-form textarea {
-    border: 1px solid black;
-}
-
 .flag-form button {
-    background-color: white;
-    color: #161F23;
-    border: none;
     padding: 5px 10px;
-    font: inherit;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-body.day-mode .flag-form button {
-    background-color: white;
-    color: black;
-    border: 1px solid black;
-}
-
-.flag-form button:hover{
-    background-color: #ccc;
 }
 
 .bookmark-form {
@@ -656,11 +605,6 @@ body.day-mode .flag-form button {
     font-size: 1.4rem;
     cursor: pointer;
     padding: 0;
-}
-
-.bookmark-icon {
-    width: 18px;
-    height: 18px;
 }
 
 .bookmark-list {
@@ -685,153 +629,21 @@ body.day-mode .flag-form button {
     max-width: 400px;
     min-height: 100px;
     text-align: center;
-    color: white;
-    background-color: #401f2e;
+    color: var(--text-primary);
+    background-color: var(--flash-info-bg);
+    border: var(--flash-info-border);
     padding: 1px 5px;
     margin: 10px auto;
-    border-radius: 12px;
-}
-
-body.day-mode .flash-message.info {
-    color: black;
-    background-color: #deedfa;
-    border: 2px solid purple;
-}
-
-.proverb-container {
-    width: 100%;
-    max-width: 400px;
-
-    margin: 10px auto;
-    padding: 1px 5px;
-
-    background-color: #332116;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
-
-    text-align: center;
-
-    overflow-wrap: break-word;
+    border-radius: var(--card-radius);
     box-sizing: border-box;
 }
 
-body.day-mode .proverb-container {
-    background-color: #deedfa;
-    color: black;
-    border: 2px solid orange;
-}
+/* ==========================================================================
+   Exercise Completion
+   ========================================================================== */
 
-.back-button {
-    background-color: white;
-    color: #161F23;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    text-align: center;
-    margin-top: 10px;
-    width: auto;
-    min-width: 200px;
-    max-width: 300px;
-    text-decoration: none;
-
-    font: inherit;
-}
-
-body.day-mode .back-button {
-    color: black;
-    background-color: white;
-    border: 1px solid black;
-}
-
-.back-button:hover {
-    background-color: #ccc;
-}
-
-.back-button-container {
-    display: flex;
-    justify-content: center;
-    margin-top: auto;
-    padding-top: 20px;
-}
-
-.next-exercise-button {
-    background-color: white;
-    color: #161F23;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
-    text-align: center;
-    margin-top: 10px;
-    width: auto;
-    min-width: 150px;
-    max-width: 300px;
-    text-decoration: none;
-
-    font: inherit;
-}
-
-body.day-mode .next-exercise-button {
-    color: black;
-    background-color: white;
-    border: 1px solid black;
-}
-
-.next-exercise-button:hover {
-    background-color: #ccc;
-}
-
-.next-exercise-button-container,
-.signup-button-container {
-    display: flex;
-    justify-content: center;
-}
-
-.popup-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.35);
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 80px;
-    z-index: 9999;
-}
-
-.popup-card {
-    position: relative;
-    width: min(560px, 92vw);
-    background: #1f2f40;
-    border-radius: 14px;
-    padding: 18px 18px 16px 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
-
-.popup-close {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    border: none;
-    background: transparent;
-    font-size: 22px;
-    cursor: pointer;
-    line-height: 1;
-    color: white;
-}
-
-.popup-title {
-    font-weight: 700;
-    margin-bottom: 6px;
-}
-
-.popup-text {
-    text-align: left;
-    line-height: 1.35;
-}
-
-.completion-summary {
+.completion-summary,
+.completion-section {
     margin-bottom: 16px;
 }
 
@@ -839,36 +651,27 @@ body.day-mode .next-exercise-button {
     margin: 8px 0;
 }
 
-.completion-section {
-    margin-bottom: 16px;
-}
-
 .completion-refresh-container {
     display: flex;
     justify-content: center;
-    margin-top: 8px;
-    margin-bottom: 8px;
+    margin: 8px 0;
 }
 
-.signup-prompt-container {
-    width: 100%;
-    max-width: 400px;
-    margin: 20px auto;
-    padding: 12px 15px 15px;
-    background-color: #1f2f40;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
-    text-align: center;
-    box-sizing: border-box;
-}
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 
-.signup-prompt-container p {
-    margin: 5px 0 15px;
-}
+@media (max-width: 768px) {
+    .flag-form {
+        right: -5px;
+        gap: 5px;
+    }
 
-body.day-mode .signup-prompt-container {
-    background-color: #deedfa;
-    color: black;
-    border: 1px solid rgba(0, 0, 0, 0.25);
+    .flag-form textarea {
+        width: 200px;
+    }
+
+    .flag-form button {
+        padding: 5px 8px;
+    }
 }

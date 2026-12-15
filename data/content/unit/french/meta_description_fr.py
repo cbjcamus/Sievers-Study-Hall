@@ -1,126 +1,117 @@
-from data.data_processing.units import (
-    praepositionen, praepositionen_verben, praepositionen_adjektive, praepositionen_nomen, pronominaladverbien,
-    artikel, pronomen, praepositionen_artikel, verben_artikel,
-    fragen, konnektoren, adverbien, wortstellung, genus_regeln, genus, plural,
-    adjektive, komparativ_superlativ, adjektivdeklinationen, adjektive_konjunktionen,
-    verben, trennbare_verben, nomen_verben_verbindungen,
-    praesens, imperativ, partizip_II, praeteritum, perfekt, konjunktiv_II, konjunktiv_I, partizip_I,
-    nomen_verben_wortstaemme, adjektive_verben_wortstaemme, adjektive_nomen_wortstaemme,
-    zahlen,
-)
+from data.data_processing.units import Unit
 
 META_DESCRIPTION_FR = {
-    praepositionen:
+    Unit.praepositionen:
         'Pratiquez les prépositions allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    praepositionen_verben:
+    Unit.praepositionen_verben:
         'Pratiquez les paires verbe–préposition allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    praepositionen_adjektive:
+    Unit.praepositionen_adjektive:
         'Pratiquez les paires adjectif–préposition allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    praepositionen_nomen:
+    Unit.praepositionen_nomen:
         'Pratiquez les paires nom–préposition allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    pronominaladverbien:
+    Unit.pronominaladverbien:
         'Pratiquez les adverbes pronominaux en da- et en wo- avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    artikel:
+    Unit.artikel:
         'Pratiquez les articles allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    pronomen:
+    Unit.pronomen:
         'Pratiquez les pronoms allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    praepositionen_artikel:
+    Unit.praepositionen_artikel:
         'Pratiquez les cas régis par les prépositions allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    verben_artikel:
+    Unit.verben_artikel:
         'Pratiquez les cas régis par les verbes allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    konnektoren:
+    Unit.konnektoren:
         'Pratiquez les conjonctions allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    fragen:
+    Unit.fragen:
         'Pratiquez les mots interrogatifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    adverbien:
+    Unit.adverbien:
         'Pratiquez les adverbes allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    wortstellung:
+    Unit.wortstellung:
         'Pratiquez l\'ordre des mots dans les phrases allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    genus_regeln:
+    Unit.genus_regeln:
         'Pratiquez le genre des noms allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    genus:
+    Unit.genus:
         'Pratiquez le genre des noms allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    plural:
+    Unit.plural:
         'Pratiquez le pluriel des noms allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    verben:
+    Unit.verben:
         'Pratiquez les verbes allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    trennbare_verben:
+    Unit.trennbare_verben:
         'Pratiquez les verbes allemands séparables et inséparables (trennbare et untrennbare) avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    nomen_verben_verbindungen:
+    Unit.nomen_verben_verbindungen:
         'Pratiquez les combinaisons nom–verbe allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    adjektive:
+    Unit.adjektive:
         'Pratiquez les adjectifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    komparativ_superlativ:
+    Unit.komparativ_superlativ:
         'Pratiquez le comparatif et le superlatif des adjectifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    adjektivdeklinationen:
+    Unit.adjektivdeklinationen:
         'Pratiquez les déclinaisons des adjectifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    adjektive_konjunktionen:
+    Unit.adjektive_konjunktionen:
         'Pratiquez les conjonctions d\'adjectifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    praesens:
+    Unit.praesens:
         'Pratiquez le présent de l\'indicatif allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    partizip_II:
+    Unit.partizip_II:
         'Pratiquez le participe passé (Partizip II) allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    praeteritum:
+    Unit.praeteritum:
         'Pratiquez le Präteritum (prétérit) allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    perfekt:
-        'Pratiquez le passé composé (<i>Perfekt</i>) allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
+    Unit.perfekt:
+        'Pratiquez le passé composé (Perfekt) allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    imperativ:
+    Unit.imperativ:
         'Pratiquez l\'impératif allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    konjunktiv_II:
+    Unit.konjunktiv_II:
         'Pratiquez le Konjunktiv II allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    konjunktiv_I:
+    Unit.konjunktiv_I:
         'Pratiquez le Konjunktiv I allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    partizip_I:
+    Unit.partizip_I:
         'Pratiquez le participe présent (Partizip I) allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    nomen_verben_wortstaemme:
+    Unit.nomen_verben_wortstaemme:
         'Pratiquez les paires étymologiques nom–verbe allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    adjektive_verben_wortstaemme:
+    Unit.adjektive_verben_wortstaemme:
         'Pratiquez les paires étymologiques adjectif–verbe allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    adjektive_nomen_wortstaemme:
+    Unit.adjektive_nomen_wortstaemme:
         'Pratiquez les paires étymologiques adjectif–nom allemandes avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 
-    zahlen:
+    Unit.zahlen:
         'Pratiquez les nombres allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
 }

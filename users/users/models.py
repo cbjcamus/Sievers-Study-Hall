@@ -2,12 +2,12 @@ from datetime import datetime, timezone
 
 from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
-from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.dialects.sqlite import JSON as SQLITE_JSON
+from sqlalchemy.ext.mutable import MutableDict
+from werkzeug.security import check_password_hash, generate_password_hash
 
 db = SQLAlchemy()
 
-from sqlalchemy.ext.mutable import MutableDict
-from sqlalchemy.dialects.sqlite import JSON as SQLITE_JSON
 
 
 class User(UserMixin, db.Model):
@@ -60,6 +60,7 @@ class Bookmark(db.Model):
 
     unit = db.Column(db.String(64), nullable=False)
     exercise = db.Column(db.Integer, nullable=False)
+    question_id = db.Column(db.Integer, nullable=True)
     level = db.Column(db.String(8), nullable=False)
 
     result = db.Column(db.String(10), nullable=False)

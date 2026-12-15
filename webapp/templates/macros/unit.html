@@ -3,7 +3,7 @@ description_templates, is_exercise_started, language, format_description) %}
     <tr class="exercise-row">
         <td>
             <a href="/guidance/unit/{{ unit }}/exercise/{{ exercise }}" class="exercise-link">
-                Exercise {{ exercise }}
+                {{ t("exercise.title_with_number", exercise=exercise) }}
             </a>
         </td>
 
@@ -19,13 +19,13 @@ description_templates, is_exercise_started, language, format_description) %}
                     <input type="hidden" name="next" value="{{ request.path }}">
                     <button type="submit"
                             class="refresh-button"
-                            title="Reset progress">&#8634;</button>
+                            title="{{ t('exercise.reset_progress') }}">&#8634;</button>
                 </form>
             {% endif %}
         </td>
 
         <td>
-            <span title="Your score for Exercise {{ exercise }}">
+            <span title="{{ t('exercise.score_tooltip', exercise=exercise) }}">
                 {{ score(session, unit, exercise=exercise) }}
             </span>
         </td>

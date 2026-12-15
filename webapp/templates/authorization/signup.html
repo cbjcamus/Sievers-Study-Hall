@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ lang_code or 'en' }}">
+<head>
+    <title>{{ t("auth.sign_up_title") }}</title>
+    <meta name="description" content="{{ t('auth.sign_up_meta') }}">
+    {% from "macros/header.html" import header %}
+    {{ header(noindex=True) }}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/authorization.css', v='2026-12-15-1') }}">
+</head>
+
+<body class="{{ 'day-mode' if is_day_mode else '' }}">
+
+{% from "macros/render_title.html" import render_title with context %}
+{% from "macros/button.html" import display_homepage_button %}
+{% from "macros/flashes.html" import render_flashes %}
+
+    {{ render_title("Sievers Study Hall") }}
+
+    {{ render_flashes() }}
+
+    <h2>{{ t("auth.create_account") }}</h2>
+
+    <form method="post" action="{{ url_for('routes.signup') }}" autocomplete="off">
+        <label for="email">{{ t("auth.email_label") }}</label>
+        <br>
+        <input id="email" name="email" type="email" class="input-authorization" required autofocus>
+        <br><br>
+        <label for="password">{{ t("auth.password_min_label") }}</label>
+        <br>
+        <input id="password" name="password" type="password" minlength="8" class="input-authorization" required>
+        <br><br>
+        <label for="password2">{{ t("auth.confirm_password") }}</label>
+        <br>
+        <input id="password2" name="password2" type="password" minlength="8" class="input-authorization" required>
+        <br><br>
+        <button type="submit" class="button">{{ t("auth.sign_up_button") }}</button>
+    </form>
+
+    <p>{{ t("auth.already_have_account") }} <a href="{{ url_for('routes.signin') }}">{{ t("auth.sign_in_button") }}</a>.</p>
+
+    {{ display_homepage_button(homepage) }}
+
+</body>
+</html>

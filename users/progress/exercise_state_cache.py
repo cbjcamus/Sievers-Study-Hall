@@ -1,4 +1,4 @@
-from flask import g
+from flask import g, has_app_context
 
 from users.users.models import UserExerciseState
 
@@ -29,3 +29,9 @@ def get_user_exercise_states(user_id):
         g._exercise_state_cache = cache
 
     return cache["states"]
+
+
+def invalidate_user_exercise_states_cache():
+    """Clear the per-request exercise state cache after a DB write."""
+    if has_app_context() and hasattr(g, "_exercise_state_cache"):
+        delattr(g, "_exercise_state_cache")

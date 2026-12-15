@@ -1,9 +1,8 @@
 from flask_login import current_user
 
 from data.data_processing.data_loading import load_data_exercise
-
+from users.session.session_init import init_session_key
 from users.users.models import UserExerciseState
-from users.session_management.verification_session import init_session_key
 
 
 def pick_a_question(session, unit, exercise):

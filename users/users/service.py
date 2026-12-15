@@ -1,11 +1,11 @@
 from __future__ import annotations
+
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from hashlib import sha1
 from typing import Dict, List, Tuple
 
-from users.users.models import db, UserExerciseState
-
+from users.users.models import UserExerciseState, db
 
 # ---------- IDs / hashing ----------
 
