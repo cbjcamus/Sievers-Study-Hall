@@ -1,7 +1,8 @@
 import os
-from enum import StrEnum
 
 import pandas as pd
+
+from data.data_processing.units import StrEnum
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EXERCISES_PATH = os.path.join(BASE_DIR, "datasets/other", "exercises.csv")
