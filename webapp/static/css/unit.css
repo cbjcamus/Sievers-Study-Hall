@@ -1,8 +1,8 @@
 .exercise-table {
-    width: calc(100% + 20px);
+    width: 100%;
     table-layout: fixed;
     border-collapse: collapse;
-    margin: -10px -10px 0;
+    margin: 0;
 }
 
 .exercise-table td {
@@ -11,25 +11,29 @@
 }
 
 .exercise-table td:nth-child(1) {
-    width: 15%;
+    width: 18%;
     white-space: nowrap;
 }
 
 .exercise-table td:nth-child(2) {
-    width: 10%;
+    width: 9%;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 .exercise-table td:nth-child(3) {
-    width: 5%;
-    text-align: left;
+    width: 36px;
+    text-align: center;
 }
 
 .exercise-table td:nth-child(4) {
-    width: 10%;
+    width: 9%;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 .exercise-table td:nth-child(5) {
-    width: 60%;
+    width: auto;
 }
 
 .exercise-row {
@@ -39,6 +43,11 @@
 
 .exercise-row:hover {
     background-color: var(--row-hover-bg);
+}
+
+.exercise-separator td {
+    height: 12px;
+    padding: 0;
 }
 
 .exercise-link {
@@ -62,11 +71,24 @@
     .exercise-row {
         display: grid;
         width: 100%;
-        grid-template-columns: 120px 1fr 25px 55px;
-        box-sizing: border-box;
+        grid-template-columns: 1fr 48px 44px 26px;
         align-items: center;
-        row-gap: 6px;
-        padding: 10px 5px;
+        column-gap: 8px;
+        row-gap: 4px;
+        padding: 10px 6px;
+    }
+
+    .exercise-row + .exercise-row {
+        border-top: 1px solid var(--row-hover-bg);
+    }
+
+    .exercise-separator {
+        display: block;
+    }
+
+    .exercise-separator td {
+        display: block;
+        height: 10px;
     }
 
     .exercise-row td {
@@ -87,19 +109,23 @@
         grid-column: 2;
         grid-row: 1;
         white-space: nowrap;
+        text-align: right;
+        color: var(--text-muted);
     }
 
     /* Refresh */
     .exercise-row td:nth-child(3) {
-        grid-column: 3;
+        grid-column: 4;
         grid-row: 1;
+        text-align: center;
     }
 
     /* Score */
     .exercise-row td:nth-child(4) {
-        grid-column: 4;
+        grid-column: 3;
         grid-row: 1;
         white-space: nowrap;
+        text-align: right;
     }
 
     /* Description */
@@ -107,5 +133,7 @@
         grid-column: 1 / -1;
         grid-row: 2;
         white-space: normal;
+        color: var(--text-muted);
+        font-size: 0.95em;
     }
 }

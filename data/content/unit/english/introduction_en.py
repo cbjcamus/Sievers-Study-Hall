@@ -113,9 +113,6 @@ INTRODUCTION_EN = {
         "<br><br>I hated that in French when I was a kid and it's even worse in German."
         "<br><br>If it was up to me, Adjective Declensions wouldn't start before level C1."
     ,
-    Unit.adjektive_konjunktionen:
-        "Conjunctions and constructions for adjectives such as <i>wie</i>, <i>als</i> and <i>so</i>."
-    ,
 
     Unit.verben:
         "English to German verb translation exercises in addition to writing exercises up to level C1."

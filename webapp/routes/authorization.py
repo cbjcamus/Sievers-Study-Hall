@@ -1,3 +1,6 @@
+import hashlib
+import hmac
+
 from flask import (
     current_app,
     flash,
@@ -9,6 +12,7 @@ from flask import (
 )
 from flask_login import current_user, login_required, login_user, logout_user
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
+from sqlalchemy.exc import SQLAlchemyError
 
 from users.progress.register_update import (
     clean_session_after_signing_up,
@@ -20,20 +24,28 @@ from webapp.i18n import t
 from webapp.logging.email_notifications import send_password_reset_email
 from webapp.logging.logging import log_new_signup
 
-from . import routes_bp
+from . import routes_bp, safe_redirect_target
 
 RESET_SALT = "password-reset"  # just a constant string
+
 
 def _make_serializer():
     # uses your Flask SECRET_KEY
     return URLSafeTimedSerializer(current_app.config["SECRET_KEY"])
 
+
+def _password_fingerprint(user) -> str:
+    return hashlib.sha256((user.password_hash or "").encode("utf-8")).hexdigest()[:16]
+
+
 def generate_reset_token(user):
+    """Create a timed reset token embedding a password-hash fingerprint so the link auto-invalidates once the password changes."""
     s = _make_serializer()
-    # encode user id (or email); id is fine
-    return s.dumps({"uid": user.id}, salt=RESET_SALT)
+    return s.dumps({"uid": user.id, "pw": _password_fingerprint(user)}, salt=RESET_SALT)
+
 
 def verify_reset_token(token, max_age_seconds=3600):
+    """Validate a reset token's signature, expiry, and current password-hash fingerprint; return the `User` or None."""
     s = _make_serializer()
     try:
         data = s.loads(token, salt=RESET_SALT, max_age=max_age_seconds)
@@ -42,7 +54,13 @@ def verify_reset_token(token, max_age_seconds=3600):
     except BadSignature:
         return None
     uid = data.get("uid")
-    return User.query.get(uid)
+    pw_fp = data.get("pw")
+    if uid is None or not isinstance(pw_fp, str):
+        return None
+    user = db.session.get(User, uid)
+    if not user or not hmac.compare_digest(pw_fp, _password_fingerprint(user)):
+        return None
+    return user
 
 
 # --- Forgot password: request form ---
@@ -117,12 +135,12 @@ def signin():
             return redirect(url_for("routes.signin"))
 
         login_user(user, remember=remember)
-        next_url = request.args.get("next") or url_for("routes.home")
+        next_url = safe_redirect_target(request.args.get("next"), url_for("routes.home"))
 
         try:
             get_or_create_settings(current_user.id)
-        except Exception:
-            pass
+        except SQLAlchemyError:
+            current_app.logger.warning("Could not initialize user settings", exc_info=True)
 
         return redirect(next_url)
 
@@ -131,6 +149,7 @@ def signin():
 
 @routes_bp.route("/signup", methods=["GET", "POST"])
 def signup():
+    """Register a new user, log them in, migrate any anonymous session progress into the DB, and clear session progress keys."""
     if current_user.is_authenticated:
         return redirect(url_for("routes.settings"))
 
@@ -162,8 +181,8 @@ def signup():
 
         try:
             get_or_create_settings(current_user.id)
-        except Exception:
-            pass
+        except SQLAlchemyError:
+            current_app.logger.warning("Could not initialize user settings", exc_info=True)
 
         return redirect(url_for("routes.home"))
 

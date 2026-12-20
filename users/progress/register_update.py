@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+import time
+from datetime import UTC, datetime
 
 from flask_login import current_user
 
@@ -9,6 +10,34 @@ from users.progress.exercise_state_cache import invalidate_user_exercise_states_
 from users.progress.score import compute_score
 from users.session.session_init import init_session_key, is_key_in_exercise
 from users.users.models import UserExerciseState, db
+
+
+def _track_unfinished_exercise(session, unit, ex_int):
+    """Record (unit, exercise) in FIFO order for anonymous session eviction."""
+    unfinished = list(session.get("unfinished_exercise") or [])
+    if not any(
+        isinstance(item, (list, tuple)) and len(item) == 2 and item[0] == unit and int(item[1]) == ex_int
+        for item in unfinished
+    ):
+        unfinished.append([unit, ex_int])
+        session["unfinished_exercise"] = unfinished
+
+
+def _remove_unfinished_exercise(session, unit, ex_int):
+    """Remove all list/tuple occurrences of (unit, exercise) from unfinished_exercise."""
+    unfinished = session.get("unfinished_exercise")
+    if not unfinished:
+        return
+    session["unfinished_exercise"] = [
+        item
+        for item in unfinished
+        if not (
+            isinstance(item, (list, tuple))
+            and len(item) == 2
+            and item[0] == unit
+            and int(item[1]) == ex_int
+        )
+    ]
 
 
 def _get_or_create_exercise_state(user_id, unit, ex_int):
@@ -22,7 +51,7 @@ def _get_or_create_exercise_state(user_id, unit, ex_int):
 
 
 def _commit_exercise_state(row, next_state, completed_at=None):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     row.state = next_state
     row.updated_at = now
     if completed_at is not None:
@@ -47,7 +76,7 @@ def register_progress(session, unit, exercise, nr):
     if current_user.is_authenticated:
         row = _get_or_create_exercise_state(current_user.id, unit, ex_int)
         s = row.state or {}
-        correct_nrs = set(int(n) for n in s.get("correct_nrs", []))
+        correct_nrs = {int(n) for n in s.get("correct_nrs", [])}
         incorrect = {int(k): v for k, v in (s.get("incorrect") or {}).items()}
 
         correct_nrs.add(nr_int)
@@ -66,6 +95,9 @@ def register_progress(session, unit, exercise, nr):
 
     init_session_key(session, unit, exercise, "progress")
     session[unit][str(exercise)]["progress"].append(nr)
+    _track_unfinished_exercise(session, unit, ex_int)
+    session["last_unfinished"] = {"unit": unit, "exercise": ex_int, "ts": int(time.time())}
+    session.modified = True
 
 
 def register_incorrect_answer(
@@ -122,6 +154,9 @@ def register_incorrect_answer(
 
     init_session_key(session, unit, exercise, "falses")
     session[unit][str(exercise)]["falses"].append(nr)
+    _track_unfinished_exercise(session, unit, ex_int)
+    session["last_unfinished"] = {"unit": unit, "exercise": ex_int, "ts": int(time.time())}
+    session.modified = True
 
 
 def register_result(session, unit, exercise, feedback):
@@ -149,15 +184,13 @@ def register_result(session, unit, exercise, feedback):
         _commit_exercise_state(
             row,
             next_state,
-            completed_at=datetime.now(timezone.utc),
+            completed_at=datetime.now(UTC),
         )
 
         if unit in session and ex_str in session[unit]:
             for key in ("progress", "falses", "incorrect_answer", "result"):
                 session[unit][ex_str].pop(key, None)
-        session.setdefault("unfinished_exercise", [])
-        if (unit, ex_int) in session["unfinished_exercise"]:
-            session["unfinished_exercise"].remove((unit, ex_int))
+        _remove_unfinished_exercise(session, unit, ex_int)
         session.modified = True
         return score_final
 
@@ -171,8 +204,15 @@ def register_result(session, unit, exercise, feedback):
         if is_key_in_exercise(session, unit, exercise, key):
             del session[unit][str(exercise)][key]
 
-    if (unit, exercise) in session["unfinished_exercise"]:
-        session["unfinished_exercise"].remove((unit, exercise))
+    _remove_unfinished_exercise(session, unit, ex_int)
+
+    last_unfinished = session.get("last_unfinished")
+    if (
+        isinstance(last_unfinished, dict)
+        and last_unfinished.get("unit") == unit
+        and last_unfinished.get("exercise") == ex_int
+    ):
+        session.pop("last_unfinished", None)
 
     session.modified = True
     return score_exercise
@@ -243,3 +283,4 @@ def clean_session_after_signing_up(session):
         session.pop(unit, None)
 
     session.pop("unfinished_exercise", None)
+    session.pop("last_unfinished", None)

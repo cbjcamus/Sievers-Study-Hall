@@ -7,14 +7,14 @@
     {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-15-2') }}">
+          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-20-3') }}">
     <script src="{{ url_for('static', filename='js/exercise/answer-input.js', v='2026-12-14-1') }}" defer></script>
 </head>
 
 {% from "macros/render_title.html" import render_title with context %}
 {% from "macros/render_feedback.html" import render_feedback %}
 {% from "macros/button.html" import display_back_button %}
-{% from "macros/exercise.html" import render_guidance_modal, render_question_counter, render_clearance_popup %}
+{% from "macros/exercise.html" import render_guidance_modal, render_question_counter %}
 
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -22,7 +22,7 @@
 
     {{ render_title(unit_name) }}
 
-    <h2 class="exercise-title">{{ t("exercise.title_with_number", exercise=exercise) }}</h2>
+    <h2 class="exercise-title">{% if is_isolation_mixed %}{{ t(mixed_title_key, level=level_exercise) }}{% else %}{{ t("exercise.title_with_number", exercise=exercise) }}{% endif %}</h2>
 
     {% if instruction_text %}
         <div class="instruction-container">
@@ -39,6 +39,9 @@
 
         <form action="{{ url_for('routes.check_answer', unit=unit, exercise=exercise) }}" method="post">
             <input type="hidden" name="nr" value="{{ nr }}">
+            {% if is_isolation_mixed %}
+                <input type="hidden" name="question_exercise" value="{{ question_exercise }}">
+            {% endif %}
 
             {% if exercise_is_input %}
                 <input type="text"
@@ -155,12 +158,12 @@
             </div>
         {% endif %}
 
-        {{ render_guidance_modal(guidance, container_style="position:absolute; bottom:12px; left:14px; z-index:50;") }}
+        {{ render_guidance_modal(guidance) }}
 
     </div>
 
-    {{ render_feedback(unit, exercise, is_feedback_box, result, feedback_message, user_answer, correction,
-    current_user, False, icon_full, icon_empty, icon_flag, question_id=previous_question_id) }}
+    {{ render_feedback(unit, feedback_exercise, is_feedback_box, result, feedback_message, user_answer, correction,
+    current_user, False, icon_full, icon_empty, icon_flag, question_id=previous_question_id, level=level_exercise) }}
 
     <script src="{{ url_for('static', filename='js/exercise/flags.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/exercise/bookmarks.js') }}" defer></script>
@@ -175,7 +178,7 @@
         {% endif %}
     {% endwith %}
 
-    {{ render_question_counter(unit, exercise, answered_questions, total_questions) }}
+    {{ render_question_counter(unit, exercise, answered_questions, total_questions, reset_pool=is_isolation_mixed) }}
 
     {% if proverb %}
         <div class="proverb-container">
@@ -184,8 +187,6 @@
     {% endif %}
 
     {{ display_back_button(unit_url_path, level_exercise, unit, unit_name) }}
-
-    {{ render_clearance_popup(clearance_popup_title, clearance_popup_text) }}
 
     <script src="{{ url_for('static', filename='js/exercise/guidance.js') }}" defer></script>
 

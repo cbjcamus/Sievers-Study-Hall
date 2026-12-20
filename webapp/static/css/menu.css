@@ -1,29 +1,40 @@
 /* ==========================================================================
-   Settings Table & Toggle Switch
+   Settings Rows & Toggle Switch
    ========================================================================== */
 
-.settings-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+.section.no-border:has(.settings-list) {
+    margin: 16px auto;
 }
 
-.settings-table td {
-    padding: 10px;
-    text-align: left;
+.section.no-border:has(.settings-list) h2 {
+    margin: 0 0 8px;
 }
 
-.settings-table td:nth-child(1) {
-    width: 10%;
+.settings-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.settings-table td:nth-child(2) {
-    width: 90%;
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.setting-label {
+    cursor: pointer;
+    flex: 1;
 }
 
 .switch {
     position: relative;
     display: inline-block;
+    flex-shrink: 0;
     width: 48px;
     height: 27px;
 }
@@ -67,24 +78,79 @@ input:checked + .slider::before {
    Progress Table
    ========================================================================== */
 
+.progress-section {
+    max-width: 600px;
+}
+
 .progress-table {
+    width: 100%;
     border-collapse: collapse;
-    margin-top: -10px;
-    margin-left: -10px;
+    margin: 0;
 }
 
 .progress-table td {
-    padding: 15px 10px;
+    padding: 10px 8px;
     text-align: left;
+    vertical-align: middle;
 }
 
-.progress-table td a.button {
-    display: inline-block;
-    hyphens: auto;
-    width: 90%;
-    min-width: 120px;
-    max-width: 180px;
+.progress-summary-table td:nth-child(1) {
+    width: 1%;
+    white-space: nowrap;
+    padding-right: 24px;
+}
+
+.progress-exercises-table {
+    table-layout: fixed;
+}
+
+.progress-exercises-table td:nth-child(1) {
+    width: 48%;
+}
+
+.progress-exercises-table td:nth-child(2) {
+    width: 12%;
+    white-space: nowrap;
     text-align: center;
+}
+
+.progress-exercises-table td:nth-child(3) {
+    width: 16%;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-exercises-table td:nth-child(4) {
+    width: 10%;
+    text-align: center;
+}
+
+.progress-exercises-table td:nth-child(5) {
+    width: 14%;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.progress-row:hover {
+    background-color: var(--row-hover-bg);
+}
+
+.progress-row-link {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.progress-table .refresh-button {
+    font-size: 1.2rem;
+    line-height: 1;
 }
 
 /* ==========================================================================
@@ -112,4 +178,162 @@ input:checked + .slider::before {
 .resources-meta {
     opacity: 0.85;
     font-size: 0.95em;
+}
+
+/* ==========================================================================
+   Contact Form
+   ========================================================================== */
+
+.contact-form {
+    margin: 14px 0 18px;
+    max-width: 560px;
+}
+
+.contact-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.contact-field label {
+    font-size: 15px;
+}
+
+.contact-input,
+.contact-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    border-radius: var(--btn-radius);
+    border: var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.contact-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.contact-submit {
+    padding: 8px 16px;
+}
+
+.contact-feedback {
+    max-width: 560px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: var(--btn-radius);
+}
+
+.contact-feedback-success {
+    background-color: var(--feedback-correct-bg);
+    border: var(--feedback-correct-border);
+}
+
+.contact-feedback-error {
+    background-color: var(--feedback-incorrect-bg);
+    border: var(--feedback-incorrect-border);
+}
+
+@media (max-width: 768px) {
+    .progress-summary-table,
+    .progress-summary-table tbody,
+    .progress-exercises-table,
+    .progress-exercises-table tbody,
+    .resources-table,
+    .resources-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .progress-summary-table tr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 6px;
+    }
+
+    .progress-summary-table tr + tr {
+        border-top: 1px solid var(--row-hover-bg);
+    }
+
+    .progress-summary-table td {
+        display: block;
+        width: auto !important;
+        padding: 0 !important;
+    }
+
+    .progress-summary-table td:nth-child(2) {
+        text-align: right;
+        color: var(--text-muted);
+    }
+
+    .progress-exercises-table tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto auto;
+        align-items: center;
+        column-gap: 10px;
+        row-gap: 4px;
+        padding: 10px 6px;
+    }
+
+    .progress-exercises-table tr + tr {
+        border-top: 1px solid var(--row-hover-bg);
+    }
+
+    .progress-exercises-table td {
+        display: block;
+        width: auto !important;
+        padding: 0;
+    }
+
+    .progress-exercises-table td:nth-child(1) {
+        grid-column: 1 / -1;
+    }
+
+    .progress-exercises-table td:nth-child(2) {
+        text-align: left;
+    }
+
+    .progress-exercises-table td:nth-child(2),
+    .progress-exercises-table td:nth-child(3),
+    .progress-exercises-table td:nth-child(5) {
+        color: var(--text-muted);
+        font-size: 0.95em;
+    }
+
+    .progress-exercises-table td:nth-child(3),
+    .progress-exercises-table td:nth-child(5) {
+        text-align: right;
+    }
+
+    .resources-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 0;
+    }
+
+    .resources-table td {
+        display: block;
+        padding: 0;
+    }
 }

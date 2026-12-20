@@ -2,9 +2,26 @@ from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from flask import Blueprint, redirect, request, session, url_for
 
-from webapp.i18n import LANG_CODES, dict_key_for, get_lang_code  # noqa: E402
+from webapp.i18n import LANG_CODES, dict_key_for, get_lang_code
 
 routes_bp = Blueprint("routes", __name__)
+
+
+def safe_redirect_target(target: str | None, fallback: str) -> str:
+    """Return target only if it is a safe relative or same-host HTTP(S) URL."""
+    if not target or not isinstance(target, str):
+        return fallback
+    cleaned = target.strip()
+    if not cleaned or "\\" in cleaned or any(ord(ch) < 32 for ch in cleaned):
+        return fallback
+    parsed = urlparse(cleaned)
+    if parsed.scheme and parsed.scheme not in {"http", "https"}:
+        return fallback
+    if parsed.netloc and parsed.netloc != request.host:
+        return fallback
+    if not parsed.scheme and not parsed.netloc and not cleaned.startswith("/"):
+        return fallback
+    return cleaned
 
 
 @routes_bp.app_context_processor
@@ -24,8 +41,9 @@ def set_lang(code):
     # Keep the user's language preference in the session
     session["lang"] = code
 
-    # Return to the page the user came from
-    target = request.referrer or url_for("routes.home", _external=True)
+    # Return to the page the user came from (same-host only)
+    fallback = url_for("routes.home")
+    target = safe_redirect_target(request.referrer, fallback)
 
     # Add/replace ?lang=xx while preserving other query parameters
     parsed = urlparse(target)
@@ -38,7 +56,7 @@ def set_lang(code):
 
 
 # Import submodules so their route decorators run
-from . import (  # noqa: E402,F401
+from . import (  # noqa: F401
     authorization,
     background,
     bookmarks,

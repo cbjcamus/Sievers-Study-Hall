@@ -6,7 +6,7 @@
     {% from "macros/header.html" import header %}
     {{ header(noindex=True) }}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/authorization.css', v='2026-12-15-1') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/authorization.css', v='2026-12-20-3') }}">
 </head>
 
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
@@ -19,25 +19,29 @@
 
     {{ render_flashes() }}
 
-    <h2>{{ t("auth.create_account") }}</h2>
+    <div class="auth-card">
+        <h2>{{ t("auth.create_account") }}</h2>
 
-    <form method="post" action="{{ url_for('routes.signup') }}" autocomplete="off">
-        <label for="email">{{ t("auth.email_label") }}</label>
-        <br>
-        <input id="email" name="email" type="email" class="input-authorization" required autofocus>
-        <br><br>
-        <label for="password">{{ t("auth.password_min_label") }}</label>
-        <br>
-        <input id="password" name="password" type="password" minlength="8" class="input-authorization" required>
-        <br><br>
-        <label for="password2">{{ t("auth.confirm_password") }}</label>
-        <br>
-        <input id="password2" name="password2" type="password" minlength="8" class="input-authorization" required>
-        <br><br>
-        <button type="submit" class="button">{{ t("auth.sign_up_button") }}</button>
-    </form>
+        <form method="post" action="{{ url_for('routes.signup') }}" class="auth-form" autocomplete="off">
+            <div class="auth-field">
+                <label for="email">{{ t("auth.email_label") }}</label>
+                <input id="email" name="email" type="email" class="input-authorization" required autofocus>
+            </div>
+            <div class="auth-field">
+                <label for="password">{{ t("auth.password_min_label") }}</label>
+                <input id="password" name="password" type="password" minlength="8" class="input-authorization" required>
+            </div>
+            <div class="auth-field">
+                <label for="password2">{{ t("auth.confirm_password") }}</label>
+                <input id="password2" name="password2" type="password" minlength="8" class="input-authorization" required>
+            </div>
+            <button type="submit" class="button auth-submit">{{ t("auth.sign_up_button") }}</button>
+        </form>
+    </div>
 
-    <p>{{ t("auth.already_have_account") }} <a href="{{ url_for('routes.signin') }}">{{ t("auth.sign_in_button") }}</a>.</p>
+    <div class="auth-links">
+        <p>{{ t("auth.already_have_account") }} <a href="{{ url_for('routes.signin') }}">{{ t("auth.sign_in_button") }}</a>.</p>
+    </div>
 
     {{ display_homepage_button(homepage) }}
 

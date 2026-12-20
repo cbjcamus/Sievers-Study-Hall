@@ -57,6 +57,20 @@
     "homepage": "Homepage",
     "menu": "Menu"
   },
+  "contact": {
+    "email_label": "Your email",
+    "email_placeholder": "you@example.com",
+    "error_email_invalid": "Please enter a valid email address.",
+    "error_email_required": "Please enter your email address.",
+    "error_message_required": "Please enter a message.",
+    "error_message_too_long": "Your message is too long (maximum {max_length} characters).",
+    "error_rate_limit": "You have sent too many messages recently. Please wait a moment and try again.",
+    "error_send_failed": "Could not send your message right now. Please try again later.",
+    "message_label": "Message",
+    "message_placeholder": "Write your message here…",
+    "submit_button": "Send message",
+    "success": "Thank you! Your message has been sent."
+  },
   "email": {
     "reset_body": "Hello,\n\nClick the link to reset your password:\n{reset_url}\n\nThis link expires in 1 hour.\n\n— Sievers Study Hall",
     "reset_subject": "Reset your Sievers Study Hall password"
@@ -67,7 +81,7 @@
   },
   "exercise": {
     "additional_help": "Additional Support",
-    "consult_faq": "For additional support, consult the <a href=\"https://sieversstudyhall.substack.com/p/faq\" target=\"_blank\">FAQ</a> or send me an email at sieversstudyhall@gmail.com",
+    "consult_faq": "For additional support, consult the <a href=\"https://sieversstudyhall.substack.com/p/faq\" target=\"_blank\" rel=\"noopener noreferrer\">FAQ</a> or use the <a href=\"{contact_url}\">contact form</a>.",
     "enter_answer_here": "Enter your answer here",
     "help_tooltip": "Help",
     "hint_tooltip": "Show a hint",
@@ -80,6 +94,8 @@
     "score_tooltip": "Your score for Exercise {exercise}",
     "show_words": "Show words",
     "submit": "Submit",
+    "title_isolation_mixed": "{level} Isolation Mixed",
+    "title_short_writing_mixed": "{level} Short Writing Mixed",
     "title_with_number": "Exercise {exercise}"
   },
   "exercise_completed": {
@@ -107,6 +123,9 @@
     "tooltip": "Flag this answer as having an error"
   },
   "home": {
+    "resume_continue": "Continue",
+    "resume_dismiss": "Dismiss",
+    "resume_heading": "Continue where you left off",
     "section_adjectives": "Adjectives",
     "section_articles": "Articles, Pronouns, and Cases",
     "section_conjugation": "Conjugation",
@@ -168,6 +187,14 @@
     "learning_material_prepositions_url": "https://sieversstudyhall.substack.com/p/basic-german-prepositions-uses-up",
     "meta": "Download free German Anki flashcard decks (A1–B2) and learning resources from Sievers Study Hall.",
     "page_title": "Resources – Practice German Grammar for Free",
+    "sources_goethe": "Official vocabulary lists at A1, A2, and B1 levels from the <a href=\"https://www.goethe.de/\" target=\"_blank\" rel=\"noopener noreferrer\">Goethe-Institut</a>.",
+    "sources_heading": "Sources & Credits",
+    "sources_intro": "Websites and resources used to build Sievers Study Hall:",
+    "sources_lubricated_horse": "Thanks to Reddit user <a href=\"https://www.reddit.com/user/lubricated-horse/\" target=\"_blank\" rel=\"noopener noreferrer\">lubricated-horse</a> for a list of verbs sorted by frequency (<a href=\"https://www.reddit.com/r/German/comments/6gbcnv/500_verbs_sorted_by_frequency_from_tv/\" target=\"_blank\" rel=\"noopener noreferrer\">link</a>).",
+    "sources_olesen": "<a href=\"https://www.olesentuition.co.uk/german-language-blog\" target=\"_blank\" rel=\"noopener noreferrer\">Olesen Tuition</a> – German language blog.",
+    "sources_tubbiefox": "Thanks to Reddit user <a href=\"https://www.reddit.com/r/German/comments/og7e7s/update_heres_the_transcript_of_the_1781_mostused/\" target=\"_blank\" rel=\"noopener noreferrer\">Tubbiefox</a> for a list of adverbs, adjectives, and verbs sorted by frequency (<a href=\"https://docs.google.com/spreadsheets/d/1r9HwvVpo35MFxnJ_5W6RKlDfx5VzmQVcnpJTgrNUY9I/edit?gid=1814339112#gid=1814339112\" target=\"_blank\" rel=\"noopener noreferrer\">link</a>).",
+    "sources_verben": "<a href=\"https://verben.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Verben.org</a> – German verb lists and conjugations.",
+    "sources_wikiquote": "German proverbs come from <a href=\"https://en.wikiquote.org/wiki/German_proverbs\" target=\"_blank\" rel=\"noopener noreferrer\">Wikiquote</a>.",
     "title": "Resources"
   },
   "settings": {
@@ -177,6 +204,10 @@
     "instruction_desc": "Show the instruction page before starting an exercise",
     "instruction_heading": "Instruction Page",
     "meta": "Customize your Sievers Study Hall learning preferences.",
+    "mix_exercises_heading": "Mix Exercises",
+    "mix_isolation_desc": "Mix unanswered questions from all isolation exercises of the same unit and level",
+    "mix_isolation_heading": "Mix Isolation Exercises",
+    "mix_short_writing_desc": "Mix unanswered questions from all short-writing exercises of the same unit and level",
     "newsletter_button": "Subscribe to the newsletter",
     "newsletter_desc": "To stay up-to-date and receive the latest news in your inbox, subscribe to the Substack newsletter.",
     "newsletter_heading": "News and Updates",

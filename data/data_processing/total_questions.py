@@ -47,8 +47,8 @@ def compute_total_questions(unit, exercise=None):
 
     else:
         total_questions = 0
-        for exercise in range(0, highest_exercise_per_unit[unit] + 1):
-            data = load_data_exercise(unit, exercise)
+        for ex_num in range(highest_exercise_per_unit[unit] + 1):
+            data = load_data_exercise(unit, ex_num)
             total_questions = total_questions + len(data)
 
     return total_questions

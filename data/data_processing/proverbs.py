@@ -6,7 +6,7 @@ import pandas as pd
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PROVERBS_PATH = os.path.join(BASE_DIR, "datasets/other", "proverbs.csv")
 
-df_proverbs = pd.read_csv(PROVERBS_PATH)
+df_proverbs = pd.read_csv(PROVERBS_PATH, keep_default_na=False)
 
 
 def get_text_proverb(language):
@@ -25,13 +25,15 @@ def get_text_proverb(language):
         str or None: HTML-formatted proverb formatted_proverb or None.
     """
     proverb = get_random_proverb()
+    if proverb is None:
+        return None
     random_number = random.random()
 
     if random_number > 0.9:
         formatted_proverb = (
             f"<b>{change_color(text='Proverb', color='#DAA520')}</b>"
-            f"<br><br>{proverb['german']}"
-            f"<br><br><i>{proverb[language]}</i>")
+            f"<br><br>{proverb.get('german', '')}"
+            f"<br><br><i>{proverb.get(language, '')}</i>")
         return formatted_proverb
     else:
         return None
@@ -42,8 +44,10 @@ def get_random_proverb():
     Randomly selects and returns a single proverb from the global 'proverbs' DataFrame.
 
     Returns:
-        pandas.Series: A single row representing a proverb with its associated data.
+        pandas.Series or None: A single row representing a proverb with its associated data.
     """
+    if df_proverbs.empty:
+        return None
     proverb = df_proverbs.sample(1).iloc[0]
     return proverb
 

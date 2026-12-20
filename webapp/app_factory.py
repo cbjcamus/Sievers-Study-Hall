@@ -17,7 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 @login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    return db.session.get(User, int(user_id))
 
 
 def create_app(
@@ -26,6 +26,7 @@ def create_app(
     *,
     with_migrate: bool = False,
     generate_anki: bool = True,
+    secure_cookies: bool = False,
 ) -> Flask:
     """Create and configure the Flask application."""
     app = Flask(
@@ -50,6 +51,12 @@ def create_app(
 
     app.config["SESSION_PERMANENT"] = True
     app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = secure_cookies
+    app.config["REMEMBER_COOKIE_HTTPONLY"] = True
+    app.config["REMEMBER_COOKIE_SAMESITE"] = "Lax"
+    app.config["REMEMBER_COOKIE_SECURE"] = secure_cookies
 
     mail.init_app(app)
     db.init_app(app)

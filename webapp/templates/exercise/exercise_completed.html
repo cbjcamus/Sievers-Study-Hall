@@ -7,7 +7,7 @@
     {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-15-2') }}">
+          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-20-3') }}">
 </head>
 
 {% from "macros/render_title.html" import render_title with context %}
@@ -19,14 +19,18 @@
 
     {{ render_title(unit_name) }}
 
-    <h2 class="exercise-title">{{ t("exercise.title_with_number", exercise=exercise) }}</h2>
+    <h2 class="exercise-title">{% if is_isolation_mixed %}{{ t(mixed_title_key, level=level_exercise) }}{% else %}{{ t("exercise.title_with_number", exercise=exercise) }}{% endif %}</h2>
 
     <div class="completion-summary">
         <p>{{ t("exercise_completed.all_answered") }}</p>
 
         <p>
             {{ t("exercise_completed.score_summary") }}
-            {{ score(session, unit, exercise=exercise) }}.
+            {% if is_isolation_mixed %}
+                {{ pool_score }}.
+            {% else %}
+                {{ score(session, unit, exercise=exercise) }}.
+            {% endif %}
         </p>
     </div>
 
@@ -36,18 +40,19 @@
 
             {{ render_feedback(
                 unit=unit,
-                exercise=exercise,
+                exercise=feedback_exercise,
                 is_feedback_box=is_feedback_box,
                 result=result,
                 feedback_message=feedback_message,
                 user_answer=user_answer,
-                correction=format_correction(unit, exercise, language, result, user_answer, previous_question),
+                correction=last_question_correction,
                 current_user=current_user,
                 force_full_bookmark=False,
                 icon_full=icon_full,
                 icon_empty=icon_empty,
                 icon_flag=icon_flag,
                 question_id=previous_question_id,
+                level=level_exercise,
             ) }}
         </div>
     {% endif %}
@@ -81,7 +86,7 @@
             {% for i in range(number_of_incorrect_answers) %}
                 {{ render_feedback(
                     unit=unit,
-                    exercise=exercise,
+                    exercise=incorrect_exercises[i],
                     is_feedback_box=is_feedback_box,
                     result='incorrect',
                     feedback_message=feedbacks[i],
@@ -93,6 +98,7 @@
                     icon_empty=icon_empty,
                     icon_flag=icon_flag,
                     question_id=incorrect_question_ids[i],
+                    level=level_exercise,
                 ) }}
             {% endfor %}
         </div>
@@ -117,6 +123,9 @@
                 {{ t("exercise.refresh") }} &#8634;
             </button>
             <input type="hidden" name="guidance" value="true">
+            {% if is_isolation_mixed %}
+                <input type="hidden" name="reset_pool" value="true">
+            {% endif %}
         </form>
     </div>
 

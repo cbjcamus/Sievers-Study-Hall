@@ -70,7 +70,7 @@
 
 
 {% macro render_feedback(unit, exercise, is_feedback_box, result, feedback_message, user_answer,
-correction, current_user, force_full_bookmark, icon_full, icon_empty, icon_flag, bookmark_id=none, question_id=none) %}
+correction, current_user, force_full_bookmark, icon_full, icon_empty, icon_flag, bookmark_id=none, question_id=none, level="", is_bookmarked=false) %}
 
     {% if is_feedback_box and result %}
         {% if result == 'correct' %}
@@ -83,7 +83,7 @@ correction, current_user, force_full_bookmark, icon_full, icon_empty, icon_flag,
                 {{ _render_flag_form(unit, exercise, feedback_message, user_answer, result, icon_flag, question_id) }}
                 {{ _render_bookmark_form(unit, exercise, result, user_answer, feedback_message, current_user,
                     force_full_bookmark, icon_full, icon_empty, bookmark_id, question_id,
-                    level=level | default(''), is_bookmarked=is_bookmarked | default(false)) }}
+                    level=level, is_bookmarked=is_bookmarked) }}
             </div>
 
         {% else %}
@@ -98,7 +98,7 @@ correction, current_user, force_full_bookmark, icon_full, icon_empty, icon_flag,
                 {{ _render_flag_form(unit, exercise, feedback_message, user_answer, result, icon_flag, question_id) }}
                 {{ _render_bookmark_form(unit, exercise, result, user_answer, feedback_message, current_user,
                     force_full_bookmark, icon_full, icon_empty, bookmark_id, question_id,
-                    level=level | default(''), is_bookmarked=is_bookmarked | default(false)) }}
+                    level=level, is_bookmarked=is_bookmarked) }}
             </div>
         {% endif %}
     {% endif %}

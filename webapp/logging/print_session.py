@@ -29,7 +29,6 @@ def print_complete_session(session):
                 print(unit, exercise, value)
         else:
             print(key, session[key])
-    return
 
 
 def print_user_info_from_db():
@@ -90,6 +89,6 @@ def session_size(session):
         int: The size of the session in bytes.
     """
     session_data = dict(session)
-    session_json = json.dumps(session_data)
+    session_json = json.dumps(session_data, default=str)
     size_in_bytes = len(session_json.encode('utf-8'))
     return size_in_bytes

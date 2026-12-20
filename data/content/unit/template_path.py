@@ -28,7 +28,6 @@ TEMPLATE_PATH = {
     Unit.adjektive: "units/adjektive/adjektive.html",
     Unit.komparativ_superlativ: "units/adjektive/komparativ_superlativ.html",
     Unit.adjektivdeklinationen: "units/adjektive/adjektivdeklinationen.html",
-    Unit.adjektive_konjunktionen: "units/adjektive/adjektive_konjunktionen.html",
 
     Unit.praesens: "units/konjugation/praesens.html",
     Unit.imperativ: "units/konjugation/imperativ.html",

@@ -7,7 +7,7 @@
     {{ header() }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/menu.css', v='2026-12-15-1') }}">
+          href="{{ url_for('static', filename='css/menu.css', v='2026-12-20-2') }}">
 </head>
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -101,6 +101,19 @@
             – {{ t("resources.external_learngerman_desc") }}
             <span class="resources-meta">({{ t("resources.lang_english_only") }})</span>
         </p>
+    </div>
+
+    <div class="section no-border">
+        <h2>{{ t("resources.sources_heading") }}</h2>
+
+        <p>{{ t("resources.sources_intro") }}</p>
+
+        <p>{{ t("resources.sources_lubricated_horse") | safe }}</p>
+        <p>{{ t("resources.sources_tubbiefox") | safe }}</p>
+        <p>{{ t("resources.sources_wikiquote") | safe }}</p>
+        <p>{{ t("resources.sources_verben") | safe }}</p>
+        <p>{{ t("resources.sources_goethe") | safe }}</p>
+        <p>{{ t("resources.sources_olesen") | safe }}</p>
     </div>
 
     {{ display_homepage_button() }}

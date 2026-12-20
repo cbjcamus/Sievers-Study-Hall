@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
@@ -38,11 +38,22 @@ class UserExerciseState(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
     unit = db.Column(db.String(64), nullable=False)
     exercise = db.Column(db.Integer, nullable=False)
-    # Mirrors your session but keyed by stable content hashes (qids); structure example:
-    # { "correct_ids": ["qid1","qid2"], "incorrect": {"qid7": "mein falsches wort"} }
+    # JSON state schema:
+    # {
+    #   "correct_nrs": [1, 2, ...],            # legacy fallback: "correct_ids"
+    #   "incorrect": {"7": {"answer": "...", "translation": "", "cefr_level": "", "commentary": ""}},
+    #                                          # legacy values may be plain strings
+    #   "score": 0.85,                         # present once completed (legacy: "result")
+    #   "total_questions": 20,                 # snapshot recorded on completion
+    # }
     state = db.Column(db.JSON, nullable=False, default=dict)
 
-    updated_at = db.Column(db.DateTime, default=datetime.now(timezone.utc), onupdate=datetime.now(timezone.utc), nullable=False)
+    updated_at = db.Column(
+        db.DateTime,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
+        nullable=False,
+    )
     completed_at = db.Column(db.DateTime, nullable=True)
 
     __table_args__ = (
@@ -67,7 +78,11 @@ class Bookmark(db.Model):
     user_answer = db.Column(db.Text, nullable=True)
     feedback_message = db.Column(db.Text, nullable=False)
 
-    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now(timezone.utc),)
+    created_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=lambda: datetime.now(UTC),
+    )
 
     # relationship back to the user
     user = db.relationship("User",backref=db.backref("bookmarks", lazy="dynamic"))
@@ -82,4 +97,4 @@ class UserUnitHomeProgress(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), primary_key=True)
     unit = db.Column(db.String(100), primary_key=True)
     completed_exercises = db.Column(db.Integer, default=0)
-    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC))

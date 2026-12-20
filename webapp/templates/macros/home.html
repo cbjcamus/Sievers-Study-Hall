@@ -16,13 +16,3 @@
     </tr>
 {% endmacro %}
 
-{% macro render_unit_table_row_not_connected(unit, unit_url_path, unit_name, unit_stars, completed_exercises, highest_exercise) %}
-    <tr>
-        <td><a href="{{ unit_url_path[unit] }}" class="button">{{ unit_name[unit] }}</a></td>
-        <td>{{ unit_stars[unit] | safe }}</td>
-        <td><!-- {{ completed_exercises(session, unit, highest_exercise) }}/{{ highest_exercise[unit] }}--></td>
-        <td></td>
-        <td></td>
-    </tr>
-{% endmacro %}
-

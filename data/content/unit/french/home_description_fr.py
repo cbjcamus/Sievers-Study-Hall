@@ -28,7 +28,6 @@ HOME_DESCRIPTION_FR = {
     Unit.adjektive: "Traductions d'adjectifs allemands",
     Unit.komparativ_superlativ: "Comparatif et superlatif des adjectifs",
     Unit.adjektivdeklinationen: "Déclinaison des adjectifs",
-    Unit.adjektive_konjunktionen: "Conjonctions et constructions avec des adjectifs",
 
     Unit.praesens: "Présent de l'indicatif allemand.",
     Unit.partizip_II: "Participe passé (Partizip II)",

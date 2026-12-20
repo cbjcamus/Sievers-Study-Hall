@@ -7,7 +7,7 @@
     {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-15-2') }}">
+          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-20-3') }}">
 </head>
 
 {% from "macros/render_title.html" import render_title with context %}
@@ -18,7 +18,7 @@
 <div class="exercise-page">
 
     {{ render_title(unit_name) }}
-    <h2 class="exercise-title">{{ t("exercise.title_with_number", exercise=exercise) }}</h2>
+    <h2 class="exercise-title">{% if is_isolation_mixed %}{{ t(mixed_title_key, level=level_exercise) }}{% else %}{{ t("exercise.title_with_number", exercise=exercise) }}{% endif %}</h2>
 
     <div class="guidance-container">
 
@@ -28,7 +28,7 @@
 
         <h2>{{ t("exercise.additional_help") | safe }}</h2>
 
-        <p>{{ t("exercise.consult_faq") | safe }}</p>
+        <p>{{ t("exercise.consult_faq", contact_url=url_for("routes.about", _anchor="contact")) | safe }}</p>
 
         <div class="next-button-container">
             <a href="{{ url_for('routes.exercise_page', unit=unit, exercise=exercise) }}"
@@ -39,7 +39,7 @@
 
     </div>
 
-    {{ render_question_counter(unit, exercise, answered_questions, total_questions, is_guidance=true) }}
+    {{ render_question_counter(unit, exercise, answered_questions, total_questions, is_guidance=true, reset_pool=is_isolation_mixed) }}
 
     {{ display_back_button(unit_url_path, level_exercise, unit, unit_name) }}
 

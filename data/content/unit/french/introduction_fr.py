@@ -118,9 +118,6 @@ INTRODUCTION_FR = {
     Unit.adjektivdeklinationen:
         "Déclensions d'adjectifs dans tous les cas grammaticaux, avec tous les genres et types d'articles."
     ,
-    Unit.adjektive_konjunktionen:
-        "Conjonctions et constructions pour adjectifs tels que <i>wie</i>, <i>als</i> et <i>so</i>."
-    ,
 
     Unit.praesens:
         "Conjugaison des verbes allemands au présent de l'indicatif à toutes les personnes grammaticales."

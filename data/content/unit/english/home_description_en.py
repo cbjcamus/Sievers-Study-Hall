@@ -28,7 +28,6 @@ HOME_DESCRIPTION_EN = {
     Unit.adjektive: "Translations of German adjectives",
     Unit.komparativ_superlativ: "Comparative and superlative forms of adjectives",
     Unit.adjektivdeklinationen: "German adjective declensions",
-    Unit.adjektive_konjunktionen: "Adjective conjunctions and constructions",
 
     Unit.praesens: "Present tense of German verbs",
     Unit.partizip_II: "Past participle (Partizip II)",

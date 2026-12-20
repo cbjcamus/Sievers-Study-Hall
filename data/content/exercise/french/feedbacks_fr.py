@@ -27,12 +27,6 @@ FEEDBACK_UNIT_FR = {
         "<br><br><i>{french}</i>"
         "<br><br>Réponse(s) correcte(s) : {correct_answers}",
 
-    Unit.adjektive_konjunktionen:
-        "{german}"
-        "<br><br><i>{french}</i>"
-        "<br><br>{explanation_french}"
-        "<br><br>Réponse(s) correcte(s) : {correct_answers}",
-
     Unit.trennbare_verben:
         "{root_french} → {root_german_wiktionary}"
         "<br><br>{french} → {correct_answer_wiktionary}",

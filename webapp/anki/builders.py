@@ -1,6 +1,6 @@
-from dataclasses import dataclass
 import html
-from typing import Callable
+from collections.abc import Callable
+from dataclasses import dataclass
 
 import pandas as pd
 

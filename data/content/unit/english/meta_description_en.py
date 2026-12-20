@@ -72,9 +72,6 @@ META_DESCRIPTION_EN = {
     Unit.adjektivdeklinationen:
         'Practice German adjective declensions with interactive exercises. Improve your grammar and get instant feedback, for free.'
     ,
-    Unit.adjektive_konjunktionen:
-        'Practice German adjective conjunctions with interactive exercises. Improve your grammar and get instant feedback, for free.'
-    ,
 
     Unit.praesens:
         'Practice the German present tense with interactive exercises. Improve your grammar and get instant feedback, for free.'

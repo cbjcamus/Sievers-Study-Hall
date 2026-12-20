@@ -27,12 +27,6 @@ FEEDBACK_UNIT_EN = {
         "<br><br><i>{english}</i>"
         "<br><br>Correct answer(s): {correct_answers}",
 
-    Unit.adjektive_konjunktionen:
-        "{german}"
-        "<br><br><i>{english}</i>"
-        "<br><br>{explanation_english}"
-        "<br><br>Correct answer(s): {correct_answers}",
-
     Unit.trennbare_verben:
         "{root_english} → {root_german_wiktionary}"
         "<br><br>{english} → {correct_answer_wiktionary}",

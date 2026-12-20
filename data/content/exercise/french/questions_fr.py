@@ -18,10 +18,6 @@ QUESTION_UNIT_FR = {
         "{german}"
         "<br><br><i>{french}</i>",
 
-    Unit.adjektive_konjunktionen:
-        "{question}"
-        "<br><br><i>{french}</i>",
-
     Unit.partizip_II:
         "{german}"
         "<br><br><i>{french}</i>",

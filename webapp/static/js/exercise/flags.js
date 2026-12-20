@@ -72,7 +72,6 @@ function ensureFlagModal() {
 
     const body = document.createElement("div");
     body.className = "guidance-modal-body";
-    body.style.lineHeight = "1.4";
 
     const messageEl = document.createElement("p");
     messageEl.id = "flag-confirmation-message";

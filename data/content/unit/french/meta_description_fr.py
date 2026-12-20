@@ -72,9 +72,6 @@ META_DESCRIPTION_FR = {
     Unit.adjektivdeklinationen:
         'Pratiquez les déclinaisons des adjectifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
     ,
-    Unit.adjektive_konjunktionen:
-        'Pratiquez les conjonctions d\'adjectifs allemands avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'
-    ,
 
     Unit.praesens:
         'Pratiquez le présent de l\'indicatif allemand avec des exercices interactifs. Améliorez votre grammaire et recevez un feedback immédiat, gratuitement.'

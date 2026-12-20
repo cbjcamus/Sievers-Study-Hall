@@ -14,7 +14,6 @@ def update_score_in_session(session, unit):
     score[unit] = compute_score_unit(session, unit)
 
     session.modified = True
-    return
 
 
 def write_score(session, unit, exercise=None):
@@ -39,6 +38,25 @@ def write_score(session, unit, exercise=None):
 
     else:
         return f'{int(100 * score)}%'
+
+
+def write_score_exercises(session, unit, exercises):
+    """Format the aggregated score across a list of exercises as a percentage string."""
+    score = compute_score_exercises(session, unit, exercises)
+    if score is None:
+        return ""
+    return f'{int(100 * score)}%'
+
+
+def compute_score_exercises(session, unit, exercises):
+    """Compute the combined score across a specific list of exercises within a unit."""
+    trues_total = 0
+    falses_total = 0
+    for exercise in exercises:
+        trues_ex, falses_ex = compute_trues_and_falses(session, unit, exercise)
+        trues_total += trues_ex
+        falses_total += falses_ex
+    return compute_ratio_correct_answers(trues_total, falses_total)
 
 
 def compute_score(session, unit, exercise=None):
@@ -68,20 +86,7 @@ def compute_score(session, unit, exercise=None):
 
 
 def compute_score_unit(session, unit):
-    """
-    Computes the overall score for a unit by aggregating correct and incorrect answers across all exercises.
-
-    Iterates through all exercises in the unit, summing the number of correct (trues) and incorrect (falses)
-    answers using compute_trues_and_falses(). Then calculates the final score as a fraction of correct answers
-    over the total using compute_fraction().
-
-    Args:
-        session (dict): The session dictionary tracking user results.
-        unit (str): The unit identifier.
-
-    Returns:
-        float: The unit score as a float between 0 and 1.
-    """
+    """Aggregate trues/falses across all exercises in `unit` and return the ratio (float 0–1) or None."""
     trues_unit = 0
     falses_unit = 0
     for exercise in range(1, highest_exercise_per_unit[unit] + 1):
@@ -92,21 +97,10 @@ def compute_score_unit(session, unit):
 
 
 def compute_score_exercise(session, unit, exercise):
-    """
-    Computes the score for a specific exercise within a unit.
+    """Return the exercise score as a float in [0, 1], or None if no attempts exist.
 
-    If the 'result' key exists in the session for the given exercise, returns the stored score.
-    Otherwise, if 'progress' exists, calculates the score by counting correct and incorrect answers
-    using compute_trues_and_falses(), and computes the score as a fraction.
-    If neither key is present, returns None.
-
-    Args:
-        session (dict): The session dictionary tracking user progress.
-        unit (str): The unit identifier.
-        exercise (str or int): The exercise identifier.
-
-    Returns:
-        float or None: The score as a float between 0 and 1, or None if no data is available.
+    Authenticated users read from the request-cached UserExerciseState row (preferring stored 'score'/'result'
+    when finished, else recomputing from trues/falses). Anonymous users read session[unit][str(exercise)]['result'|'progress'].
     """
     ex_int = int(exercise) if not isinstance(exercise, int) else exercise
 
@@ -174,21 +168,11 @@ def compute_ratio_correct_answers(trues, falses):
 
 
 def compute_trues_and_falses(session, unit, exercise):
-    """
-    Calculates the number of correct (trues) and incorrect (falses) answers for a specific exercise.
+    """Return (trues, falses) for an exercise from DB (authenticated) or session (anonymous).
 
-    - If a final score ('result') is recorded in the session, computes trues and falses proportionally
-      based on the total number of questions.
-    - If only progress is recorded, compares the list of answered question IDs with the list of incorrect ones.
-    - If neither is available, assumes 0 trues and 0 falses.
-
-    Args:
-        session (dict): The session dictionary tracking user progress.
-        unit (str): The unit identifier.
-        exercise (str or int): The exercise identifier.
-
-    Returns:
-        tuple: A pair (trues, falses) representing the number of correct and incorrect answers.
+    When completed, derives counts proportionally from the stored score * total_questions; otherwise counts
+    unique correct-without-mistake vs incorrect question IDs.
+    Side effect: for anonymous users with 'progress' set, ensures session[unit][str(exercise)]['falses'] exists.
     """
 
     ex_int = int(exercise) if not isinstance(exercise, int) else exercise
@@ -210,13 +194,13 @@ def compute_trues_and_falses(session, unit, exercise):
                 score = float(state.get("score", state.get("result", 0.0)) or 0.0)
             except (TypeError, ValueError):
                 score = 0.0
-            trues = int(round(score * total))
+            trues = round(score * total)
             falses = max(total - trues, 0)
             return trues, falses
 
         # Unfinished path: use sets of Nrs like session logic
-        correct_nrs = set(int(n) for n in (state.get("correct_nrs") or state.get("correct_ids") or []))
-        incorrect_nrs = set(int(k) for k in (state.get("incorrect") or {}).keys())
+        correct_nrs = {int(n) for n in (state.get("correct_nrs") or state.get("correct_ids") or [])}
+        incorrect_nrs = {int(k) for k in (state.get("incorrect") or {})}
         trues = len(correct_nrs - incorrect_nrs)
         falses = len(incorrect_nrs)
         return trues, falses
@@ -241,6 +225,7 @@ def compute_trues_and_falses(session, unit, exercise):
 
 
 def get_lowest_scored_exercises(limit=10):
+    """Return up to `limit` completed (unit, exercise, score) tuples sorted by lowest score (empty for anonymous users)."""
     if not current_user.is_authenticated:
         return []
 

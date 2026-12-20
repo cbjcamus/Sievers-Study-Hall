@@ -4,8 +4,6 @@ from data.data_processing.units import Unit
 DESCRIPTION_UNIT_EN = {
     Unit.verben_artikel: "Cases of articles and pronouns after verbs in sentences",
 
-    Unit.adjektive_konjunktionen: "Adjective conjunctions in sentences",
-
     Unit.konjunktiv_I: "Konjunktiv I of A1 verbs",
 
     Unit.partizip_I: "Partizip I of A1 verbs",

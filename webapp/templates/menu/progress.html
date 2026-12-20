@@ -7,21 +7,17 @@
     {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/menu.css', v='2026-12-15-1') }}">
+          href="{{ url_for('static', filename='css/menu.css', v='2026-12-20-4') }}">
 </head>
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
-
-    <div id="page-loading-bar">
-        <div id="page-loading-progress"></div>
-    </div>
 
 {% from "macros/render_title.html" import render_title with context %}
 {% from "macros/button.html" import display_homepage_button %}
 
 {% macro render_progress_row(unit, exercise, unit_name, session, answered_questions, total_questions, score, is_exercise_started, get_level_from_exercise) %}
-    <tr>
+    <tr class="progress-row">
         <td>
-            <a href="/guidance/unit/{{ unit }}/exercise/{{ exercise }}" class="button">{{ unit_name[unit] }} {{ exercise }}</a>
+            <a href="/guidance/unit/{{ unit }}/exercise/{{ exercise }}" class="progress-row-link">{{ unit_name[unit] }} {{ exercise }}</a>
         </td>
         <td>{{ get_level_from_exercise(unit, exercise) }}</td>
         <td>
@@ -43,13 +39,13 @@
 
     {{ render_title(t("progress.heading")) }}
 
-    <div class="section">
+    <div class="section progress-section">
         <h2>{{ t("progress.heading") }}</h2>
-        <table class="progress-table">
+        <table class="progress-table progress-summary-table">
             {% for level in levels %}
-                <tr>
+                <tr class="progress-row">
                     <td>
-                        <a href="/guidance/unit/{{ random_unit_exercise[level][0] }}/exercise/{{ random_unit_exercise[level][1] }}" class="button">{{ t("progress.random_button", level=level) }}</a>
+                        <a href="/guidance/unit/{{ random_unit_exercise[level][0] }}/exercise/{{ random_unit_exercise[level][1] }}" class="progress-row-link">{{ t("progress.random_button", level=level) }}</a>
                     </td>
                     <td>{{ t("progress.completed_summary", percent=fractions[level], level=level) }}</td>
                 </tr>
@@ -57,9 +53,9 @@
         </table>
     </div>
 
-    <div class="section">
+    <div class="section progress-section">
         <h2>{{ t("progress.unfinished_heading") }}</h2>
-        <table class="progress-table">
+        <table class="progress-table progress-exercises-table">
             {% for (unit, exercise) in unfinished_exercises %}
                 {{ render_progress_row(unit, exercise, unit_name, session, answered_questions, total_questions, score, is_exercise_started, get_level_from_exercise) }}
             {% endfor %}
@@ -67,9 +63,9 @@
     </div>
 
     {% if current_user.is_authenticated %}
-    <div class="section">
+    <div class="section progress-section">
         <h2>{{ t("progress.lowest_score_heading") }}</h2>
-        <table class="progress-table">
+        <table class="progress-table progress-exercises-table">
             {% for (unit, exercise, score_) in lowest_score_exercises %}
                 {{ render_progress_row(unit, exercise, unit_name, session, answered_questions, total_questions, score, is_exercise_started, get_level_from_exercise) }}
             {% endfor %}
@@ -77,19 +73,10 @@
     </div>
     {% endif %}
 
-    <script>
-        window.addEventListener("load", function () {
-            const loadingBar = document.getElementById("page-loading-bar");
-
-            loadingBar.classList.add("loaded");
-
-            setTimeout(function () {
-                loadingBar.classList.add("hidden");
-            }, 200);
-        });
-    </script>
-
     {{ display_homepage_button(homepage) }}
+
+    <script src="{{ url_for('static', filename='js/menu/resetExercise.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/menu/clickRowLinkProgress.js') }}" defer></script>
 
 </body>
 </html>

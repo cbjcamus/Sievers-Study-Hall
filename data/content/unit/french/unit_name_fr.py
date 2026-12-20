@@ -28,7 +28,6 @@ UNIT_NAME_FR = {
     Unit.adjektive: "Adjectifs",
     Unit.komparativ_superlativ: "Comparatif & Superlatif",
     Unit.adjektivdeklinationen: "Déclinaison des adjectifs",
-    Unit.adjektive_konjunktionen: "Adjectifs – Conjonctions",
 
     Unit.praesens: "Présent",
     Unit.imperativ: "Impératif",

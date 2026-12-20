@@ -3,22 +3,25 @@
    ========================================================================== */
 
 .exercise-page {
-    min-height: calc(100vh - 50px);
+    min-height: calc(100vh - 40px);
+    min-height: calc(100dvh - 40px);
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
 }
 
 .exercise-title {
     text-align: center;
-    margin-top: -5px;
-    margin-bottom: 0;
+    margin: 6px 0 0;
     font-weight: normal;
 }
 
-h2 {
+.guidance-container h2 {
     font-weight: normal;
-    margin-top: 20px;
+    margin-top: 18px;
+}
+
+.guidance-container h2:first-child {
+    margin-top: 0;
 }
 
 /* ==========================================================================
@@ -31,15 +34,22 @@ h2 {
     max-width: 400px;
     text-align: center;
     overflow-wrap: break-word;
-    box-sizing: border-box;
 }
 
 .instruction-container {
-    margin: -4px auto -12px;
+    margin: 8px auto 0;
+}
+
+.instruction-container p {
+    margin: 0;
 }
 
 .question-container {
     margin: 0 auto;
+}
+
+.question-container p {
+    margin: 0 0 12px;
 }
 
 .guidance-container,
@@ -51,7 +61,6 @@ h2 {
     width: 100%;
     border-radius: var(--card-radius);
     color: var(--text-primary);
-    box-sizing: border-box;
 }
 
 .exercise-container,
@@ -75,30 +84,38 @@ h2 {
 .guidance-container {
     text-align: left;
     max-width: 600px;
-    margin: 10px auto;
-    padding: 5px 15px;
+    margin: 12px auto;
+    padding: 16px 20px;
 }
 
 .exercise-container {
     position: relative;
-    margin: 10px auto;
-    padding: 1px 5px;
+    margin: 12px auto;
+    padding: 18px 20px;
+}
+
+.exercise-container > p {
+    margin: 0 0 12px;
 }
 
 .proverb-container {
-    margin: 10px auto;
-    padding: 1px 5px;
+    margin: 12px auto;
+    padding: 12px 18px;
     background-color: var(--proverb-bg);
     border: var(--proverb-border);
 }
 
+.proverb-container p {
+    margin: 0;
+}
+
 .signup-prompt-container {
     margin: 20px auto;
-    padding: 12px 15px 15px;
+    padding: 16px 20px;
 }
 
 .signup-prompt-container p {
-    margin: 5px 0 15px;
+    margin: 0 0 14px;
 }
 
 /* ==========================================================================
@@ -109,13 +126,14 @@ h2 {
 .readonly-input,
 .writing-box,
 .readonly-writing {
-    margin: 3px;
+    margin: 3px 0;
     padding: 10px;
-    font: inherit;
+    font-family: inherit;
+    font-size: 16px;
     border-radius: var(--btn-radius);
     border: var(--border-input);
     color: var(--text-primary);
-    width: 80%;
+    width: 100%;
 }
 
 .input-box,
@@ -144,23 +162,26 @@ h2 {
     max-width: 600px;
     min-height: 100px;
     text-align: left;
-    box-sizing: border-box;
 }
 
 .writing-box {
-    resize: both;
+    resize: vertical;
 }
 
 .readonly-writing {
     margin-bottom: 0;
 }
 
-body.day-mode .input-box:focus,
-body.day-mode .readonly-input:focus,
-body.day-mode .writing-box:focus,
-body.day-mode .readonly-writing:focus {
+.input-box:focus,
+.writing-box:focus,
+.flag-form textarea:focus {
     outline: none;
-    border: var(--border-input);
+    box-shadow: var(--focus-ring);
+}
+
+.readonly-input:focus,
+.readonly-writing:focus {
+    outline: none;
 }
 
 /* ==========================================================================
@@ -193,32 +214,35 @@ body.day-mode .readonly-writing:focus {
 }
 
 .submit-button {
-    padding: 7.5px 15px;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    width: 120px;
+    padding: 8px 16px;
+    margin-top: 16px;
+    margin-bottom: 0;
+    width: auto;
+    min-width: 130px;
 }
 
 .show-options-button {
     width: auto;
     min-width: 140px;
-    margin-top: 10px;
-    margin-bottom: 12px;
+    margin-top: 8px;
+    margin-bottom: 0;
 }
 
 .word-order-word {
-    padding: 7.5px 10px;
+    padding: 8px 12px;
     margin: 0;
 }
 
 .word-order-submit-button {
     margin-top: 0;
-    width: 150px;
+    min-width: 150px;
 }
 
 .next-question-button {
-    padding: 7.5px 15px;
-    width: 160px;
+    display: inline-block;
+    padding: 8px 16px;
+    width: auto;
+    min-width: 170px;
 }
 
 .back-button,
@@ -240,8 +264,8 @@ body.day-mode .readonly-writing:focus {
 .next-button-container {
     display: flex;
     justify-content: center;
-    margin-top: 0;
-    margin-bottom: 10px;
+    margin-top: 12px;
+    margin-bottom: 0;
 }
 
 .back-button-container {
@@ -301,14 +325,13 @@ body.day-mode .readonly-writing:focus {
 .word-order-available {
     width: 100%;
     max-width: 350px;
-    margin: 20px auto;
+    margin: 16px auto;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-content: flex-start;
     gap: 10px;
-    box-sizing: border-box;
 }
 
 /* ==========================================================================
@@ -367,13 +390,13 @@ body.day-mode .inline-bulb-icon.icon-day {
     position: absolute;
     bottom: 45px;
     right: 0;
-    max-width: 300px;
+    max-width: min(300px, calc(100vw - 64px));
     width: max-content;
     text-align: left;
     background-color: var(--btn-bg);
     color: var(--btn-text);
     border: var(--btn-border);
-    padding: 5px 10px;
+    padding: 6px 10px;
     border-radius: var(--btn-radius);
     font-size: 14px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
@@ -398,36 +421,45 @@ body.day-mode .inline-bulb-icon.icon-day {
     width: min(600px, calc(100vw - 40px));
     max-height: calc(100vh - 60px);
     overflow: auto;
-    background: var(--bg-page);
+    background: var(--bg-surface);
     color: var(--text-primary);
     border: var(--border-modal);
-    border-radius: 10px;
+    border-radius: var(--card-radius);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-    padding: 10px 20px;
-    box-sizing: border-box;
+    padding: 14px 20px 18px;
 }
 
 .guidance-modal-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2px;
-    margin-bottom: 0;
+    gap: 8px;
+    margin-bottom: 8px;
 }
 
-.guidance-close,
-.popup-close {
+.guidance-modal-header h2 {
+    margin: 0;
+}
+
+.guidance-close {
     background: transparent;
     border: none;
+    border-radius: var(--btn-radius);
+    padding: 4px 8px;
     font-size: 22px;
     line-height: 1;
     cursor: pointer;
     color: inherit;
+    transition: background-color 0.15s ease;
+}
+
+.guidance-close:hover {
+    background-color: var(--row-hover-bg);
 }
 
 .guidance-modal-body {
     text-align: left;
-    line-height: 1;
+    line-height: 1.5;
 }
 
 .guidance-modal-body h1,
@@ -438,45 +470,6 @@ body.day-mode .inline-bulb-icon.icon-day {
 .guidance-modal-body ol,
 .guidance-modal-body li {
     text-align: left;
-}
-
-.popup-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.35);
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 80px;
-    z-index: 9999;
-}
-
-.popup-card {
-    position: relative;
-    width: min(560px, 92vw);
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    border: var(--border-modal);
-    border-radius: 14px;
-    padding: 18px 18px 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    box-sizing: border-box;
-}
-
-.popup-close {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-}
-
-.popup-title {
-    font-weight: 700;
-    margin-bottom: 6px;
-}
-
-.popup-text {
-    text-align: left;
-    line-height: 1.35;
 }
 
 /* ==========================================================================
@@ -500,8 +493,18 @@ body.day-mode .inline-bulb-icon.icon-day {
 .feedback-correct-container,
 .feedback-incorrect-container {
     position: relative;
-    padding: 1px 5px;
-    margin: 15px auto 10px;
+    padding: 14px 20px;
+    margin: 14px auto 10px;
+}
+
+.feedback-correct-container p,
+.feedback-incorrect-container p {
+    margin: 0;
+}
+
+.feedback-correct-container p + p,
+.feedback-incorrect-container p + p {
+    margin-top: 8px;
 }
 
 .feedback-correct-container {
@@ -517,14 +520,15 @@ body.day-mode .inline-bulb-icon.icon-day {
 .correct,
 .incorrect {
     font-weight: bold;
+    padding: 0 34px;
 }
 
 .correct {
-    color: green;
+    color: var(--feedback-correct-text);
 }
 
 .incorrect {
-    color: red;
+    color: var(--feedback-incorrect-text);
 }
 
 .feedback-message {
@@ -540,26 +544,21 @@ body.day-mode .inline-bulb-icon.icon-day {
 .bookmark-icon {
     width: 18px;
     height: 18px;
+    display: block;
 }
 
 .flag-form-container {
-    position: absolute;
-    top: 13px;
-    right: 15px;
-    z-index: 99;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
+    position: static;
 }
 
 .flag-form {
-    position: absolute;
-    right: 0;
-    top: -70px;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
     gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: left;
 }
 
 .flag-form.hidden,
@@ -568,44 +567,63 @@ body.day-mode .inline-bulb-icon.icon-day {
 }
 
 .flag-button {
-    background: none;
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: var(--btn-radius);
+    background: transparent;
     border: none;
-    font-size: 18px;
     color: var(--text-primary);
     cursor: pointer;
-    padding: 0;
+    transition: background-color 0.15s ease;
 }
 
 .flag-button:hover {
-    color: var(--text-subtle-hover);
+    background-color: var(--row-hover-bg);
 }
 
 .flag-form textarea {
-    width: 260px;
-    padding: 5px 8px;
-    font: inherit;
+    width: 100%;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 16px;
     border-radius: var(--btn-radius);
-    border: var(--btn-border);
-    box-sizing: border-box;
+    border: var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    resize: vertical;
 }
 
 .flag-form button {
-    padding: 5px 10px;
+    align-self: flex-end;
+    padding: 6px 14px;
 }
 
 .bookmark-form {
     position: absolute;
-    top: 0.8rem;
-    left: 0.8rem;
+    top: 8px;
+    left: 10px;
     margin: 0;
 }
 
 .bookmark-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: var(--btn-radius);
     border: none;
     background: transparent;
-    font-size: 1.4rem;
     cursor: pointer;
-    padding: 0;
+    transition: background-color 0.15s ease;
+}
+
+.bookmark-button:hover {
+    background-color: var(--row-hover-bg);
 }
 
 .bookmark-list {
@@ -628,15 +646,13 @@ body.day-mode .inline-bulb-icon.icon-day {
     justify-content: center;
     width: 100%;
     max-width: 400px;
-    min-height: 100px;
     text-align: center;
     color: var(--text-primary);
     background-color: var(--flash-info-bg);
     border: var(--flash-info-border);
-    padding: 1px 5px;
-    margin: 10px auto;
+    padding: 14px 18px;
+    margin: 12px auto;
     border-radius: var(--card-radius);
-    box-sizing: border-box;
 }
 
 /* ==========================================================================
@@ -663,16 +679,8 @@ body.day-mode .inline-bulb-icon.icon-day {
    ========================================================================== */
 
 @media (max-width: 768px) {
-    .flag-form {
-        right: -5px;
-        gap: 5px;
-    }
-
-    .flag-form textarea {
-        width: 200px;
-    }
-
-    .flag-form button {
-        padding: 5px 8px;
+    .exercise-page {
+        min-height: calc(100vh - 24px);
+        min-height: calc(100dvh - 24px);
     }
 }

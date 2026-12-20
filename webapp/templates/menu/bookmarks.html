@@ -7,7 +7,7 @@
     {{ header(noindex=True) }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-15-2') }}">
+          href="{{ url_for('static', filename='css/exercise.css', v='2026-12-20-3') }}">
 </head>
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -37,7 +37,7 @@
                 result=bm.result,
                 feedback_message=bm.feedback_message,
                 user_answer=bm.user_answer,
-                correction=format_correction(bm.unit, bm.exercise, language, bm.result, bm.user_answer, bm.question_text),
+                correction=format_correction(bm.unit, bm.exercise, language, bm.result, bm.user_answer, "", question_id=bm.question_id),
                 current_user=current_user,
                 force_full_bookmark=True,
                 icon_full=icon_full,
@@ -45,6 +45,7 @@
                 icon_flag=icon_flag,
                 bookmark_id=bm.id,
                 question_id=bm.question_id,
+                level=bm.level,
             ) }}
 
         </li>

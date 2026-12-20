@@ -18,10 +18,6 @@ QUESTION_UNIT_EN = {
         "{german}"
         "<br><br><i>{english}</i>",
 
-    Unit.adjektive_konjunktionen:
-        "{question}"
-        "<br><br><i>{english}</i>",
-
     Unit.nomen_verben_verbindungen:
         "{question}"
         "<br><br><i>{english}</i>",

@@ -28,7 +28,6 @@ UNIT_NAME_EN = {
     Unit.adjektive: "Adjectives",
     Unit.komparativ_superlativ: "Comparative & Superlative",
     Unit.adjektivdeklinationen: "Adjective Declensions",
-    Unit.adjektive_konjunktionen: "Adjectives – Conjunctions",
 
     Unit.praesens: "Present tense",
     Unit.imperativ: "Imperative",

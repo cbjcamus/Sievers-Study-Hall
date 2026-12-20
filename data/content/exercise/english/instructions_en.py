@@ -11,9 +11,6 @@ INSTRUCTION_UNIT_EN = {
     Unit.wortstellung:
         "Build the sentence that translates the following English sentence, taking into account any indications provided:",
 
-    Unit.adjektive_konjunktionen:
-        "Complete the following sentence with the word that fits:",
-
     Unit.partizip_II:
         "Write the past participle (Partizip II) of the following verb:",
 

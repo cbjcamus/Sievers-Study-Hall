@@ -12,20 +12,28 @@ from data.content.exercise.templates import (
 )
 from data.data_processing.data_loading import load_data_question, load_data_unit
 from data.data_processing.exercises import (
+    Subcategory,
+    df_exercises,
     get_category_from_exercise,
     get_subcategory_from_exercise,
     is_exercise_word_order,
+    is_exercise_writing,
 )
 from data.data_processing.units import Unit
 from users.questions.normalization import (
     get_correct_answer,
     get_first_correct_answer,
     get_list_of_correct_answers,
+    normalize_answer,
 )
 from webapp.i18n import lang_code_for, t
 
 
 def get_template(unit, exercise, language, template):
+    """Look up a template string with precedence: exercise > subcategory > category > unit > None.
+
+    `language` must be a full dict key ('english' or 'french'), not an ISO code.
+    """
     subcategory = get_subcategory_from_exercise(unit, exercise)
     category = get_category_from_exercise(unit, exercise)
 
@@ -62,12 +70,22 @@ def format_instruction(unit, exercise, language):
 
 
 def format_question(unit, exercise, language, question_id):
+    """Render the question HTML from the unit/exercise QUESTION template and CSV row fields, or None if missing.
+
+    Replaces spaces after '●', '→', '=', '+' with '&nbsp;' to prevent awkward line wraps.
+    """
     if question_id is None:
         return None
 
     question_data = load_data_question(unit, exercise, question_id)
+    if question_data is None:
+        return None
 
-    question_text = str(question_data["question"])
+    question_template = get_template(unit, exercise, language, QUESTION)
+    if question_template is None:
+        return None
+
+    question_text = str(question_data.get("question", ""))
     german = str(question_data.get("german", ""))
     german_wiktionary = format_wiktionary_link(german, language)
 
@@ -91,8 +109,6 @@ def format_question(unit, exercise, language, question_id):
     root_german = question_data.get("root_german", "")
     root_english = question_data.get("root_english", "")
     root_french = question_data.get("root_french", "")
-
-    question_template = get_template(unit, exercise, language, QUESTION)
 
     formatted_question = question_template.format(
         question=question_text,
@@ -204,6 +220,7 @@ praepositionen_dictionary = {
 
 
 def format_praepositionen_link(input_string, language):
+    """Wrap a known German preposition (or contraction like 'am'/'zum') in a Substack guide <a> link, else return it lowercased."""
     input_string = input_string.lower()
 
     if not input_string:
@@ -222,6 +239,7 @@ def format_praepositionen_link(input_string, language):
         return input_string
 
 def format_wiktionary_link(input_string, language):
+    """Return a Wiktionary HTML <a> link (or comma-joined links if given a list) for German term(s)."""
     if isinstance(input_string, list):
         return ", ".join(
             format_unique_link(item, language)
@@ -232,6 +250,7 @@ def format_wiktionary_link(input_string, language):
 
 
 def format_unique_link(input_string, language):
+    """Link a single German word to en/fr Wiktionary, stripping reflexive/article prefixes ('sich ', 'der/die/das ', etc.) from the URL; skips linking if punctuation remains."""
     input_link = input_string.replace("sich ", "")
     input_link = input_link.replace("am ", "")
     input_link = input_link.replace("aufs ", "")
@@ -255,10 +274,20 @@ def format_unique_link(input_string, language):
 
 def format_feedback(unit, exercise, language, question_id,
                     user_answer=None, translation=None, cefr_level=None, commentary=None):
+    """Render feedback HTML from the FEEDBACK template, CSV fields, answer variants/links, and optional LLM writing fields.
+
+    Returns None if question_id, question row, or template is missing; treats 'none'/None for cefr_level and commentary as empty.
+    """
     if question_id is None:
         return None
 
     question_data = load_data_question(unit, exercise, question_id)
+    if question_data is None:
+        return None
+
+    feedback_template = get_template(unit, exercise, language, FEEDBACK)
+    if feedback_template is None:
+        return None
 
     correct_answer = get_correct_answer(unit, exercise, question_id, language)
     correct_answer_wiktionary = format_wiktionary_link(correct_answer, language)
@@ -271,7 +300,7 @@ def format_feedback(unit, exercise, language, question_id,
     list_of_synonyms = get_list_of_correct_answers(correct_answer, unit, exercise, question_id, with_synonym_question=True)
     list_of_synonyms_wiktionary = format_wiktionary_link(list_of_synonyms, language)
     correct_answers_bullet_points = get_list_of_correct_answers(correct_answer, unit, exercise, question_id, bullet_points=True)
-    question_text = question_data["question"]
+    question_text = str(question_data.get("question", ""))
     previous_question_wiktionary = format_wiktionary_link(question_text, language)
     german = question_data.get("german", "")
     german_wiktionary = format_wiktionary_link(german, language)
@@ -300,8 +329,6 @@ def format_feedback(unit, exercise, language, question_id,
 
     cefr_level = "" if (cefr_level == "none" or cefr_level is None) else t("feedback.cefr_level", lang_code=lang_code_for(language)) + cefr_level
     commentary = "" if (commentary == "none" or commentary is None) else "<br><br>" + commentary
-
-    feedback_template = get_template(unit, exercise, language, FEEDBACK)
 
     feedback_message = feedback_template.format(
         previous_question=question_text,
@@ -354,6 +381,7 @@ def format_feedback(unit, exercise, language, question_id,
 
 
 def format_gender(unit, exercise, language, question_id):
+    """Return the localized gender hint ('gender_english' or 'gender_french') for a question, or ''."""
     question_data = load_data_question(unit, exercise, question_id)
     if question_data is None:
         return ""
@@ -365,6 +393,7 @@ def format_gender(unit, exercise, language, question_id):
 
 
 def format_hint(unit, exercise, language, question_id):
+    """Render hint HTML from the HINT template, falling back to `format_gender()` if no HINT template is defined."""
     if question_id is None:
         return ""
 
@@ -414,8 +443,32 @@ def format_hint(unit, exercise, language, question_id):
     return formatted_hint
 
 
-def format_correction(unit, exercise, language, result, incorrect_answer, question_text):
-    if result != "incorrect":
+_PREPOSITION_PAIR_UNITS = (
+    Unit.praepositionen_verben,
+    Unit.praepositionen_adjektive,
+    Unit.praepositionen_nomen,
+)
+
+_NORMALIZED_PRAEPOSITIONEN = {
+    normalize_answer(key): value for key, value in praepositionen_dictionary.items()
+}
+
+_ISOLATION_EXERCISES_BY_UNIT: dict[str, set[int]] = {
+    str(unit): {int(ex) for ex in group["exercise"]}
+    for unit, group in df_exercises[
+        df_exercises["subcategory"] == Subcategory.isolation
+    ].groupby("unit")
+}
+
+
+def format_correction(unit, exercise, language, result, incorrect_answer, question_text, question_id=None):
+    """Return extra '<br><br>...' HTML explaining what the user's wrong answer actually means, or '' if not applicable.
+
+    Only runs when `result == 'incorrect'`. Dispatches by unit: konnektoren/fragen lookup explanations,
+    vocab/wortstaemme/trennbare_verben show translations (+ root), and preposition-pair units (non-writing)
+    check whether the user's wrong preposition forms another valid combination in the unit CSV.
+    """
+    if result != "incorrect" or not incorrect_answer:
         return ""
 
     if unit == Unit.konnektoren:
@@ -465,52 +518,116 @@ def format_correction(unit, exercise, language, result, incorrect_answer, questi
         else:
             return ""
 
-    else:
-        return ""
+    if unit in _PREPOSITION_PAIR_UNITS:
+        if is_exercise_writing(unit, exercise):
+            return ""
 
-'''
-    elif unit in [praepositionen_verben, praepositionen_adjektive, praepositionen_nomen]:
-        if question_text == "":
+        if not question_text and question_id is None:
             return ""
 
         data = load_data_unit(unit)
-        combination = get_combination_from_question_text(unit, question_text, incorrect_answer)
+        explanation_col = f"explanation_{language}"
+        if data.empty or "combination" not in data.columns or explanation_col not in data.columns:
+            return ""
 
-        match_explanation = data.loc[data["combination"] == combination, f"explanation_{language}"]
+        combination = get_combination_from_question_text(
+            unit,
+            question_text,
+            incorrect_answer,
+            exercise=exercise,
+            question_id=question_id,
+        )
+        if not combination:
+            return ""
+
+        normalized_target = normalize_answer(combination)
+        match_explanation = data.loc[
+            data["combination"].astype(str).map(normalize_answer) == normalized_target,
+            explanation_col,
+        ]
         if match_explanation.empty:
             return ""
 
-        else:
-            match_explanation = match_explanation.iloc[0]
-            return f"<br><br><i>{match_explanation}</i>"
-'''
+        explanation_text = str(match_explanation.iloc[0]).strip()
+        if not explanation_text:
+            return ""
 
-def get_combination_from_question_text(unit, question_text, incorrect_answer):
-    if not question_text:
-        return None
+        return f"<br><br><i>{explanation_text}</i>"
 
-    data = load_data_unit(unit)
+    return ""
 
-    matches = data.loc[data["question"] == question_text, "combination"]
 
-    if matches.empty:
+def get_combination_from_question_text(
+    unit, question_text, incorrect_answer, exercise=None, question_id=None
+):
+    """Construct the hypothetical verb/adj/noun + preposition combination formed by substituting `incorrect_answer` into the question's '_____' blank.
+
+    Prefers isolation rows for the same `combination` to obtain the canonical '_____' template.
+    Returns '' if the combination matches the correct one or cannot be resolved.
+    """
+    if not incorrect_answer or not isinstance(incorrect_answer, str):
         return ""
 
-    correct_combination = matches.iloc[0]
+    cleaned_answer = incorrect_answer.strip()
+    if not cleaned_answer:
+        return ""
 
-    correct_question_text = data.loc[data["combination"] == correct_combination, f"question"].iloc[0]
-    combination = correct_question_text.replace("_____", incorrect_answer)
+    normalized_answer = normalize_answer(cleaned_answer)
+    base_prep = _NORMALIZED_PRAEPOSITIONEN.get(normalized_answer, cleaned_answer.lower())
 
-    return combination
+    data = load_data_unit(unit)
+    if data.empty or "question" not in data.columns or "combination" not in data.columns:
+        return ""
+
+    correct_combination = ""
+    if exercise is not None and question_id is not None:
+        question_data = load_data_question(unit, exercise, question_id)
+        if question_data is not None:
+            correct_combination = str(question_data.get("combination", "")).strip()
+
+    if not correct_combination and question_text:
+        matches = data.loc[data["question"].astype(str) == str(question_text), "combination"]
+        if not matches.empty:
+            correct_combination = str(matches.iloc[0]).strip()
+
+    if not correct_combination:
+        return ""
+
+    comb_rows = data.loc[
+        (data["combination"].astype(str).str.strip() == correct_combination)
+        & data["question"].astype(str).str.contains("_____", regex=False)
+    ]
+    if comb_rows.empty:
+        return ""
+
+    isolation_exs = _ISOLATION_EXERCISES_BY_UNIT.get(str(unit), set())
+    if "exercise" in comb_rows.columns and isolation_exs:
+        iso_rows = comb_rows.loc[comb_rows["exercise"].isin(isolation_exs)]
+        if not iso_rows.empty:
+            comb_rows = iso_rows
+
+    correct_question_text = str(comb_rows["question"].iloc[0])
+    candidate_combination = correct_question_text.replace("_____", base_prep).strip()
+
+    if normalize_answer(candidate_combination) == normalize_answer(correct_combination):
+        return ""
+
+    return candidate_combination
 
 
 def format_options_word_order(unit, exercise, question_id):
+    """Return a shuffled list of word tokens from the `german` sentence for word-order exercises, or None otherwise.
+
+    Strips punctuation except hyphens and lowercases the first word unless it is in the hardcoded proper-noun allowlist.
+    """
     if not is_exercise_word_order(unit, exercise):
         return None
 
     question_data = load_data_question(unit, exercise, question_id)
+    if question_data is None:
+        return None
 
-    question_text = question_data["german"]
+    question_text = str(question_data.get("german", ""))
 
     # Remove punctuation
     question_text = question_text.translate(
@@ -534,28 +651,32 @@ def format_options_word_order(unit, exercise, question_id):
         'Peter',
     ]
 
-    if question_text:
-        first_word = question_text.split()[0]
-
+    words = question_text.split()
+    if words:
+        first_word = words[0]
         if first_word not in list_do_not_lowercase:
-            question_text = question_text[0].lower() + question_text[1:]
-
-    # Split into list of words
-    options = question_text.split()
+            words[0] = first_word[0].lower() + first_word[1:]
 
     # Shuffle in place
-    random.shuffle(options)
+    random.shuffle(words)
 
-    return options
+    return words
 
 
 def format_prompt(unit, exercise, language, question_id, user_answer):
+    """Render the LLM grading prompt from the PROMPT template and question CSV fields, or None if unavailable."""
     if question_id is None:
         return None
 
     question_data = load_data_question(unit, exercise, question_id)
+    if question_data is None:
+        return None
 
-    question_text = str(question_data["question"])
+    prompt_template = get_template(unit, exercise, language, PROMPT)
+    if prompt_template is None:
+        return None
+
+    question_text = str(question_data.get("question", ""))
     german = str(question_data.get("german", ""))
     english = str(question_data.get("english", ""))
     french = str(question_data.get("french", ""))
@@ -577,8 +698,6 @@ def format_prompt(unit, exercise, language, question_id, user_answer):
     root_german = question_data.get("root_german", "")
     root_english = question_data.get("root_english", "")
     root_french = question_data.get("root_french", "")
-
-    prompt_template = get_template(unit, exercise, language, PROMPT)
 
     formatted_prompt = prompt_template.format(
         question=question_text,

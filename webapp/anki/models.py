@@ -1,5 +1,5 @@
-from dataclasses import dataclass, field
 import hashlib
+from dataclasses import dataclass, field
 
 import genanki
 

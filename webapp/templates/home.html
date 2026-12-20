@@ -7,7 +7,7 @@
     {{ header() }}
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/home.css', v='2026-12-15-1') }}">
+          href="{{ url_for('static', filename='css/home.css', v='2026-12-20-3') }}">
 </head>
 <body class="{{ 'day-mode' if is_day_mode else '' }}">
 
@@ -16,6 +16,41 @@
 {% from "macros/button.html" import display_button %}
 
     {{ render_title("Sievers Study Hall") }}
+
+    {% if last_unfinished %}
+    <div id="resume-banner"
+         class="resume-banner"
+         data-resume-token="{{ last_unfinished.token }}"
+         role="region"
+         aria-label="{{ t('home.resume_heading') }}">
+        <div class="resume-banner-text">
+            <div class="resume-banner-label">{{ t("home.resume_heading") }}</div>
+            <div class="resume-banner-detail">
+                <strong>{{ unit_name[last_unfinished.unit] }} – {{ t("exercise.title_with_number", exercise=last_unfinished.exercise) }}</strong>
+                <span class="resume-banner-meta">({{ last_unfinished.level }} · {{ last_unfinished.answered }}/{{ last_unfinished.total }})</span>
+            </div>
+        </div>
+        <div class="resume-banner-actions">
+            <a href="{{ url_for('routes.exercise_page', unit=last_unfinished.unit, exercise=last_unfinished.exercise) }}"
+               class="button resume-banner-continue">{{ t("home.resume_continue") }}</a>
+            <button type="button"
+                    id="resume-banner-close"
+                    class="resume-banner-close"
+                    aria-label="{{ t('home.resume_dismiss') }}"
+                    title="{{ t('home.resume_dismiss') }}">×</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            try {
+                var banner = document.getElementById("resume-banner");
+                if (banner && localStorage.getItem("dismissedResumeToken") === banner.dataset.resumeToken) {
+                    banner.hidden = true;
+                }
+            } catch (e) {}
+        })();
+    </script>
+    {% endif %}
 
     <div class="section">
         <div class="section-header">
@@ -161,6 +196,7 @@
 
     <script src="{{ url_for('static', filename='js/menu/toggleSection.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/menu/clickRowLinkHome.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/menu/resumeBanner.js', v='2026-12-16-1') }}" defer></script>
 
 </body>
 </html>

@@ -8,12 +8,13 @@ from flask_login import current_user
 
 from users.progress.exercise_state_cache import invalidate_user_exercise_states_cache
 from users.progress.progress import update_progress_in_home_page
+from users.questions.isolation_pool import get_active_isolation_pool
 from users.users.models import UserExerciseState, db
 from webapp.i18n import t
 from webapp.logging.email_notifications import send_flag_email
 from webapp.logging.logging import log_question_flagged
 
-from . import routes_bp
+from . import routes_bp, safe_redirect_target
 
 session = cast(dict, session)
 
@@ -33,24 +34,49 @@ def clean_html(text):
 
 @routes_bp.route("/reset/<unit>/exercise/<int:exercise>", methods=["POST"])
 def reset_exercise(unit, exercise):
-    """Clear progress for a specific unit exercise and remove any stored feedback."""
+    """Clear progress for a specific unit exercise (or its active isolation pool) and stored feedback."""
+    reset_pool = request.form.get("reset_pool") == "true"
+    pool = get_active_isolation_pool(unit, exercise) if reset_pool else None
+    exercises_to_reset = pool if pool else [int(exercise)]
+    exercises_set = set(exercises_to_reset)
+
     if current_user.is_authenticated:
-        row = UserExerciseState.query.filter_by(
-            user_id=current_user.id, unit=unit, exercise=int(exercise)
-        ).first()
-        if row:
-            db.session.delete(row)
+        rows = UserExerciseState.query.filter(
+            UserExerciseState.user_id == current_user.id,
+            UserExerciseState.unit == unit,
+            UserExerciseState.exercise.in_(exercises_to_reset),
+        ).all()
+        if rows:
+            for row in rows:
+                db.session.delete(row)
             db.session.commit()
             invalidate_user_exercise_states_cache()
 
         update_progress_in_home_page(session, unit)
     else:
         unit_dict = session.get(unit, {})
-        unit_dict.pop(str(exercise), None)
+        for ex_int in exercises_to_reset:
+            unit_dict.pop(str(ex_int), None)
         session[unit] = unit_dict
 
-        if (unit, exercise) in session["unfinished_exercise"]:
-            session["unfinished_exercise"].remove((unit, exercise))
+        session["unfinished_exercise"] = [
+            item
+            for item in (session.get("unfinished_exercise") or [])
+            if not (
+                isinstance(item, (list, tuple))
+                and len(item) == 2
+                and item[0] == unit
+                and int(item[1]) in exercises_set
+            )
+        ]
+
+        last_unfinished = session.get("last_unfinished")
+        if (
+            isinstance(last_unfinished, dict)
+            and last_unfinished.get("unit") == unit
+            and last_unfinished.get("exercise") in exercises_set
+        ):
+            session.pop("last_unfinished", None)
 
         session.pop("feedback", None)
         session.modified = True
@@ -59,7 +85,8 @@ def reset_exercise(unit, exercise):
     guidance_bool = request.form.get("guidance") == "true"
 
     if next_url:
-        return redirect(next_url)
+        fallback = url_for("routes.home")
+        return redirect(safe_redirect_target(next_url, fallback))
 
     if guidance_bool:
         return redirect(url_for("routes.guidance", unit=unit, exercise=exercise))
@@ -102,17 +129,4 @@ def flag_question(unit, exercise):
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
         return jsonify({"flagged": True, "message": message})
 
-    return redirect(request.referrer or url_for("routes.home"))
-
-
-@routes_bp.route("/set-feedback-toggle", methods=["POST"])
-def set_feedback_toggle():
-    data = request.get_json()
-    session["feedback_enabled"] = data.get("feedback_enabled", False)
-    return "", 204
-
-
-@routes_bp.route("/get-feedback-toggle")
-def get_feedback_toggle():
-    enabled = session.get("feedback_enabled", False)
-    return jsonify({"feedback_enabled": enabled})
+    return redirect(safe_redirect_target(request.referrer, url_for("routes.home")))

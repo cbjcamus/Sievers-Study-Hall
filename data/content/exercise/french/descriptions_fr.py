@@ -4,8 +4,6 @@ from data.data_processing.units import Unit
 DESCRIPTION_UNIT_FR = {
     Unit.verben_artikel: "Articles et pronoms à la suite de verbes, en contexte",
 
-    Unit.adjektive_konjunktionen: "Conjonctions d'adjectifs, en contexte",
-
     Unit.perfekt: "Passé composé des verbes allemands",
 
     Unit.konjunktiv_I: "Konjunktiv I de verbes de niveau A1",

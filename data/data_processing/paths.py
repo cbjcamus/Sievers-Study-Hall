@@ -32,7 +32,6 @@ DATA_PATH = {
     Unit.adjektive: os.path.join(BASE_DIR, "datasets/adjektive", "adjektive.csv"),
     Unit.komparativ_superlativ: os.path.join(BASE_DIR, "datasets/adjektive", "komparativ_superlativ.csv"),
     Unit.adjektivdeklinationen: os.path.join(BASE_DIR, "datasets/adjektive", "adjektivdeklinationen.csv"),
-    Unit.adjektive_konjunktionen: os.path.join(BASE_DIR, "datasets/adjektive", "adjektive_konjunktionen.csv"),
 
     Unit.verben: os.path.join(BASE_DIR, "datasets/verben", "verben.csv"),
     Unit.trennbare_verben: os.path.join(BASE_DIR, "datasets/verben", "trennbare_verben.csv"),
@@ -56,7 +55,7 @@ DATA_PATH = {
 }
 
 df_units = {
-    unit: pd.read_csv(DATA_PATH[unit]).assign(
+    unit: pd.read_csv(DATA_PATH[unit], keep_default_na=False).assign(
         Nr=lambda df: range(1, len(df) + 1)
     )
     for unit in Unit

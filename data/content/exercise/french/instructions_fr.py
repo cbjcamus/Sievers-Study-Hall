@@ -11,9 +11,6 @@ INSTRUCTION_UNIT_FR = {
     Unit.wortstellung:
         "Traduisez la phrase française suivante en tenant compte des indications éventuelles :",
 
-    Unit.adjektive_konjunktionen:
-        "Complétez la phrase suivante avec le mot qui convient :",
-
     Unit.partizip_II:
         "Donnez le participe passé (Partizip II) du verbe suivant :",
 
@@ -602,65 +599,3 @@ INSTRUCTION_EXERCISE_FR = {
     },
 
 }
-
-'''
-artikel: {
-    1: "Écrivez l'article défini qui correspond au cas et au genre indiqués :",
-    2: "Complétez la phrase suivante avec l'article défini Nominatif qui convient :",
-    3: "Complétez la phrase suivante avec l'article défini Accusatif qui convient :",
-    4: "Complétez la phrase suivante avec l'article défini Datif qui convient :",
-    5: "Complétez la phrase suivante avec l'article défini Féminin qui convient :",
-    6: "Complétez la phrase suivante avec l'article défini Masculin qui convient :",
-    7: "Complétez la phrase suivante avec l'article défini Neutre qui convient :",
-    8: "Complétez la phrase suivante avec l'article défini Pluriel qui convient :",
-    9: "Complétez la phrase suivante avec l'article défini qui convient :",
-    10: "Complétez la phrase suivante avec l'article défini qui convient :",
-    11: "Complétez la phrase suivante avec l'article défini qui convient :",
-    12: "Écrivez l'article indéfini qui correspond au cas et au genre indiqués :",
-    13: "Complétez la phrase suivante avec l'article indéfini Nominatif qui convient :",
-    14: "Complétez la phrase suivante avec l'article indéfini Accusatif qui convient :",
-    15: "Complétez la phrase suivante avec l'article indéfini Datif qui convient :",
-    16: "Complétez la phrase suivante avec l'article indéfini Féminin qui convient :",
-    17: "Complétez la phrase suivante avec l'article indéfini Masculin qui convient :",
-    18: "Complétez la phrase suivante avec l'article indéfini Neutre qui convient :",
-    19: "Complétez la phrase suivante avec l'article indéfini qui convient :",
-    20: "Complétez la phrase suivante avec l'article indéfini qui convient :",
-    21: "Donnez la forme de <i>kein</i> correspondant au cas et au genre indiqués :",
-    22: "Complétez la phrase suivante avec la forme de <i>kein</i> qui convient :",
-    23: "Écrivez l'article possessif qui correspond au cas et au genre indiqués :",
-    24: "Complétez la phrase suivante avec l'article possessif qui convient."
-        "<br><br>Tous les articles possessifs sont basés sur des pronoms singuliers (<i>Ich</i>, <i>Du</i>, <i>Er</i>, <i>Sie</i>, <i>Es</i>).",
-    25: "Écrivez l'article possessif qui correspond au cas et au genre indiqués.",
-    26: "Complétez la phrase suivante avec l'article possessif qui convient."
-        "<br><br>Tous les articles possessifs sont basés sur des pronoms pluriels (<i>Wir</i>, <i>Ihr</i>, <i>Sie</i>) ou formels.",
-
-    27: "Donnez l'article démonstratif qui correspond au cas et au genre indiqués :",
-    28: "Complétez la phrase suivante avec l'article démonstratif qui convient :",
-    29: "Donnez la forme de <i>jeder</i> correspondant au cas et au genre indiqués :",
-    30: "Complétez la phrase suivante avec la forme de <i>jeder</i> qui convient :",
-    31: "Traduisez l'article suivant :",
-    32: "Complétez la phrase suivante avec l'article qui convient :",
-
-    33: "Donnez l'article qui correspond au cas et au genre indiqués :",
-    34: "Complétez la phrase suivante avec l'article génitif qui convient :",
-    35: "Donnez l'article qui correspond au cas et au genre indiqués :",
-    36: "Complétez la phrase suivante avec l'article génitif qui convient :",
-    37: "Écrivez l'article possessif qui correspond au cas et au genre indiqués :",
-    38: "Complétez la phrase suivante avec l'article possessif qui convient :",
-
-    39: "Traduisez l'article suivant en fonction du cas et du genre indiqués :",
-    40: "Complétez la phrase suivante avec l'article qui convient :",
-
-    41: "Traduisez l'article suivant en fonction du cas et du genre indiqués :",
-    42: "Complétez la phrase suivante avec l'article qui convient :",
-    43: "Complétez la phrase suivante avec l'article qui convient :",
-    44: "Complétez la phrase suivante avec l'article qui convient :",
-
-    45: "Traduisez l'article suivant en fonction du cas et du genre indiqués :",
-    46: "Complétez la phrase suivante avec l'article qui convient :",
-    47: "Traduisez l'article suivant en fonction du cas et du genre indiqués :",
-    48: "Complétez la phrase suivante avec l'article qui convient :",
-    49: "Traduisez l'article suivant en fonction du cas et du genre indiqués :",
-    50: "Complétez la phrase suivante avec l'article qui convient :",
-},
-'''

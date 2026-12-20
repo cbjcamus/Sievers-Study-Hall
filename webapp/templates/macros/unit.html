@@ -36,10 +36,7 @@ description_templates, is_exercise_started, language, format_description) %}
 {% endmacro %}
 
 {% macro render_exercise_empty_row() %}
-    <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+    <tr class="exercise-separator">
+        <td colspan="5"></td>
     </tr>
 {% endmacro %}

@@ -121,16 +121,6 @@ GUIDANCE_UNIT_EN = {
         f"<br><br> &nbsp; {ICON_CROSS} Stunde"
     ,
 
-    Unit.adjektive_konjunktionen:
-        "For each question, a German sentence and its English translation will be provided."
-        "<br><br>A word is missing from the German sentence. Find the one that fits."
-
-        "<h2>Example</h2>"
-        "Peter ist größer _____ sein Bruder."
-        "<br><br><i>Peter is taller than his brother.</i>"
-        f"<br><br> &nbsp; {ICON_CHECK} als"
-    ,
-
     Unit.partizip_II:
         "For each question, a German verb will be provided."
         "<br><br>Write the past participle (Partizip II) of the given verb."

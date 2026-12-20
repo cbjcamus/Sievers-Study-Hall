@@ -17,8 +17,6 @@ def robots_txt():
         "Disallow: /reset/\n"
         "Disallow: /api/\n"
         "Disallow: /bookmark/\n"
-        "Disallow: /set-feedback-toggle\n"
-        "Disallow: /get-feedback-toggle\n"
         "Sitemap: https://www.sieversstudyhall.com/sitemap.xml\n"
     )
     return Response(content, mimetype="text/plain")

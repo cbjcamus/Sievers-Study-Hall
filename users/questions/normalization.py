@@ -16,7 +16,7 @@ def get_correct_answer(unit, exercise, question_id, language):
     if question_data is None:
         return ""
 
-    return question_data.get("answer", "")
+    return str(question_data.get("answer", ""))
 
 
 def is_user_answer_correct(unit, exercise, question_id, user_answer, language):
@@ -48,7 +48,9 @@ def is_user_answer_correct(unit, exercise, question_id, user_answer, language):
     """
 
     question_data = load_data_question(unit, exercise, question_id)
-    question_text = str(question_data["question"])
+    if question_data is None:
+        return False
+    question_text = str(question_data.get("question", ""))
 
     if is_exercise_synonym(unit, exercise) and user_answer == question_text:
         return False
@@ -256,12 +258,13 @@ def search_for_main_synonym(input_str, unit, df=df_synonyms):
         str: The main synonym for the input string, or the original string if no match is found.
     """
     df = df[df['unit'] == unit].copy()
-    df['input'] = df['input'].str.lower()
+    df['input'] = df['input'].fillna("").astype(str).str.lower()
+    df['output'] = df['output'].fillna("").astype(str)
     df['input'] = [replace_german_characters(entry) for entry in df['input']]
     df['input'] = [remove_punctuation(entry) for entry in df['input']]
 
     mapping = dict(zip(df["input"], df["output"]))
 
-    main_synonym = mapping.get(input_str, input_str).lower()
+    main_synonym = str(mapping.get(input_str, input_str)).lower()
     main_synonym = replace_german_characters(main_synonym)
     return main_synonym

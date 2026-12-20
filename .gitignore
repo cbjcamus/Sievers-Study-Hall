@@ -25,3 +25,4 @@ venv.bak/
 benchmark_exercise_state_cache.py
 loadtest/
 /dashboard/
+/.agents/

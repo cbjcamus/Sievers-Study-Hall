@@ -1,0 +1,50 @@
+{% macro render_contact_form(contact_email="", contact_message="", contact_error=None, contact_max_length=3000) %}
+    {% with messages = get_flashed_messages(with_categories=True, category_filter=["contact_success", "contact_error"]) %}
+        {% for category, message in messages %}
+            <div class="contact-feedback {{ 'contact-feedback-success' if category == 'contact_success' else 'contact-feedback-error' }}" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if contact_error %}
+        <div class="contact-feedback contact-feedback-error" role="alert">
+            {{ contact_error }}
+        </div>
+    {% endif %}
+
+    <form method="post"
+          action="{{ url_for('routes.about', lang=request.args.get('lang'), _anchor='contact') }}"
+          class="contact-form">
+        <div class="contact-hp" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="contact-field">
+            <label for="contact-email">{{ t("contact.email_label") }}</label>
+            <input id="contact-email"
+                   name="email"
+                   type="email"
+                   class="contact-input"
+                   value="{{ contact_email }}"
+                   placeholder="{{ t('contact.email_placeholder') }}"
+                   maxlength="254"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <div class="contact-field">
+            <label for="contact-message">{{ t("contact.message_label") }}</label>
+            <textarea id="contact-message"
+                      name="message"
+                      class="contact-textarea"
+                      rows="5"
+                      maxlength="{{ contact_max_length }}"
+                      placeholder="{{ t('contact.message_placeholder') }}"
+                      required>{{ contact_message }}</textarea>
+        </div>
+
+        <button type="submit" class="button contact-submit">{{ t("contact.submit_button") }}</button>
+    </form>
+{% endmacro %}

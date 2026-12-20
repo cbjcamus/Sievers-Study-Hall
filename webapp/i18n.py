@@ -33,11 +33,13 @@ def _lookup_key(bundle: dict, dotted_key: str):
 
 
 def get_language(req=None, sess=None):
+    """Return the active language as a full content dict key ('english' or 'french'), unlike `get_lang_code()`."""
     lang_code = get_lang_code(req, sess)
     return DICT_KEYS.get(lang_code, "english")
 
 
 def get_lang_code(req=None, sess=None):
+    """Resolve the active ISO language code ('en' or 'fr') with precedence: `?lang=` > `session['lang']` > `Accept-Language` > 'en'."""
     try:
         # 1. Explicit URL parameter
         if req:
@@ -54,17 +56,19 @@ def get_lang_code(req=None, sess=None):
             match = req.accept_languages.best_match(LANG_CODES)
             if match:
                 return match
-    except Exception:
-        pass
+    except (RuntimeError, AttributeError, KeyError, TypeError):
+        return "en"
 
     return "en"
 
 
 def dict_key_for(code: str) -> str:
+    """Convert an ISO code ('en'/'fr') to its content dict key ('english'/'french'), defaulting to 'english'."""
     return DICT_KEYS.get(code, "english")
 
 
 def lang_code_for(language: str) -> str:
+    """Convert a full language name ('english'/'french') or ISO code to 'en'/'fr', defaulting to 'en'."""
     for code, name in DICT_KEYS.items():
         if name == language:
             return code

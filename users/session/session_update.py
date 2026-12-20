@@ -1,9 +1,11 @@
 def ensure_session_dictionary(session, dictionary):
+    """Initialize session[dictionary] as an empty dict if missing or not a dict."""
     if dictionary not in session or not isinstance(session[dictionary], dict):
         session[dictionary] = {}
 
 
 def update_session_dictionary(session, dictionary, key, value):
+    """Set session[dictionary][key] = value via a dict copy so Flask detects the session mutation."""
     ensure_session_dictionary(session, dictionary)
 
     data = dict(session[dictionary])
@@ -12,6 +14,7 @@ def update_session_dictionary(session, dictionary, key, value):
 
 
 def read_session_dictionary(session, dictionary, key, default=None):
+    """Read session[dictionary].get(key, default). Side effect: initializes session[dictionary] = {} if absent."""
     ensure_session_dictionary(session, dictionary)
 
     return session[dictionary].get(key, default)
@@ -23,6 +26,7 @@ def delete_session_dictionary(session, dictionary, key):
 
 
 def read_feedback(session):
+    """Destructively pop session['feedback'] and return (result, user_answer, previous_question_id, translation, cefr_level, commentary)."""
     ensure_session_dictionary(session, "feedback")
 
     feedback = session.pop("feedback", None) or {}
@@ -37,6 +41,7 @@ def read_feedback(session):
 
 
 def add_new_id_in_session(session, dictionary, key, question_id):
+    """Append `question_id` to the list at session[dictionary][key] without mutating the existing list in place."""
     ensure_session_dictionary(session, dictionary)
 
     key_list = read_session_dictionary(session, dictionary, key, default=[])
