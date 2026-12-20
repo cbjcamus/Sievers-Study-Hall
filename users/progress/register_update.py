@@ -1,5 +1,5 @@
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from flask_login import current_user
 
@@ -51,7 +51,7 @@ def _get_or_create_exercise_state(user_id, unit, ex_int):
 
 
 def _commit_exercise_state(row, next_state, completed_at=None):
-    now = datetime.now(UTC)
+    now = datetime.now(timezone.utc)
     row.state = next_state
     row.updated_at = now
     if completed_at is not None:
@@ -184,7 +184,7 @@ def register_result(session, unit, exercise, feedback):
         _commit_exercise_state(
             row,
             next_state,
-            completed_at=datetime.now(UTC),
+            completed_at=datetime.now(timezone.utc),
         )
 
         if unit in session and ex_str in session[unit]:

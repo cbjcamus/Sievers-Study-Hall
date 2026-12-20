@@ -1,7 +1,7 @@
 """Tests for pandas None/NaN/empty-DataFrame safety across data and question helpers."""
 
 import unittest
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 import pandas as pd
@@ -159,7 +159,7 @@ class PandasSafetyTests(unittest.TestCase):
 
         # DB row with 1 valid incorrect Nr + 1 stale Nr removed from CSV
         valid_nr = int(load_data_exercise("genus", 1)["Nr"].iloc[0])
-        now = datetime.now(UTC)
+        now = datetime.now(timezone.utc)
         with self.app.app_context():
             row = UserExerciseState(
                 user_id=user_id,

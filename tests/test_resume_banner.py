@@ -1,7 +1,7 @@
 """Tests for the Home page 'Continue where you left off' resume banner."""
 
 import unittest
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from users.progress.register_update import (
     register_incorrect_answer,
@@ -49,7 +49,7 @@ class ResumeBannerTests(unittest.TestCase):
 
     def test_logged_in_user_sees_most_recent_unfinished_exercise(self):
         user_id = self._create_and_login_user()
-        now = datetime.now(UTC)
+        now = datetime.now(timezone.utc)
 
         with self.app.app_context():
             older = UserExerciseState(
@@ -109,7 +109,7 @@ class ResumeBannerTests(unittest.TestCase):
                 unit="genus",
                 exercise=1,
                 state={"correct_nrs": [1], "incorrect": {}},
-                updated_at=datetime.now(UTC),
+                updated_at=datetime.now(timezone.utc),
             )
             db.session.add(row)
             db.session.commit()

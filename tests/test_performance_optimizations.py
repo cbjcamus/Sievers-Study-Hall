@@ -2,7 +2,7 @@
 
 import unittest
 from contextlib import contextmanager
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import event
 
@@ -119,7 +119,7 @@ class PerformanceOptimizationTests(unittest.TestCase):
 
     def test_revisiting_completed_exercise_skips_db_writes(self):
         user_id = self._create_and_login_user()
-        original_completed_at = datetime.now(UTC) - timedelta(days=2)
+        original_completed_at = datetime.now(timezone.utc) - timedelta(days=2)
 
         with self.app.app_context():
             row = UserExerciseState(
