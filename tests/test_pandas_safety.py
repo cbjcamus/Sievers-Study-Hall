@@ -207,7 +207,7 @@ class PandasSafetyTests(unittest.TestCase):
         )
         self.assertIn("arbeiten bei", corr_verb_ambig)
 
-        # Verb context: Er arbeitet _____ einer großen Firma. (ex 2, Nr=11) mistaken for als
+        # Verb context: Er arbeitet _____ einer großen Firma. (ex 2, Nr=1) mistaken for als
         corr_verb_ctx = format_correction(
             "praepositionen_verben",
             2,
@@ -215,7 +215,7 @@ class PandasSafetyTests(unittest.TestCase):
             "incorrect",
             "als",
             "Er arbeitet _____ einer großen Firma.",
-            question_id=11,
+            question_id=1,
         )
         self.assertIn("arbeiten als", corr_verb_ctx)
         self.assertIn("travailler", corr_verb_ctx)
@@ -239,9 +239,9 @@ class PandasSafetyTests(unittest.TestCase):
             "",
         )
 
-        # Adjective pair: wütend auf (ex 5, Nr=77) mistaken for über -> explains wütend über
+        # Adjective pair: wütend auf (ex 5, Nr=1) mistaken for über -> explains wütend über
         corr_adj = format_correction(
-            "praepositionen_adjektive", 5, "english", "incorrect", "über", "wütend _____", question_id=77
+            "praepositionen_adjektive", 5, "english", "incorrect", "über", "wütend _____", question_id=1
         )
         self.assertIn("wütend über", corr_adj)
 
@@ -259,7 +259,7 @@ class PandasSafetyTests(unittest.TestCase):
             "",
         )
         self.assertEqual(
-            format_correction("praepositionen_verben", 3, "english", "incorrect", "als", "", question_id=41),
+            format_correction("praepositionen_verben", 3, "english", "incorrect", "als", "", question_id=1),
             "",
         )
         self.assertEqual(

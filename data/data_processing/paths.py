@@ -29,13 +29,13 @@ DATA_PATH = {
     Unit.plural: os.path.join(BASE_DIR, "datasets/genus", "plural.csv"),
     Unit.nomen: os.path.join(BASE_DIR, "datasets/genus", "nomen.csv"),
 
-    Unit.adjektive: os.path.join(BASE_DIR, "datasets/adjektive", "adjektive.csv"),
-    Unit.komparativ_superlativ: os.path.join(BASE_DIR, "datasets/adjektive", "komparativ_superlativ.csv"),
-    Unit.adjektivdeklinationen: os.path.join(BASE_DIR, "datasets/adjektive", "adjektivdeklinationen.csv"),
-
     Unit.verben: os.path.join(BASE_DIR, "datasets/verben", "verben.csv"),
     Unit.trennbare_verben: os.path.join(BASE_DIR, "datasets/verben", "trennbare_verben.csv"),
     Unit.nomen_verben_verbindungen: os.path.join(BASE_DIR, "datasets/verben", "nomen_verben_verbindungen.csv"),
+
+    Unit.adjektive: os.path.join(BASE_DIR, "datasets/adjektive", "adjektive.csv"),
+    Unit.komparativ_superlativ: os.path.join(BASE_DIR, "datasets/adjektive", "komparativ_superlativ.csv"),
+    Unit.adjektivdeklinationen: os.path.join(BASE_DIR, "datasets/adjektive", "adjektivdeklinationen.csv"),
 
     Unit.praesens: os.path.join(BASE_DIR, "datasets/konjugation", "praesens.csv"),
     Unit.imperativ: os.path.join(BASE_DIR, "datasets/konjugation", "imperativ.csv"),
@@ -54,9 +54,16 @@ DATA_PATH = {
     Unit.alpha: os.path.join(BASE_DIR, "datasets/sonstige", "alpha.csv"),
 }
 
+def _assign_question_nr(df: pd.DataFrame):
+    """Assign 1-based question numbers independently per exercise (falling back to 1..N when no exercise column exists)."""
+    if "exercise" in df.columns:
+        return df.groupby("exercise", sort=False).cumcount() + 1
+    return range(1, len(df) + 1)
+
+
 df_units = {
     unit: pd.read_csv(DATA_PATH[unit], keep_default_na=False).assign(
-        Nr=lambda df: range(1, len(df) + 1)
+        Nr=_assign_question_nr
     )
     for unit in Unit
 }
